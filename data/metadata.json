@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-06-17T17:37:25Z",
+  "seed_qids": [
+    "Q42"
+  ],
+  "max_hops": 1,
+  "max_nodes": 100,
+  "include_incoming": true,
+  "entity_count": 87,
+  "explicit_relationship_count": 89,
+  "derived_relationship_count": 387,
+  "source": "Wikidata via wbgetentities + WDQS main/scholarly endpoints",
+  "property_allowlist": {
+    "path": "/home/bob/tmp/seekcommons-resource-hub-poc2/property_allowlist.json",
+    "name": "SEEKCommons Resource Hub Wikidata property allow-list",
+    "schema_version": "1.0",
+    "property_count": 50,
+    "group_counts": {
+      "access": 5,
+      "classification": 2,
+      "identifier": 8,
+      "organization": 5,
+      "outputs": 1,
+      "people": 6,
+      "place": 6,
+      "scholarly": 3,
+      "structure": 3,
+      "time": 7,
+      "topic": 4
+    },
+    "risk_counts": {
+      "high": 4,
+      "low": 22,
+      "medium": 24
+    },
+    "outgoing_property_count": 30,
+    "incoming_property_count": 13,
+    "date_property_count": 7,
+    "url_property_count": 4,
+    "identifier_property_count": 8,
+    "coordinate_property_count": 1,
+    "facet_property_count": 20,
+    "derived_property_count": 23
+  },
+  "active_property_counts": {
+    "outgoing": 30,
+    "incoming": 13,
+    "dates": 7,
+    "urls": 4,
+    "identifiers": 8,
+    "coordinates": 1,
+    "derived_shared_properties": 23
+  },
+  "notes": [
+    "Graph expansion is property-allowlisted and bounded; this is not a complete Wikidata neighborhood.",
+    "Explicit edges are truthy/current Wikidata statements when obtained from entity JSON or WDQS direct properties.",
+    "Derived relationships are catalog convenience links based on shared topics, people, places, and containers.",
+    "Date, URL, identifier, and coordinate properties are extracted onto resource records but do not create graph-neighborhood expansion by themselves."
+  ]
+}

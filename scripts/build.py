@@ -1,0 +1,1020 @@
+#!/usr/bin/env python3
+"""
+Build a static SEEKCommons-style Resource Hub data bundle from a seed list of Wikidata QIDs.
+
+The builder is intentionally conservative:
+- It expands explicit Wikidata statements only through an allow-list of properties.
+- It keeps graph expansion bounded by max_hops, max_nodes, and per-property limits.
+- It queries both the main and scholarly Wikidata Query Service endpoints and merges results.
+- It outputs browser-friendly JSON files; the browser never crawls Wikidata.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import itertools
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from collections import Counter, defaultdict, deque
+from dataclasses import dataclass
+from datetime import datetime
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
+
+QID_RE = re.compile(r"^Q[1-9][0-9]*$")
+PID_RE = re.compile(r"^P[1-9][0-9]*$")
+ENTITY_ID_RE = re.compile(r"^[QP][1-9][0-9]*$")
+
+WIKIDATA_API = "https://www.wikidata.org/w/api.php"
+WD_ENTITY_URI = "http://www.wikidata.org/entity/"
+WD_ENTITY_URL = "https://www.wikidata.org/wiki/"
+
+
+def now_iso() -> str:
+    return datetime.utcnow().replace(microsecond=0).isoformat() + "Z"
+
+
+def chunked(seq: Sequence[str], n: int) -> Iterable[List[str]]:
+    for i in range(0, len(seq), n):
+        yield list(seq[i : i + n])
+
+
+def load_json(path: str) -> dict:
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save_json(path: str, data: Any) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2, sort_keys=False)
+
+
+def resolve_relative_path(base_file: str, maybe_relative_path: str) -> str:
+    """Resolve a path relative to the configuration file that referenced it."""
+    if os.path.isabs(maybe_relative_path):
+        return maybe_relative_path
+    return os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(base_file)), maybe_relative_path))
+
+
+def apply_property_allowlist(config: dict, config_path: str, override_path: Optional[str] = None) -> Tuple[dict, Optional[dict], Optional[str]]:
+    """
+    Convert a machine-readable property allow-list into the config structures used by the builder.
+
+    Backward compatibility: if no allow-list is configured, the older hub_config.json keys
+    (`outgoing_properties`, `incoming_properties`, `facet_properties`, etc.) are used as-is.
+    """
+    allowlist_ref = override_path or config.get("property_allowlist_path") or config.get("property_allow_list_path")
+    if not allowlist_ref:
+        return config, None, None
+
+    if override_path:
+        allowlist_path = override_path if os.path.isabs(override_path) else os.path.abspath(override_path)
+    else:
+        allowlist_path = resolve_relative_path(config_path, allowlist_ref)
+    allowlist = load_json(allowlist_path)
+    properties = allowlist.get("properties", [])
+    if not isinstance(properties, list):
+        raise ValueError(f"Property allow-list must contain a list under 'properties': {allowlist_path}")
+
+    strict = bool(config.get("property_allowlist_strict", True))
+    seen: Set[str] = set()
+    outgoing: Dict[str, Any] = {}
+    incoming: Dict[str, Any] = {}
+    date_properties: List[str] = []
+    url_properties: List[str] = []
+    identifier_properties: List[str] = []
+    coordinate_properties: List[str] = []
+    facet_properties: Dict[str, List[str]] = defaultdict(list)
+    derived_shared: Dict[str, str] = {}
+    groups: Counter = Counter()
+    risks: Counter = Counter()
+    enabled_count = 0
+
+    def append_unique(seq: List[str], value: str) -> None:
+        if value not in seq:
+            seq.append(value)
+
+    for prop in properties:
+        if prop.get("enabled", True) is False:
+            continue
+        pid = str(prop.get("pid", "")).strip()
+        if not PID_RE.match(pid):
+            msg = f"Invalid property PID in allow-list: {pid!r}"
+            if strict:
+                raise ValueError(msg)
+            print(f"Warning: {msg}", file=sys.stderr)
+            continue
+        if pid in seen:
+            msg = f"Duplicate property PID in allow-list: {pid}"
+            if strict:
+                raise ValueError(msg)
+            print(f"Warning: {msg}", file=sys.stderr)
+            continue
+        seen.add(pid)
+        enabled_count += 1
+
+        label = str(prop.get("label") or pid)
+        group = str(prop.get("group") or "other")
+        risk = str(prop.get("risk") or "unspecified")
+        groups[group] += 1
+        risks[risk] += 1
+
+        expansion = prop.get("expansion") or {}
+        entry_for_report = {
+            "label": label,
+            "group": group,
+            "risk": risk,
+            "notes": prop.get("notes", ""),
+            "enabled": True,
+        }
+        if expansion.get("limit") is not None:
+            try:
+                entry_for_report["limit"] = max(0, int(expansion["limit"]))
+            except (TypeError, ValueError):
+                if strict:
+                    raise ValueError(f"Invalid limit for {pid}: {expansion.get('limit')!r}")
+        if expansion.get("outgoing", False):
+            outgoing[pid] = dict(entry_for_report)
+        if expansion.get("incoming", False):
+            incoming_entry = dict(entry_for_report)
+            incoming_entry["label"] = str(expansion.get("incoming_label") or f"{label} of")
+            incoming_entry["source_property_label"] = label
+            incoming[pid] = incoming_entry
+
+        for facet in prop.get("facets", []) or []:
+            facet_name = str(facet).strip()
+            if facet_name:
+                append_unique(facet_properties[facet_name], pid)
+
+        if prop.get("date", False):
+            append_unique(date_properties, pid)
+        if prop.get("url", False):
+            append_unique(url_properties, pid)
+        if prop.get("identifier", False):
+            append_unique(identifier_properties, pid)
+        if prop.get("coordinate", False):
+            append_unique(coordinate_properties, pid)
+
+        derived_label = prop.get("derived_relationship_label")
+        if derived_label:
+            derived_shared[pid] = str(derived_label)
+
+    compiled = dict(config)
+    defaults = allowlist.get("default_limits", {}) or {}
+    compiled.setdefault("outgoing_limit_per_property_per_qid", defaults.get("outgoing_limit_per_property_per_qid", 100))
+    compiled.setdefault("incoming_limit_per_property_per_qid", defaults.get("incoming_limit_per_property_per_qid", 75))
+
+    compiled["outgoing_properties"] = dict(sorted(outgoing.items()))
+    compiled["incoming_properties"] = dict(sorted(incoming.items()))
+    compiled["date_properties"] = date_properties
+    compiled["url_properties"] = url_properties
+    compiled["identifier_properties"] = identifier_properties
+    compiled["coordinate_properties"] = coordinate_properties
+    compiled["facet_properties"] = {k: v for k, v in sorted(facet_properties.items())}
+
+    derived_cfg = dict(compiled.get("derived_relationships", {}))
+    derived_cfg.setdefault("max_pairs_per_shared_value", defaults.get("max_pairs_per_shared_value", 250))
+    derived_cfg["shared_properties"] = dict(sorted(derived_shared.items()))
+    compiled["derived_relationships"] = derived_cfg
+    compiled["_property_allowlist"] = {
+        "path": allowlist_path,
+        "name": allowlist.get("name", ""),
+        "schema_version": allowlist.get("schema_version", ""),
+        "property_count": enabled_count,
+        "group_counts": dict(sorted(groups.items())),
+        "risk_counts": dict(sorted(risks.items())),
+        "outgoing_property_count": len(outgoing),
+        "incoming_property_count": len(incoming),
+        "date_property_count": len(date_properties),
+        "url_property_count": len(url_properties),
+        "identifier_property_count": len(identifier_properties),
+        "coordinate_property_count": len(coordinate_properties),
+        "facet_property_count": sum(len(v) for v in facet_properties.values()),
+        "derived_property_count": len(derived_shared),
+    }
+    return compiled, allowlist, allowlist_path
+
+
+def read_seed_qids(path: str) -> List[str]:
+    qids: List[str] = []
+    with open(path, "r", encoding="utf-8") as f:
+        for raw in f:
+            line = raw.split("#", 1)[0].strip()
+            if not line:
+                continue
+            # Accept plain QID or a Wikidata URL ending in /Q123.
+            line = line.rstrip("/").split("/")[-1]
+            if not QID_RE.match(line):
+                raise ValueError(f"Invalid QID in seed file: {raw.strip()!r}")
+            if line not in qids:
+                qids.append(line)
+    if not qids:
+        raise ValueError("Seed file contains no QIDs.")
+    return qids
+
+
+class WikiClient:
+    def __init__(self, user_agent: str, pause: float = 0.0, max_retries: int = 4):
+        self.user_agent = user_agent
+        self.pause = pause
+        self.max_retries = max_retries
+        self._last_request = 0.0
+
+    def _sleep_if_needed(self) -> None:
+        if self.pause <= 0:
+            return
+        elapsed = time.time() - self._last_request
+        if elapsed < self.pause:
+            time.sleep(self.pause - elapsed)
+
+    def _request_json(self, url: str, params: Optional[dict] = None, post: bool = False, headers: Optional[dict] = None) -> dict:
+        headers = {
+            "User-Agent": self.user_agent,
+            "Accept": "application/json, application/sparql-results+json;q=0.9, */*;q=0.1",
+            "Accept-Encoding": "gzip,deflate",
+            **(headers or {}),
+        }
+        data = None
+        full_url = url
+        if params:
+            encoded = urllib.parse.urlencode(params)
+            if post:
+                data = encoded.encode("utf-8")
+                headers["Content-Type"] = "application/x-www-form-urlencoded"
+            else:
+                full_url = url + ("&" if "?" in url else "?") + encoded
+        for attempt in range(self.max_retries):
+            self._sleep_if_needed()
+            try:
+                req = urllib.request.Request(full_url, data=data, headers=headers, method="POST" if post else "GET")
+                with urllib.request.urlopen(req, timeout=45) as resp:
+                    self._last_request = time.time()
+                    raw = resp.read()
+                    encoding = resp.headers.get("Content-Encoding", "")
+                    if "gzip" in encoding:
+                        import gzip
+
+                        raw = gzip.decompress(raw)
+                    elif "deflate" in encoding:
+                        import zlib
+
+                        raw = zlib.decompress(raw)
+                    return json.loads(raw.decode("utf-8"))
+            except urllib.error.HTTPError as e:
+                if e.code == 429:
+                    retry_after = e.headers.get("Retry-After")
+                    delay = int(retry_after) if retry_after and retry_after.isdigit() else 5 * (attempt + 1)
+                    print(f"HTTP 429 from {url}; sleeping {delay}s", file=sys.stderr)
+                    time.sleep(delay)
+                    continue
+                if attempt + 1 >= self.max_retries:
+                    raise
+                time.sleep(2 * (attempt + 1))
+            except Exception:
+                if attempt + 1 >= self.max_retries:
+                    raise
+                time.sleep(2 * (attempt + 1))
+        raise RuntimeError("unreachable")
+
+    def wbgetentities(self, ids: Sequence[str], language: str = "en") -> Dict[str, dict]:
+        out: Dict[str, dict] = {}
+        for batch in chunked(list(ids), 50):
+            params = {
+                "action": "wbgetentities",
+                "format": "json",
+                "ids": "|".join(batch),
+                "languages": language,
+                "languagefallback": 1,
+                "props": "labels|descriptions|aliases|claims|sitelinks",
+                "maxlag": 5,
+            }
+            data = self._request_json(WIKIDATA_API, params=params)
+            entities = data.get("entities", {})
+            for eid, entity in entities.items():
+                if entity.get("missing") == "":
+                    continue
+                out[eid] = entity
+        return out
+
+    def sparql(self, endpoint: str, query: str) -> List[dict]:
+        data = self._request_json(endpoint, params={"query": query, "format": "json"}, post=True)
+        return data.get("results", {}).get("bindings", [])
+
+
+def entity_label(entity: Optional[dict], language: str = "en", fallback_id: Optional[str] = None) -> str:
+    if not entity:
+        return fallback_id or ""
+    labels = entity.get("labels", {})
+    if language in labels:
+        return labels[language].get("value", fallback_id or "")
+    if labels:
+        first = next(iter(labels.values()))
+        return first.get("value", fallback_id or "")
+    return fallback_id or entity.get("id", "")
+
+
+def entity_description(entity: Optional[dict], language: str = "en") -> str:
+    if not entity:
+        return ""
+    descriptions = entity.get("descriptions", {})
+    if language in descriptions:
+        return descriptions[language].get("value", "")
+    if descriptions:
+        return next(iter(descriptions.values())).get("value", "")
+    return ""
+
+
+def entity_aliases(entity: Optional[dict], language: str = "en") -> List[str]:
+    if not entity:
+        return []
+    aliases = entity.get("aliases", {})
+    vals = aliases.get(language, [])
+    return [a.get("value", "") for a in vals if a.get("value")]
+
+
+def parse_snak_value(snak: dict) -> Optional[dict]:
+    if snak.get("snaktype") != "value":
+        return None
+    datavalue = snak.get("datavalue") or {}
+    value = datavalue.get("value")
+    dtype = datavalue.get("type")
+    datatype = snak.get("datatype")
+    if value is None:
+        return None
+    if dtype == "wikibase-entityid":
+        eid = value.get("id") or (value.get("entity-type", "")[:1].upper() + str(value.get("numeric-id", "")))
+        if ENTITY_ID_RE.match(eid):
+            return {"kind": "entity", "id": eid, "datatype": datatype}
+    if dtype == "time":
+        return {
+            "kind": "time",
+            "value": value.get("time"),
+            "precision": value.get("precision"),
+            "calendar": value.get("calendarmodel"),
+            "datatype": datatype,
+        }
+    if dtype == "globecoordinate":
+        return {
+            "kind": "coordinate",
+            "latitude": value.get("latitude"),
+            "longitude": value.get("longitude"),
+            "precision": value.get("precision"),
+            "globe": value.get("globe"),
+            "datatype": datatype,
+        }
+    if dtype in {"string", "monolingualtext"}:
+        if isinstance(value, dict) and "text" in value:
+            return {"kind": "literal", "value": value.get("text"), "language": value.get("language"), "datatype": datatype}
+        return {"kind": "literal", "value": value, "datatype": datatype}
+    if dtype == "quantity":
+        return {"kind": "quantity", "value": value.get("amount"), "unit": value.get("unit"), "datatype": datatype}
+    return {"kind": "literal", "value": value, "datatype": datatype}
+
+
+def iter_claim_values(entity: dict, pid: Optional[str] = None, skip_deprecated: bool = True) -> Iterable[Tuple[str, dict, dict]]:
+    claims = entity.get("claims", {})
+    pids = [pid] if pid else list(claims.keys())
+    for p in pids:
+        for claim in claims.get(p, []):
+            if skip_deprecated and claim.get("rank") == "deprecated":
+                continue
+            parsed = parse_snak_value(claim.get("mainsnak", {}))
+            if parsed is not None:
+                yield p, parsed, claim
+
+
+def wikidata_time_to_year(value: Optional[str]) -> Optional[int]:
+    if not value or len(value) < 5:
+        return None
+    # Wikidata time values look like +2020-01-01T00:00:00Z or -0420-01-01T00:00:00Z.
+    sign = -1 if value[0] == "-" else 1
+    digits = re.match(r"^[+-](\d+)", value)
+    if not digits:
+        return None
+    return sign * int(digits.group(1))
+
+
+def wikidata_time_to_display(value: Optional[str], precision: Optional[int]) -> Optional[str]:
+    if not value:
+        return None
+    year = wikidata_time_to_year(value)
+    if year is None:
+        return value
+    if precision and precision >= 11:
+        return value[1:11] if value.startswith("+") else value[:11]
+    if precision and precision >= 10:
+        return value[1:8] if value.startswith("+") else value[:8]
+    return str(year)
+
+
+def get_entity_targets(entity: dict, pids: Set[str], default_limit_per_property: int, limit_by_property: Optional[Dict[str, int]] = None) -> List[Tuple[str, str]]:
+    targets: List[Tuple[str, str]] = []
+    limit_by_property = limit_by_property or {}
+    for pid in pids:
+        limit_per_property = get_property_limit(pid, limit_by_property, default_limit_per_property)
+        if limit_per_property <= 0:
+            continue
+        count = 0
+        for p, parsed, _claim in iter_claim_values(entity, pid):
+            if parsed.get("kind") == "entity" and QID_RE.match(parsed.get("id", "")):
+                targets.append((p, parsed["id"]))
+                count += 1
+                if count >= limit_per_property:
+                    break
+    return targets
+
+
+def make_edge(source: str, target: str, pid: str, prop_label: str, direction: str, hop: int, evidence: str) -> dict:
+    return {
+        "source_qid": source,
+        "target_qid": target,
+        "property_pid": pid,
+        "property_label": prop_label,
+        "relation_label": prop_label,
+        "direction": direction,
+        "hop": hop,
+        "evidence": evidence,
+        "relationship_type": "explicit",
+        "explanation_template": "{source} — " + prop_label + " → {target}",
+    }
+
+
+def qvalues(qids: Sequence[str]) -> str:
+    return " ".join(f"wd:{q}" for q in qids)
+
+
+def reverse_query(target_qid: str, pid: str, limit: int) -> str:
+    return f"""
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?subject WHERE {{
+  ?subject wdt:{pid} wd:{target_qid} .
+  FILTER(STRSTARTS(STR(?subject), "http://www.wikidata.org/entity/Q"))
+}}
+LIMIT {int(limit)}
+"""
+
+
+def category_query(qids: Sequence[str], category_classes: Dict[str, List[str]]) -> str:
+    all_classes = sorted({c for vals in category_classes.values() for c in vals})
+    return f"""
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?item ?class WHERE {{
+  VALUES ?item {{ {qvalues(qids)} }}
+  VALUES ?class {{ {qvalues(all_classes)} }}
+  ?item wdt:P31/wdt:P279* ?class .
+}}
+"""
+
+
+def run_category_inference(client: WikiClient, endpoints: Sequence[str], qids: Sequence[str], category_classes: Dict[str, List[str]]) -> Dict[str, Set[str]]:
+    if not qids:
+        return {}
+    class_to_category: Dict[str, str] = {}
+    for category, classes in category_classes.items():
+        for c in classes:
+            class_to_category[c] = category
+    inferred: Dict[str, Set[str]] = defaultdict(set)
+    # Chunk to reduce endpoint timeouts.
+    for batch in chunked(list(qids), 100):
+        query = category_query(batch, category_classes)
+        for endpoint in endpoints:
+            try:
+                for row in client.sparql(endpoint, query):
+                    item_uri = row.get("item", {}).get("value", "")
+                    cls_uri = row.get("class", {}).get("value", "")
+                    item = item_uri.rsplit("/", 1)[-1]
+                    cls = cls_uri.rsplit("/", 1)[-1]
+                    if QID_RE.match(item) and cls in class_to_category:
+                        inferred[item].add(class_to_category[cls])
+            except Exception as e:
+                print(f"Category inference failed on {endpoint}: {e}", file=sys.stderr)
+    return inferred
+
+
+def collect_facets(entity: dict, facet_properties: Dict[str, List[str]]) -> Dict[str, List[str]]:
+    facets: Dict[str, List[str]] = defaultdict(list)
+    for facet_name, pids in facet_properties.items():
+        seen: Set[str] = set()
+        for pid in pids:
+            for _p, parsed, _claim in iter_claim_values(entity, pid):
+                if parsed.get("kind") == "entity" and QID_RE.match(parsed.get("id", "")):
+                    tid = parsed["id"]
+                    if tid not in seen:
+                        facets[facet_name].append(tid)
+                        seen.add(tid)
+    return dict(facets)
+
+
+def collect_dates(entity: dict, date_pids: Sequence[str]) -> Dict[str, List[dict]]:
+    dates: Dict[str, List[dict]] = defaultdict(list)
+    for pid in date_pids:
+        for _p, parsed, _claim in iter_claim_values(entity, pid):
+            if parsed.get("kind") == "time":
+                display = wikidata_time_to_display(parsed.get("value"), parsed.get("precision"))
+                dates[pid].append({
+                    "raw": parsed.get("value"),
+                    "display": display,
+                    "year": wikidata_time_to_year(parsed.get("value")),
+                    "precision": parsed.get("precision"),
+                })
+    return dict(dates)
+
+
+def collect_urls(entity: dict, url_pids: Sequence[str]) -> Dict[str, List[str]]:
+    urls: Dict[str, List[str]] = defaultdict(list)
+    for pid in url_pids:
+        for _p, parsed, _claim in iter_claim_values(entity, pid):
+            if parsed.get("kind") == "literal" and isinstance(parsed.get("value"), str):
+                urls[pid].append(parsed["value"])
+    return dict(urls)
+
+
+def collect_identifiers(entity: dict, id_pids: Sequence[str]) -> Dict[str, List[str]]:
+    ids: Dict[str, List[str]] = defaultdict(list)
+    for pid in id_pids:
+        for _p, parsed, _claim in iter_claim_values(entity, pid):
+            if parsed.get("kind") == "literal" and parsed.get("value"):
+                ids[pid].append(str(parsed["value"]))
+    return dict(ids)
+
+
+def collect_coordinates(entity: dict, coordinate_pids: Sequence[str]) -> List[dict]:
+    coords: List[dict] = []
+    for pid in coordinate_pids or ["P625"]:
+        for _p, parsed, _claim in iter_claim_values(entity, pid):
+            if parsed.get("kind") == "coordinate":
+                coords.append({
+                    "property_pid": pid,
+                    "latitude": parsed.get("latitude"),
+                    "longitude": parsed.get("longitude"),
+                    "precision": parsed.get("precision"),
+                    "globe": parsed.get("globe"),
+                })
+    return coords
+
+
+def build_text_blob(label: str, description: str, aliases: List[str], type_labels: List[str], facet_labels: Dict[str, List[str]]) -> str:
+    parts = [label, description, " ".join(aliases), " ".join(type_labels)]
+    for vals in facet_labels.values():
+        parts.append(" ".join(vals))
+    return "\n".join(p for p in parts if p).strip()
+
+
+def csv_quote_cell(val: Any) -> str:
+    if val is None:
+        return ""
+    if isinstance(val, (list, tuple, set)):
+        return "; ".join(str(x) for x in val)
+    if isinstance(val, dict):
+        return json.dumps(val, ensure_ascii=False)
+    return str(val)
+
+
+def write_csv(path: str, rows: List[dict], columns: Sequence[str]) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(columns))
+        w.writeheader()
+        for row in rows:
+            w.writerow({c: csv_quote_cell(row.get(c)) for c in columns})
+
+
+def _property_entry_enabled(entry: Any) -> bool:
+    if isinstance(entry, dict):
+        return bool(entry.get("enabled", True))
+    return True
+
+
+def _property_entry_label(pid: str, entry: Any) -> str:
+    if isinstance(entry, str):
+        return entry
+    if isinstance(entry, dict):
+        return str(entry.get("label") or entry.get("name") or pid)
+    return pid
+
+
+def _property_entry_limit(entry: Any, default_limit: int) -> int:
+    if isinstance(entry, dict) and entry.get("limit") is not None:
+        try:
+            return max(0, int(entry["limit"]))
+        except (TypeError, ValueError):
+            return default_limit
+    return default_limit
+
+
+def parse_property_entries(raw: Any, default_limit: int) -> Tuple[Dict[str, str], Dict[str, int], Dict[str, dict]]:
+    """Normalize property allow-list entries.
+
+    Accepts either the original compact form:
+      {"P31": "instance of"}
+
+    or the structured allow-list form:
+      {"P31": {"label": "instance of", "tier": "core", "limit": 50}}
+    """
+    labels: Dict[str, str] = {}
+    limits: Dict[str, int] = {}
+    report_entries: Dict[str, dict] = {}
+    if not raw:
+        return labels, limits, report_entries
+    if not isinstance(raw, dict):
+        raise ValueError("Property allow-list sections must be JSON objects keyed by Wikidata property ID.")
+    for pid, entry in raw.items():
+        if not PID_RE.match(pid):
+            raise ValueError(f"Invalid property ID in allow-list: {pid!r}")
+        enabled = _property_entry_enabled(entry)
+        label = _property_entry_label(pid, entry)
+        limit = _property_entry_limit(entry, default_limit)
+        if enabled:
+            labels[pid] = label
+            limits[pid] = limit
+        if isinstance(entry, dict):
+            report = dict(entry)
+            report.setdefault("label", label)
+            report.setdefault("enabled", enabled)
+            report.setdefault("limit", limit)
+        else:
+            report = {"label": label, "enabled": enabled, "limit": limit}
+        report_entries[pid] = report
+    return labels, limits, report_entries
+
+
+def normalize_property_allowlist(config: dict) -> Tuple[Dict[str, str], Dict[str, str], Dict[str, int], Dict[str, int], dict]:
+    """Return active outgoing/incoming allow-lists and a serializable report.
+
+    The builder now prefers the structured `property_allowlist` block. It also
+    supports older configs that only define `outgoing_properties` and
+    `incoming_properties`.
+    """
+    default_outgoing_limit = int(config.get("outgoing_limit_per_property_per_qid", 100))
+    default_incoming_limit = int(config.get("incoming_limit_per_property_per_qid", 75))
+    allow = config.get("property_allowlist") or {}
+    if not isinstance(allow, dict):
+        raise ValueError("property_allowlist must be a JSON object when present.")
+
+    raw_outgoing = allow.get("outgoing", config.get("outgoing_properties", {}))
+    raw_incoming = allow.get("incoming", config.get("incoming_properties", {}))
+    outgoing_labels, outgoing_limits, outgoing_report = parse_property_entries(raw_outgoing, default_outgoing_limit)
+    incoming_labels, incoming_limits, incoming_report = parse_property_entries(raw_incoming, default_incoming_limit)
+
+    high_volume = allow.get("high_volume_properties", {}) if isinstance(allow.get("high_volume_properties", {}), dict) else {}
+    report = {
+        "version": allow.get("version", "legacy" if not allow else None),
+        "default_policy": allow.get("default_policy", "deny"),
+        "description": allow.get("description", "Only listed Wikidata properties are used for graph expansion or reverse lookups."),
+        "notes": allow.get("notes", []),
+        "outgoing_property_count": len(outgoing_labels),
+        "incoming_property_count": len(incoming_labels),
+        "outgoing": outgoing_report,
+        "incoming": incoming_report,
+        "high_volume_properties": high_volume,
+    }
+    return outgoing_labels, incoming_labels, outgoing_limits, incoming_limits, report
+
+
+def get_property_limit(pid: str, limits: Dict[str, int], default_limit: int) -> int:
+    return int(limits.get(pid, default_limit))
+
+
+def allowed_reference_properties(config: dict, outgoing_props: Dict[str, str], incoming_props: Dict[str, str]) -> Set[str]:
+    """Properties whose entity values may be fetched for labels/facets.
+
+    This intentionally avoids scanning every claim on every entity. The catalog
+    remains bounded not only in graph expansion, but also in label-fetching.
+    """
+    pids: Set[str] = set(outgoing_props) | set(incoming_props)
+    for vals in config.get("facet_properties", {}).values():
+        pids.update(pid for pid in vals if PID_RE.match(pid))
+    pids.update(pid for pid in config.get("url_properties", []) if PID_RE.match(pid))
+    pids.update(pid for pid in config.get("date_properties", []) if PID_RE.match(pid))
+    pids.update(pid for pid in config.get("identifier_properties", []) if PID_RE.match(pid))
+    return pids
+
+
+def derive_relationships(explicit_edges: List[dict], labels: Dict[str, str], config: dict) -> List[dict]:
+    shared = config.get("derived_relationships", {}).get("shared_properties", {})
+    max_pairs = int(config.get("derived_relationships", {}).get("max_pairs_per_shared_value", 250))
+    # property -> target -> sources
+    buckets: Dict[Tuple[str, str], Set[str]] = defaultdict(set)
+    for e in explicit_edges:
+        pid = e.get("property_pid")
+        target = e.get("target_qid")
+        source = e.get("source_qid")
+        if pid in shared and QID_RE.match(target or "") and QID_RE.match(source or ""):
+            buckets[(pid, target)].add(source)
+    derived: List[dict] = []
+    seen: Set[Tuple[str, str, str, str]] = set()
+    for (pid, shared_qid), sources in buckets.items():
+        srcs = sorted(sources)
+        if len(srcs) < 2:
+            continue
+        pairs = list(itertools.combinations(srcs, 2))
+        if len(pairs) > max_pairs:
+            pairs = pairs[:max_pairs]
+        relation = shared[pid]
+        for a, b in pairs:
+            key = (a, b, pid, shared_qid)
+            if key in seen:
+                continue
+            seen.add(key)
+            shared_label = labels.get(shared_qid, shared_qid)
+            derived.append({
+                "source_qid": a,
+                "target_qid": b,
+                "property_pid": pid,
+                "property_label": relation,
+                "relation_label": relation,
+                "shared_qid": shared_qid,
+                "shared_label": shared_label,
+                "relationship_type": "derived",
+                "evidence": "derived_from_shared_statement",
+                "explanation_template": "{source} and {target} are connected because both have " + relation + f" '{shared_label}'.",
+            })
+    return derived
+
+
+def build(args: argparse.Namespace) -> None:
+    raw_config = load_json(args.config)
+    config, property_allowlist, property_allowlist_path = apply_property_allowlist(raw_config, args.config, args.property_allowlist)
+    language = config.get("language", "en")
+    max_hops = int(args.max_hops if args.max_hops is not None else config.get("max_hops", 2))
+    max_nodes = int(args.max_nodes if args.max_nodes is not None else config.get("max_nodes", 1500))
+    outgoing_limit = int(config.get("outgoing_limit_per_property_per_qid", 100))
+    incoming_limit = int(config.get("incoming_limit_per_property_per_qid", 75))
+    outgoing_props, incoming_props, outgoing_limits, incoming_limits, allowlist_report = normalize_property_allowlist(config)
+    endpoints = config.get("sparql_endpoints", ["https://query-main.wikidata.org/sparql", "https://query-scholarly.wikidata.org/sparql"])
+
+    if args.validate_config:
+        validation_report = {
+            "config": os.path.abspath(args.config),
+            "property_allowlist_path": property_allowlist_path,
+            "property_allowlist": config.get("_property_allowlist") or allowlist_report,
+            "active_property_counts": {
+                "outgoing": len(outgoing_props),
+                "incoming": len(incoming_props),
+                "dates": len(config.get("date_properties", [])),
+                "urls": len(config.get("url_properties", [])),
+                "identifiers": len(config.get("identifier_properties", [])),
+                "coordinates": len(config.get("coordinate_properties", [])),
+                "derived_shared_properties": len(config.get("derived_relationships", {}).get("shared_properties", {})),
+            },
+            "facet_properties": config.get("facet_properties", {}),
+            "derived_shared_properties": config.get("derived_relationships", {}).get("shared_properties", {}),
+            "status": "ok",
+        }
+        print(json.dumps(validation_report, indent=2))
+        return
+
+    seed_qids = read_seed_qids(args.seed)
+    client = WikiClient(config["user_agent"], pause=float(config.get("request_pause_seconds", 0.0)))
+
+    print(f"Seed QIDs: {', '.join(seed_qids)}")
+    print(f"Expansion: max_hops={max_hops}, max_nodes={max_nodes}")
+    if property_allowlist_path:
+        print(f"Property allow-list: {property_allowlist_path}")
+
+    entity_cache: Dict[str, dict] = {}
+    edge_map: Dict[Tuple[str, str, str], dict] = {}
+    depths: Dict[str, int] = {q: 0 for q in seed_qids}
+    frontier: deque[str] = deque(seed_qids)
+
+    def ensure_entities(qids: Iterable[str]) -> None:
+        missing = [q for q in sorted(set(qids)) if q not in entity_cache and QID_RE.match(q)]
+        for batch in chunked(missing, 50):
+            print(f"Fetching entities: {', '.join(batch)}")
+            entity_cache.update(client.wbgetentities(batch, language=language))
+
+    ensure_entities(seed_qids)
+
+    while frontier:
+        current = frontier.popleft()
+        depth = depths[current]
+        if depth >= max_hops:
+            continue
+        entity = entity_cache.get(current)
+        if not entity:
+            continue
+
+        # Outgoing expansion from entity JSON.
+        for pid, target in get_entity_targets(entity, set(outgoing_props.keys()), outgoing_limit, outgoing_limits):
+            prop_label = outgoing_props.get(pid, pid)
+            key = (current, pid, target)
+            if key not in edge_map:
+                edge_map[key] = make_edge(current, target, pid, prop_label, "outgoing", depth + 1, "wikidata_entity_json")
+            if target not in depths and len(depths) < max_nodes:
+                depths[target] = depth + 1
+                ensure_entities([target])
+                frontier.append(target)
+
+        # Controlled reverse expansion through selected properties.
+        if args.include_incoming:
+            for pid, reverse_label in incoming_props.items():
+                if len(depths) >= max_nodes:
+                    break
+                query_limit = get_property_limit(pid, incoming_limits, incoming_limit)
+                if query_limit <= 0:
+                    continue
+                query = reverse_query(current, pid, query_limit)
+                for endpoint in endpoints:
+                    try:
+                        rows = client.sparql(endpoint, query)
+                    except Exception as e:
+                        print(f"Reverse query failed for {current} {pid} on {endpoint}: {e}", file=sys.stderr)
+                        continue
+                    found = []
+                    for row in rows:
+                        uri = row.get("subject", {}).get("value", "")
+                        subject = uri.rsplit("/", 1)[-1]
+                        if QID_RE.match(subject):
+                            found.append(subject)
+                    ensure_entities(found)
+                    for subject in found:
+                        key = (subject, pid, current)
+                        if key not in edge_map:
+                            edge_map[key] = make_edge(subject, current, pid, reverse_label, "incoming", depth + 1, endpoint)
+                        if subject not in depths and len(depths) < max_nodes:
+                            depths[subject] = depth + 1
+                            frontier.append(subject)
+
+    all_qids = sorted(depths.keys(), key=lambda q: (depths[q], int(q[1:])))
+    ensure_entities(all_qids)
+
+    # Fetch property entities and target entities used only as facet/class labels.
+    configured_property_ids = (
+        set(outgoing_props.keys())
+        | set(incoming_props.keys())
+        | set(config.get("date_properties", []))
+        | set(config.get("url_properties", []))
+        | set(config.get("identifier_properties", []))
+        | set(config.get("coordinate_properties", []))
+        | {pid for vals in config.get("facet_properties", {}).values() for pid in vals}
+        | set(config.get("derived_relationships", {}).get("shared_properties", {}).keys())
+    )
+    property_ids = sorted({e[1] for e in edge_map.keys()} | configured_property_ids)
+    prop_entities = client.wbgetentities(property_ids, language=language)
+    prop_labels = {pid: entity_label(ent, language, pid) for pid, ent in prop_entities.items()}
+
+    # Ensure labels for facet target qids and relationship targets.
+    referenced_qids: Set[str] = set(all_qids)
+    label_pids = allowed_reference_properties(config, outgoing_props, incoming_props)
+    for ent in entity_cache.values():
+        for pid in label_pids:
+            for _pid, parsed, _claim in iter_claim_values(ent, pid):
+                if parsed.get("kind") == "entity" and QID_RE.match(parsed.get("id", "")):
+                    referenced_qids.add(parsed["id"])
+    for classes in config.get("category_classes", {}).values():
+        referenced_qids.update(q for q in classes if QID_RE.match(q))
+    ensure_entities(referenced_qids)
+
+    label_map = {qid: entity_label(entity_cache.get(qid), language, qid) for qid in referenced_qids}
+
+    category_inferred = run_category_inference(client, endpoints, all_qids, config.get("category_classes", {}))
+
+    explicit_edges = []
+    for (src, pid, tgt), e in edge_map.items():
+        configured_relation_label = e.get("relation_label") or e.get("property_label") or pid
+        official_property_label = prop_labels.get(pid, e.get("property_label", pid))
+        e["property_label"] = official_property_label
+        e["relation_label"] = configured_relation_label if configured_relation_label != pid else official_property_label
+        explicit_edges.append(e)
+    explicit_edges.sort(key=lambda e: (e.get("hop", 99), e["source_qid"], e["property_pid"], e["target_qid"]))
+
+    derived_edges = derive_relationships(explicit_edges, label_map, config)
+    all_relationships = explicit_edges + derived_edges
+
+    # Build incoming/outgoing adjacency counts.
+    out_counts = Counter(e["source_qid"] for e in explicit_edges)
+    in_counts = Counter(e["target_qid"] for e in explicit_edges)
+
+    entities_out: List[dict] = []
+    for qid in all_qids:
+        ent = entity_cache.get(qid, {})
+        label = entity_label(ent, language, qid)
+        description = entity_description(ent, language)
+        aliases = entity_aliases(ent, language)
+        facets_qids = collect_facets(ent, config.get("facet_properties", {}))
+        facets_labels = {name: [label_map.get(v, v) for v in vals] for name, vals in facets_qids.items()}
+        type_qids = facets_qids.get("resource_types", [])
+        type_labels = [label_map.get(v, v) for v in type_qids]
+        categories = sorted(category_inferred.get(qid, set()))
+        dates = collect_dates(ent, config.get("date_properties", []))
+        years = sorted({d["year"] for vals in dates.values() for d in vals if isinstance(d.get("year"), int)})
+        first_year = years[0] if years else None
+        urls = collect_urls(ent, config.get("url_properties", []))
+        identifiers = collect_identifiers(ent, config.get("identifier_properties", []))
+        coordinates = collect_coordinates(ent, config.get("coordinate_properties", ["P625"]))
+        text_blob = build_text_blob(label, description, aliases, type_labels, facets_labels)
+        entities_out.append({
+            "qid": qid,
+            "wikidata_url": WD_ENTITY_URL + qid,
+            "uri": WD_ENTITY_URI + qid,
+            "label": label,
+            "description": description,
+            "aliases": aliases,
+            "seed": qid in seed_qids,
+            "depth": depths[qid],
+            "categories": categories,
+            "type_qids": type_qids,
+            "type_labels": type_labels,
+            "facets_qids": facets_qids,
+            "facets_labels": facets_labels,
+            "dates": dates,
+            "years": years,
+            "first_year": first_year,
+            "urls": urls,
+            "identifiers": identifiers,
+            "coordinates": coordinates,
+            "out_degree": out_counts[qid],
+            "in_degree": in_counts[qid],
+            "search_text": text_blob,
+        })
+
+    # Facet counts for app initialization.
+    facet_counts: Dict[str, Counter] = defaultdict(Counter)
+    for ent in entities_out:
+        for cat in ent["categories"]:
+            facet_counts["categories"][cat] += 1
+        for name, vals in ent["facets_labels"].items():
+            for val in vals:
+                facet_counts[name][val] += 1
+        for year in ent["years"]:
+            facet_counts["years"][str(year)] += 1
+    facets_out = {name: [{"label": k, "count": v} for k, v in counts.most_common()] for name, counts in facet_counts.items()}
+
+    metadata = {
+        "generated_at": now_iso(),
+        "seed_qids": seed_qids,
+        "max_hops": max_hops,
+        "max_nodes": max_nodes,
+        "include_incoming": bool(args.include_incoming),
+        "entity_count": len(entities_out),
+        "explicit_relationship_count": len(explicit_edges),
+        "derived_relationship_count": len(derived_edges),
+        "source": "Wikidata via wbgetentities + WDQS main/scholarly endpoints",
+        "property_allowlist": config.get("_property_allowlist") or allowlist_report,
+        "active_property_counts": {
+            "outgoing": len(outgoing_props),
+            "incoming": len(incoming_props),
+            "dates": len(config.get("date_properties", [])),
+            "urls": len(config.get("url_properties", [])),
+            "identifiers": len(config.get("identifier_properties", [])),
+            "coordinates": len(config.get("coordinate_properties", [])),
+            "derived_shared_properties": len(config.get("derived_relationships", {}).get("shared_properties", {})),
+        },
+        "notes": [
+            "Graph expansion is property-allowlisted and bounded; this is not a complete Wikidata neighborhood.",
+            "Explicit edges are truthy/current Wikidata statements when obtained from entity JSON or WDQS direct properties.",
+            "Derived relationships are catalog convenience links based on shared topics, people, places, and containers.",
+            "Date, URL, identifier, and coordinate properties are extracted onto resource records but do not create graph-neighborhood expansion by themselves.",
+        ],
+    }
+
+    out_dir = args.out
+    save_json(os.path.join(out_dir, "entities.json"), entities_out)
+    save_json(os.path.join(out_dir, "relationships.json"), all_relationships)
+    save_json(os.path.join(out_dir, "explicit_relationships.json"), explicit_edges)
+    save_json(os.path.join(out_dir, "derived_relationships.json"), derived_edges)
+    save_json(os.path.join(out_dir, "facets.json"), facets_out)
+    save_json(os.path.join(out_dir, "metadata.json"), metadata)
+    if property_allowlist is not None:
+        save_json(os.path.join(out_dir, "property_allowlist.json"), property_allowlist)
+    else:
+        save_json(os.path.join(out_dir, "property_allowlist.json"), allowlist_report)
+
+    write_csv(os.path.join(out_dir, "entities.csv"), entities_out, [
+        "qid", "label", "description", "categories", "type_labels", "first_year", "depth", "seed", "wikidata_url", "out_degree", "in_degree"
+    ])
+    write_csv(os.path.join(out_dir, "relationships.csv"), all_relationships, [
+        "relationship_type", "source_qid", "target_qid", "property_pid", "property_label", "shared_qid", "shared_label", "evidence"
+    ])
+
+    print(json.dumps(metadata, indent=2))
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Build Resource Hub static data from Wikidata QIDs")
+    parser.add_argument("--seed", default="seed-qids.txt", help="Path to seed QID list")
+    parser.add_argument("--config", default="hub_config.json", help="Path to configuration JSON")
+    parser.add_argument("--property-allowlist", default=None, help="Optional override path for the Wikidata property allow-list JSON")
+    parser.add_argument("--out", default="data", help="Output directory for static data")
+    parser.add_argument("--max-hops", type=int, default=None, help="Override max_hops")
+    parser.add_argument("--max-nodes", type=int, default=None, help="Override max_nodes")
+    parser.add_argument("--include-incoming", action="store_true", help="Also query bounded incoming edges for selected properties")
+    parser.add_argument("--validate-config", action="store_true", help="Validate and summarize config/allow-list without contacting Wikidata")
+    return parser.parse_args()
+
+
+if __name__ == "__main__":
+    try:
+        build(parse_args())
+    except KeyboardInterrupt:
+        print("Interrupted", file=sys.stderr)
+        sys.exit(130)

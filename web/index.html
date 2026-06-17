@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resource Hub PoC</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Resource Hub PoC</h1>
+      <p class="tagline">Search and browse a bounded Wikidata-derived resource catalog without requiring knowledge of graphs or SPARQL.</p>
+    </div>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <main class="layout">
+    <aside class="filters">
+      <section>
+        <label for="q" class="label">Search</label>
+        <input id="q" class="search" type="search" placeholder="Try a keyword, person, topic, place…" autocomplete="off" />
+      </section>
+
+      <section class="date-range">
+        <div class="label">Year range</div>
+        <div class="row">
+          <input id="yearMin" type="number" placeholder="from" />
+          <input id="yearMax" type="number" placeholder="to" />
+        </div>
+      </section>
+
+      <section>
+        <div class="label">Resource category</div>
+        <div id="categoryFilters" class="facet"></div>
+      </section>
+
+      <section>
+        <div class="label">Topics</div>
+        <div id="topicFilters" class="facet"></div>
+      </section>
+
+      <section>
+        <div class="label">People</div>
+        <div id="peopleFilters" class="facet"></div>
+      </section>
+
+      <section>
+        <div class="label">Places</div>
+        <div id="placeFilters" class="facet"></div>
+      </section>
+
+      <section>
+        <button id="clear" class="button secondary">Clear filters</button>
+        <button id="exportCsv" class="button">Export visible CSV</button>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div class="summary" id="summary"></div>
+      <div id="cards" class="cards"></div>
+    </section>
+  </main>
+
+  <dialog id="detailDialog" class="dialog">
+    <button id="closeDialog" class="close" aria-label="Close">×</button>
+    <div id="detail"></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

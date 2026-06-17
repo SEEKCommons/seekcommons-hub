@@ -1,0 +1,74 @@
+{
+  "max_hops": 2,
+  "max_nodes": 1500,
+  "outgoing_limit_per_property_per_qid": 100,
+  "incoming_limit_per_property_per_qid": 75,
+  "request_pause_seconds": 0.2,
+  "language": "en",
+  "user_agent": "SEEKCommons-Resource-Hub-PoC/0.1 (https://seekcommons.org; contact: replace-me@example.org)",
+  "sparql_endpoints": [
+    "https://query-main.wikidata.org/sparql",
+    "https://query-scholarly.wikidata.org/sparql"
+  ],
+  "property_allowlist_path": "property_allowlist.json",
+  "property_allowlist_strict": true,
+  "category_classes": {
+    "person": [
+      "Q5"
+    ],
+    "publication": [
+      "Q13442814",
+      "Q732577",
+      "Q571",
+      "Q580922",
+      "Q23927052",
+      "Q54670950",
+      "Q59387148",
+      "Q187685",
+      "Q1266946"
+    ],
+    "dataset": [
+      "Q1172284",
+      "Q120123898"
+    ],
+    "software": [
+      "Q7397",
+      "Q341"
+    ],
+    "hardware": [
+      "Q3966",
+      "Q811701"
+    ],
+    "project": [
+      "Q170584",
+      "Q1298668",
+      "Q166118"
+    ],
+    "organization": [
+      "Q43229",
+      "Q3918",
+      "Q2385804"
+    ],
+    "event": [
+      "Q1656682",
+      "Q2020153"
+    ],
+    "grant": [
+      "Q230788"
+    ],
+    "place": [
+      "Q2221906",
+      "Q17334923",
+      "Q6256",
+      "Q515",
+      "Q82794"
+    ],
+    "method": [
+      "Q2695280",
+      "Q1799072"
+    ]
+  },
+  "derived_relationships": {
+    "max_pairs_per_shared_value": 250
+  }
+}

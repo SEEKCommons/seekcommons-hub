@@ -1,0 +1,477 @@
+relationship_type,source_qid,target_qid,property_pid,property_label,shared_qid,shared_label,evidence
+explicit,Q1042294,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q1065955,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q1068999,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q111263076,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q111292696,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q116294401,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q117187377,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q117279887,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q117280941,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q1198969,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q1199348,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q121946147,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q121946148,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q121951803,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q121971046,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q121972589,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q121984998,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q121985076,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q121986512,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q121986523,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q122024403,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q122036585,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q122122845,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q126718323,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q126720025,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q133358708,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q134174334,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q134175008,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q134392323,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q134392350,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q134392361,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q135191720,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q136562432,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q137507811,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q137844336,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q15706571,Q42,P170,creator,,,https://query-main.wikidata.org/sparql
+explicit,Q187655,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q1879675,Q42,P170,creator,,,https://query-main.wikidata.org/sparql
+explicit,Q2073118,Q42,P170,creator,,,https://query-main.wikidata.org/sparql
+explicit,Q20736364,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q20793895,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q20898239,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q23045921,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q23663697,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q25169,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q264685,Q42,P170,creator,,,https://query-main.wikidata.org/sparql
+explicit,Q2754997,Q42,P170,creator,,,https://query-main.wikidata.org/sparql
+explicit,Q280418,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q285194,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q3029691,Q42,P170,creator,,,https://query-main.wikidata.org/sparql
+explicit,Q3107329,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q3521267,Q42,P170,creator,,,https://query-main.wikidata.org/sparql
+explicit,Q42,Q3238422,P101,field of work,,,wikidata_entity_json
+explicit,Q42,Q3520623,P108,employer,,,wikidata_entity_json
+explicit,Q42,Q9531,P108,employer,,,wikidata_entity_json
+explicit,Q42,Q105085344,P1343,described by source,,,wikidata_entity_json
+explicit,Q42,Q5,P31,instance of,,,wikidata_entity_json
+explicit,Q42,Q5610831,P463,member of,,,wikidata_entity_json
+explicit,Q42,Q857679,P463,member of,,,wikidata_entity_json
+explicit,Q42,Q20736364,P800,notable work,,,wikidata_entity_json
+explicit,Q42,Q25169,P800,notable work,,,wikidata_entity_json
+explicit,Q42,Q7758404,P800,notable work,,,wikidata_entity_json
+explicit,Q42395533,Q42,P921,main subject,,,https://query-main.wikidata.org/sparql
+explicit,Q44272786,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q44272937,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q468135,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q5301192,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q55109472,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q578895,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q5871811,Q42,P921,main subject,,,https://query-main.wikidata.org/sparql
+explicit,Q60412079,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q60488168,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q613901,Q42,P170,creator,,,https://query-main.wikidata.org/sparql
+explicit,Q637202,Q42,P170,creator,,,https://query-main.wikidata.org/sparql
+explicit,Q673644,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q721,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q72941538,Q42,P170,creator,,,https://query-main.wikidata.org/sparql
+explicit,Q7587479,Q42,P170,creator,,,https://query-main.wikidata.org/sparql
+explicit,Q7739857,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q7758404,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q7771858,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q779920,Q42,P170,creator,,,https://query-main.wikidata.org/sparql
+explicit,Q847094,Q42,P170,creator,,,https://query-main.wikidata.org/sparql
+explicit,Q875382,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q902712,Q42,P50,author,,,https://query-main.wikidata.org/sparql
+explicit,Q928321,Q42,P170,creator,,,https://query-main.wikidata.org/sparql
+explicit,Q959519,Q42,P170,creator,,,https://query-main.wikidata.org/sparql
+explicit,Q96592799,Q42,P170,creator,,,https://query-main.wikidata.org/sparql
+explicit,Q98557758,Q42,P170,creator,,,https://query-main.wikidata.org/sparql
+derived,Q1042294,Q1065955,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q1068999,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q111263076,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q111292696,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q116294401,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q117187377,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q117279887,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q117280941,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q1198969,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q1199348,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q121946147,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q121946148,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q121951803,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q121971046,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q121972589,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q121984998,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q121985076,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q121986512,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q121986523,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q122024403,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q122036585,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q122122845,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q126718323,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q126720025,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q133358708,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q134174334,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q134175008,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q134392323,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q134392350,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q134392361,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q135191720,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q136562432,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q137507811,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q137844336,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q187655,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q20736364,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q20793895,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q20898239,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q23045921,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q23663697,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q25169,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q280418,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q285194,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q3107329,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q44272786,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q44272937,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q468135,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q5301192,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q55109472,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q578895,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q60412079,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q60488168,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q673644,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q721,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q7739857,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q7758404,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q7771858,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q875382,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1042294,Q902712,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q1068999,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q111263076,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q111292696,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q116294401,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q117187377,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q117279887,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q117280941,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q1198969,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q1199348,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q121946147,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q121946148,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q121951803,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q121971046,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q121972589,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q121984998,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q121985076,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q121986512,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q121986523,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q122024403,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q122036585,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q122122845,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q126718323,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q126720025,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q133358708,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q134174334,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q134175008,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q134392323,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q134392350,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q134392361,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q135191720,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q136562432,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q137507811,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q137844336,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q187655,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q20736364,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q20793895,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q20898239,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q23045921,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q23663697,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q25169,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q280418,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q285194,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q3107329,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q44272786,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q44272937,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q468135,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q5301192,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q55109472,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q578895,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q60412079,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q60488168,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q673644,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q721,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q7739857,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q7758404,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q7771858,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q875382,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1065955,Q902712,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q111263076,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q111292696,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q116294401,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q117187377,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q117279887,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q117280941,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q1198969,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q1199348,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q121946147,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q121946148,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q121951803,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q121971046,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q121972589,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q121984998,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q121985076,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q121986512,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q121986523,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q122024403,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q122036585,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q122122845,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q126718323,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q126720025,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q133358708,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q134174334,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q134175008,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q134392323,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q134392350,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q134392361,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q135191720,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q136562432,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q137507811,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q137844336,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q187655,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q20736364,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q20793895,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q20898239,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q23045921,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q23663697,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q25169,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q280418,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q285194,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q3107329,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q44272786,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q44272937,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q468135,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q5301192,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q55109472,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q578895,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q60412079,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q60488168,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q673644,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q721,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q7739857,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q7758404,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q7771858,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q875382,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1068999,Q902712,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q111292696,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q116294401,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q117187377,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q117279887,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q117280941,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q1198969,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q1199348,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q121946147,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q121946148,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q121951803,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q121971046,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q121972589,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q121984998,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q121985076,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q121986512,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q121986523,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q122024403,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q122036585,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q122122845,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q126718323,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q126720025,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q133358708,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q134174334,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q134175008,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q134392323,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q134392350,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q134392361,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q135191720,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q136562432,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q137507811,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q137844336,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q187655,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q20736364,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q20793895,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q20898239,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q23045921,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q23663697,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q25169,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q280418,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q285194,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q3107329,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q44272786,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q44272937,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q468135,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q5301192,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q55109472,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q578895,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q60412079,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q60488168,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q673644,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q721,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q7739857,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q7758404,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q7771858,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q875382,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111263076,Q902712,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111292696,Q116294401,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111292696,Q117187377,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111292696,Q117279887,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111292696,Q117280941,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111292696,Q1198969,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111292696,Q1199348,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111292696,Q121946147,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111292696,Q121946148,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111292696,Q121951803,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111292696,Q121971046,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111292696,Q121972589,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111292696,Q121984998,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111292696,Q121985076,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111292696,Q121986512,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111292696,Q121986523,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111292696,Q122024403,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111292696,Q122036585,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111292696,Q122122845,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111292696,Q126718323,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q111292696,Q126720025,P50,same author,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q15706571,Q1879675,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q15706571,Q2073118,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q15706571,Q264685,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q15706571,Q2754997,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q15706571,Q3029691,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q15706571,Q3521267,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q15706571,Q613901,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q15706571,Q637202,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q15706571,Q72941538,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q15706571,Q7587479,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q15706571,Q779920,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q15706571,Q847094,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q15706571,Q928321,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q15706571,Q959519,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q15706571,Q96592799,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q15706571,Q98557758,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1879675,Q2073118,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1879675,Q264685,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1879675,Q2754997,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1879675,Q3029691,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1879675,Q3521267,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1879675,Q613901,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1879675,Q637202,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1879675,Q72941538,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1879675,Q7587479,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1879675,Q779920,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1879675,Q847094,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1879675,Q928321,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1879675,Q959519,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1879675,Q96592799,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q1879675,Q98557758,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2073118,Q264685,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2073118,Q2754997,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2073118,Q3029691,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2073118,Q3521267,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2073118,Q613901,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2073118,Q637202,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2073118,Q72941538,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2073118,Q7587479,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2073118,Q779920,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2073118,Q847094,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2073118,Q928321,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2073118,Q959519,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2073118,Q96592799,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2073118,Q98557758,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q264685,Q2754997,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q264685,Q3029691,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q264685,Q3521267,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q264685,Q613901,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q264685,Q637202,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q264685,Q72941538,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q264685,Q7587479,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q264685,Q779920,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q264685,Q847094,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q264685,Q928321,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q264685,Q959519,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q264685,Q96592799,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q264685,Q98557758,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2754997,Q3029691,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2754997,Q3521267,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2754997,Q613901,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2754997,Q637202,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2754997,Q72941538,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2754997,Q7587479,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2754997,Q779920,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2754997,Q847094,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2754997,Q928321,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2754997,Q959519,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2754997,Q96592799,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q2754997,Q98557758,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q3029691,Q3521267,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q3029691,Q613901,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q3029691,Q637202,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q3029691,Q72941538,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q3029691,Q7587479,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q3029691,Q779920,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q3029691,Q847094,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q3029691,Q928321,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q3029691,Q959519,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q3029691,Q96592799,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q3029691,Q98557758,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q3521267,Q613901,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q3521267,Q637202,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q3521267,Q72941538,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q3521267,Q7587479,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q3521267,Q779920,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q3521267,Q847094,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q3521267,Q928321,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q3521267,Q959519,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q3521267,Q96592799,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q3521267,Q98557758,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q613901,Q637202,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q613901,Q72941538,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q613901,Q7587479,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q613901,Q779920,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q613901,Q847094,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q613901,Q928321,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q613901,Q959519,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q613901,Q96592799,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q613901,Q98557758,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q637202,Q72941538,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q637202,Q7587479,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q637202,Q779920,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q637202,Q847094,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q637202,Q928321,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q637202,Q959519,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q637202,Q96592799,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q637202,Q98557758,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q72941538,Q7587479,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q72941538,Q779920,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q72941538,Q847094,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q72941538,Q928321,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q72941538,Q959519,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q72941538,Q96592799,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q72941538,Q98557758,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q7587479,Q779920,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q7587479,Q847094,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q7587479,Q928321,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q7587479,Q959519,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q7587479,Q96592799,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q7587479,Q98557758,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q779920,Q847094,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q779920,Q928321,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q779920,Q959519,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q779920,Q96592799,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q779920,Q98557758,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q847094,Q928321,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q847094,Q959519,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q847094,Q96592799,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q847094,Q98557758,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q928321,Q959519,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q928321,Q96592799,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q928321,Q98557758,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q959519,Q96592799,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q959519,Q98557758,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q96592799,Q98557758,P170,same creator,Q42,Douglas Adams,derived_from_shared_statement
+derived,Q42395533,Q5871811,P921,shares topic,Q42,Douglas Adams,derived_from_shared_statement

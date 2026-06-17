@@ -1,0 +1,5288 @@
+[
+  {
+    "qid": "Q42",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q42",
+    "uri": "http://www.wikidata.org/entity/Q42",
+    "label": "Douglas Adams",
+    "description": "British science fiction writer and humorist (1952–2001)",
+    "aliases": [],
+    "seed": true,
+    "depth": 0,
+    "categories": [
+      "person"
+    ],
+    "type_qids": [
+      "Q5"
+    ],
+    "type_labels": [
+      "human"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q9531",
+        "Q3520623",
+        "Q857679",
+        "Q5610831"
+      ],
+      "resource_types": [
+        "Q5"
+      ],
+      "topics": [
+        "Q3238422"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "British Broadcasting Corporation",
+        "The Digital Village",
+        "Footlights",
+        "Groucho Club"
+      ],
+      "resource_types": [
+        "human"
+      ],
+      "topics": [
+        "science fiction literature"
+      ]
+    },
+    "dates": {
+      "P569": [
+        {
+          "raw": "+1952-03-11T00:00:00Z",
+          "display": "1952-03-11",
+          "year": 1952,
+          "precision": 11
+        }
+      ],
+      "P570": [
+        {
+          "raw": "+2001-05-11T00:00:00Z",
+          "display": "2001-05-11",
+          "year": 2001,
+          "precision": 11
+        }
+      ]
+    },
+    "years": [
+      1952,
+      2001
+    ],
+    "first_year": 1952,
+    "urls": {
+      "P856": [
+        "https://douglasadams.com"
+      ],
+      "P973": [
+        "https://baike.sogou.com/v367134.htm",
+        "https://baike.sogou.com/v815123.htm"
+      ]
+    },
+    "identifiers": {
+      "P213": [
+        "0000000080456315"
+      ],
+      "P214": [
+        "113230702"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 10,
+    "in_degree": 79,
+    "search_text": "Douglas Adams\nBritish science fiction writer and humorist (1952–2001)\nhuman\nBritish Broadcasting Corporation The Digital Village Footlights Groucho Club\nhuman\nscience fiction literature"
+  },
+  {
+    "qid": "Q5",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q5",
+    "uri": "http://www.wikidata.org/entity/Q5",
+    "label": "human",
+    "description": "any single member of Homo sapiens, unique extant species of the genus Homo",
+    "aliases": [
+      "human being",
+      "people",
+      "nonfictional human",
+      "non-fictional human",
+      "person",
+      "individual Homo sapiens",
+      "modern human"
+    ],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q55983715"
+    ],
+    "type_labels": [
+      "organisms known by a particular common name"
+    ],
+    "facets_qids": {
+      "resource_types": [
+        "Q55983715"
+      ]
+    },
+    "facets_labels": {
+      "resource_types": [
+        "organisms known by a particular common name"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 0,
+    "in_degree": 1,
+    "search_text": "human\nany single member of Homo sapiens, unique extant species of the genus Homo\nhuman being people nonfictional human non-fictional human person individual Homo sapiens modern human\norganisms known by a particular common name\norganisms known by a particular common name"
+  },
+  {
+    "qid": "Q721",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q721",
+    "uri": "http://www.wikidata.org/entity/Q721",
+    "label": "Life, the Universe and Everything",
+    "description": "1982 novel by Douglas Adams",
+    "aliases": [
+      "Life, the universe, and everything"
+    ],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q7725634"
+    ],
+    "type_labels": [
+      "literary work"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q3892930",
+        "Q5659457"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "places": [
+        "Q145"
+      ],
+      "resource_types": [
+        "Q7725634"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Pan Books",
+        "Harmony Books"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "places": [
+        "United Kingdom"
+      ],
+      "resource_types": [
+        "literary work"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1982-08-00T00:00:00Z",
+          "display": "1982-08",
+          "year": 1982,
+          "precision": 10
+        }
+      ]
+    },
+    "years": [
+      1982
+    ],
+    "first_year": 1982,
+    "urls": {},
+    "identifiers": {
+      "P214": [
+        "213998319"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Life, the Universe and Everything\n1982 novel by Douglas Adams\nLife, the universe, and everything\nliterary work\nPan Books Harmony Books\nDouglas Adams\nUnited Kingdom\nliterary work"
+  },
+  {
+    "qid": "Q9531",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q9531",
+    "uri": "http://www.wikidata.org/entity/Q9531",
+    "label": "British Broadcasting Corporation",
+    "description": "British public service broadcaster",
+    "aliases": [
+      "BBC"
+    ],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "organization"
+    ],
+    "type_qids": [
+      "Q1126006"
+    ],
+    "type_labels": [
+      "public broadcaster"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q166400",
+        "Q37033",
+        "Q5275956",
+        "Q3247706",
+        "Q18208140"
+      ],
+      "places": [
+        "Q145",
+        "Q84",
+        "Q2914560"
+      ],
+      "resource_types": [
+        "Q1126006"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "European Broadcasting Union",
+        "World Wide Web Consortium",
+        "Digital Preservation Coalition",
+        "Permanent Committee on Geographical Names",
+        "International Federation of Television Archives"
+      ],
+      "places": [
+        "United Kingdom",
+        "London",
+        "Broadcasting House"
+      ],
+      "resource_types": [
+        "public broadcaster"
+      ]
+    },
+    "dates": {
+      "P571": [
+        {
+          "raw": "+1927-01-01T00:00:00Z",
+          "display": "1927-01-01",
+          "year": 1927,
+          "precision": 11
+        }
+      ]
+    },
+    "years": [
+      1927
+    ],
+    "first_year": 1927,
+    "urls": {
+      "P856": [
+        "https://bbc.com",
+        "https://bbc.co.uk"
+      ],
+      "P973": [
+        "https://wikispooks.com/wiki/BBC"
+      ]
+    },
+    "identifiers": {
+      "P213": [
+        "000000012375150X",
+        "000000009830888X"
+      ],
+      "P214": [
+        "127458402"
+      ],
+      "P2427": [
+        "grid.28371.3f"
+      ]
+    },
+    "coordinates": [
+      {
+        "property_pid": "P625",
+        "latitude": 51.518563,
+        "longitude": -0.143774,
+        "precision": 1e-06,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      }
+    ],
+    "out_degree": 0,
+    "in_degree": 1,
+    "search_text": "British Broadcasting Corporation\nBritish public service broadcaster\nBBC\npublic broadcaster\nEuropean Broadcasting Union World Wide Web Consortium Digital Preservation Coalition Permanent Committee on Geographical Names International Federation of Television Archives\nUnited Kingdom London Broadcasting House\npublic broadcaster"
+  },
+  {
+    "qid": "Q25169",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q25169",
+    "uri": "http://www.wikidata.org/entity/Q25169",
+    "label": "The Hitchhiker's Guide to the Galaxy",
+    "description": "1979–1992 series of five books by Douglas Adams",
+    "aliases": [
+      "Hitchhiker's Guide to the Galaxy",
+      "H2G2",
+      "HG2G",
+      "HHGTTG",
+      "The Hitchhiker's Guide to the Galaxy pentalogy"
+    ],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q17710986",
+      "Q1667921"
+    ],
+    "type_labels": [
+      "literary pentalogy",
+      "novel series"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42",
+        "Q211893"
+      ],
+      "places": [
+        "Q145"
+      ],
+      "resource_types": [
+        "Q17710986",
+        "Q1667921"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams",
+        "Eoin Colfer"
+      ],
+      "places": [
+        "United Kingdom"
+      ],
+      "resource_types": [
+        "literary pentalogy",
+        "novel series"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1979-00-00T00:00:00Z",
+          "display": "1979",
+          "year": 1979,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      1979
+    ],
+    "first_year": 1979,
+    "urls": {
+      "P856": [
+        "http://www.bbc.co.uk/radio4/hitchhikers/",
+        "http://www.bbc.co.uk/cult/hitchhikers/"
+      ]
+    },
+    "identifiers": {
+      "P214": [
+        "182157875"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 1,
+    "search_text": "The Hitchhiker's Guide to the Galaxy\n1979–1992 series of five books by Douglas Adams\nHitchhiker's Guide to the Galaxy H2G2 HG2G HHGTTG The Hitchhiker's Guide to the Galaxy pentalogy\nliterary pentalogy novel series\nDouglas Adams Eoin Colfer\nUnited Kingdom\nliterary pentalogy novel series"
+  },
+  {
+    "qid": "Q187655",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q187655",
+    "uri": "http://www.wikidata.org/entity/Q187655",
+    "label": "Mostly Harmless",
+    "description": "1992 novel by Douglas Adams",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q7725634"
+    ],
+    "type_labels": [
+      "literary work"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "places": [
+        "Q145"
+      ],
+      "resource_types": [
+        "Q7725634"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "places": [
+        "United Kingdom"
+      ],
+      "resource_types": [
+        "literary work"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1992-00-00T00:00:00Z",
+          "display": "1992",
+          "year": 1992,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      1992
+    ],
+    "first_year": 1992,
+    "urls": {},
+    "identifiers": {
+      "P214": [
+        "240623213"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Mostly Harmless\n1992 novel by Douglas Adams\nliterary work\nDouglas Adams\nUnited Kingdom\nliterary work"
+  },
+  {
+    "qid": "Q264685",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q264685",
+    "uri": "http://www.wikidata.org/entity/Q264685",
+    "label": "Marvin the Paranoid Android",
+    "description": "robot in The Hitchhiker's Guide to The Galaxy",
+    "aliases": [
+      "The Paranoid Android",
+      "Marvin"
+    ],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q18327510",
+      "Q15773347",
+      "Q3658341"
+    ],
+    "type_labels": [
+      "fictional robot",
+      "film character",
+      "literary character"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q18327510",
+        "Q15773347",
+        "Q3658341"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "fictional robot",
+        "film character",
+        "literary character"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Marvin the Paranoid Android\nrobot in The Hitchhiker's Guide to The Galaxy\nThe Paranoid Android Marvin\nfictional robot film character literary character\nDouglas Adams\nfictional robot film character literary character"
+  },
+  {
+    "qid": "Q280418",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q280418",
+    "uri": "http://www.wikidata.org/entity/Q280418",
+    "label": "The Hitchhiker's Guide to the Galaxy Primary and Secondary Phases",
+    "description": "radio series written by Douglas Adams",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication",
+      "software"
+    ],
+    "type_qids": [
+      "Q386724",
+      "Q3511312"
+    ],
+    "type_labels": [
+      "work",
+      "radio drama series"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q386724",
+        "Q3511312"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "work",
+        "radio drama series"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "The Hitchhiker's Guide to the Galaxy Primary and Secondary Phases\nradio series written by Douglas Adams\nwork radio drama series\nDouglas Adams\nwork radio drama series"
+  },
+  {
+    "qid": "Q285194",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q285194",
+    "uri": "http://www.wikidata.org/entity/Q285194",
+    "label": "h2g2",
+    "description": "British-based collaborative online encyclopedia project",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "organization",
+      "publication",
+      "software"
+    ],
+    "type_qids": [
+      "Q615699"
+    ],
+    "type_labels": [
+      "online encyclopedia"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q615699"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "online encyclopedia"
+      ]
+    },
+    "dates": {
+      "P571": [
+        {
+          "raw": "+1999-04-28T00:00:00Z",
+          "display": "1999-04-28",
+          "year": 1999,
+          "precision": 11
+        }
+      ]
+    },
+    "years": [
+      1999
+    ],
+    "first_year": 1999,
+    "urls": {
+      "P856": [
+        "https://h2g2.com/"
+      ]
+    },
+    "identifiers": {
+      "P214": [
+        "135088364"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "h2g2\nBritish-based collaborative online encyclopedia project\nonline encyclopedia\nDouglas Adams\nonline encyclopedia"
+  },
+  {
+    "qid": "Q468135",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q468135",
+    "uri": "http://www.wikidata.org/entity/Q468135",
+    "label": "The Salmon of Doubt",
+    "description": "2002 book by Douglas Adams",
+    "aliases": [
+      "The Salmon of Doubt: Hitchhiking the Galaxy One Last Time"
+    ],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q7725634"
+    ],
+    "type_labels": [
+      "literary work"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q6273015",
+        "Q7206385"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "places": [
+        "Q145"
+      ],
+      "resource_types": [
+        "Q7725634"
+      ],
+      "topics": [
+        "Q2754997",
+        "Q370775",
+        "Q131538",
+        "Q146",
+        "Q8588",
+        "Q66672517"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Heinemann",
+        "Pocket Books"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "places": [
+        "United Kingdom"
+      ],
+      "resource_types": [
+        "literary work"
+      ],
+      "topics": [
+        "Dirk Gently",
+        "ABQ BioPark Zoo",
+        "Capybara",
+        "cat",
+        "Schrödinger's cat",
+        "Gusty Winds May Exist (La Bajada)"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2002-00-00T00:00:00Z",
+          "display": "2002",
+          "year": 2002,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2002
+    ],
+    "first_year": 2002,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "The Salmon of Doubt\n2002 book by Douglas Adams\nThe Salmon of Doubt: Hitchhiking the Galaxy One Last Time\nliterary work\nHeinemann Pocket Books\nDouglas Adams\nUnited Kingdom\nliterary work\nDirk Gently ABQ BioPark Zoo Capybara cat Schrödinger's cat Gusty Winds May Exist (La Bajada)"
+  },
+  {
+    "qid": "Q578895",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q578895",
+    "uri": "http://www.wikidata.org/entity/Q578895",
+    "label": "The Restaurant at the End of the Universe",
+    "description": "1980 novel by Douglas Adams",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q7725634"
+    ],
+    "type_labels": [
+      "literary work"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "places": [
+        "Q145"
+      ],
+      "resource_types": [
+        "Q7725634"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "places": [
+        "United Kingdom"
+      ],
+      "resource_types": [
+        "literary work"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1980-00-00T00:00:00Z",
+          "display": "1980",
+          "year": 1980,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      1980
+    ],
+    "first_year": 1980,
+    "urls": {},
+    "identifiers": {
+      "P214": [
+        "200809234"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "The Restaurant at the End of the Universe\n1980 novel by Douglas Adams\nliterary work\nDouglas Adams\nUnited Kingdom\nliterary work"
+  },
+  {
+    "qid": "Q613901",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q613901",
+    "uri": "http://www.wikidata.org/entity/Q613901",
+    "label": "Arthur Dent",
+    "description": "fictional character",
+    "aliases": [
+      "Arthur Philip Dent"
+    ],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q15632617",
+      "Q3658341"
+    ],
+    "type_labels": [
+      "fictional human",
+      "literary character"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q1191294"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q15632617",
+        "Q3658341"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "BBC Radio"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "fictional human",
+        "literary character"
+      ]
+    },
+    "dates": {
+      "P569": [
+        {
+          "raw": "+2000-00-00T00:00:00Z",
+          "display": "2000",
+          "year": 2000,
+          "precision": 7
+        }
+      ]
+    },
+    "years": [
+      2000
+    ],
+    "first_year": 2000,
+    "urls": {},
+    "identifiers": {
+      "P214": [
+        "308244044"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Arthur Dent\nfictional character\nArthur Philip Dent\nfictional human literary character\nBBC Radio\nDouglas Adams\nfictional human literary character"
+  },
+  {
+    "qid": "Q637202",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q637202",
+    "uri": "http://www.wikidata.org/entity/Q637202",
+    "label": "Zaphod Beeblebrox",
+    "description": "fictional character in The Hitchhiker's Guide to the Galaxy",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q15632617",
+      "Q3658341"
+    ],
+    "type_labels": [
+      "fictional human",
+      "literary character"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q15632617",
+        "Q3658341"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "fictional human",
+        "literary character"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {
+      "P973": [
+        "https://www.litcharts.com/lit/the-hitchhiker-s-guide-to-the-galaxy/characters/zaphod-beeblebrox",
+        "https://www.bbc.co.uk/cult/hitchhikers/guide/zaphod.shtml"
+      ]
+    },
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Zaphod Beeblebrox\nfictional character in The Hitchhiker's Guide to the Galaxy\nfictional human literary character\nDouglas Adams\nfictional human literary character"
+  },
+  {
+    "qid": "Q673644",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q673644",
+    "uri": "http://www.wikidata.org/entity/Q673644",
+    "label": "The Hitchhiker's Guide to the Galaxy Tertiary to Quintessential Phases",
+    "description": "radio drama series",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication",
+      "software"
+    ],
+    "type_qids": [
+      "Q386724",
+      "Q3511312"
+    ],
+    "type_labels": [
+      "work",
+      "radio drama series"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q386724",
+        "Q3511312"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "work",
+        "radio drama series"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "The Hitchhiker's Guide to the Galaxy Tertiary to Quintessential Phases\nradio drama series\nwork radio drama series\nDouglas Adams\nwork radio drama series"
+  },
+  {
+    "qid": "Q779920",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q779920",
+    "uri": "http://www.wikidata.org/entity/Q779920",
+    "label": "Slartibartfast",
+    "description": "fictional character",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q15632617",
+      "Q3658341"
+    ],
+    "type_labels": [
+      "fictional human",
+      "literary character"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q15632617",
+        "Q3658341"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "fictional human",
+        "literary character"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Slartibartfast\nfictional character\nfictional human literary character\nDouglas Adams\nfictional human literary character"
+  },
+  {
+    "qid": "Q847094",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q847094",
+    "uri": "http://www.wikidata.org/entity/Q847094",
+    "label": "The Hitchhiker's Guide to the Galaxy",
+    "description": "BBC television series",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "method",
+      "publication"
+    ],
+    "type_qids": [
+      "Q5398426"
+    ],
+    "type_labels": [
+      "television series"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "places": [
+        "Q145"
+      ],
+      "resource_types": [
+        "Q5398426"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "places": [
+        "United Kingdom"
+      ],
+      "resource_types": [
+        "television series"
+      ]
+    },
+    "dates": {
+      "P580": [
+        {
+          "raw": "+1981-01-05T00:00:00Z",
+          "display": "1981-01-05",
+          "year": 1981,
+          "precision": 11
+        }
+      ],
+      "P582": [
+        {
+          "raw": "+1981-02-09T00:00:00Z",
+          "display": "1981-02-09",
+          "year": 1981,
+          "precision": 11
+        }
+      ]
+    },
+    "years": [
+      1981
+    ],
+    "first_year": 1981,
+    "urls": {
+      "P856": [
+        "https://www.bbc.co.uk/cult/hitchhikers/"
+      ]
+    },
+    "identifiers": {
+      "P214": [
+        "264932213"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "The Hitchhiker's Guide to the Galaxy\nBBC television series\ntelevision series\nDouglas Adams\nUnited Kingdom\ntelevision series"
+  },
+  {
+    "qid": "Q857679",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q857679",
+    "uri": "http://www.wikidata.org/entity/Q857679",
+    "label": "Footlights",
+    "description": "amateur theatrical club in Cambridge",
+    "aliases": [
+      "Cambridge University Footlights Dramatic Club"
+    ],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "organization"
+    ],
+    "type_qids": [
+      "Q16334295",
+      "Q43229"
+    ],
+    "type_labels": [
+      "group of humans",
+      "organization"
+    ],
+    "facets_qids": {
+      "resource_types": [
+        "Q16334295",
+        "Q43229"
+      ]
+    },
+    "facets_labels": {
+      "resource_types": [
+        "group of humans",
+        "organization"
+      ]
+    },
+    "dates": {
+      "P571": [
+        {
+          "raw": "+1883-00-00T00:00:00Z",
+          "display": "1883",
+          "year": 1883,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      1883
+    ],
+    "first_year": 1883,
+    "urls": {
+      "P856": [
+        "http://www.cambridgefootlights.org/"
+      ]
+    },
+    "identifiers": {
+      "P214": [
+        "126925680"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 0,
+    "in_degree": 1,
+    "search_text": "Footlights\namateur theatrical club in Cambridge\nCambridge University Footlights Dramatic Club\ngroup of humans organization\ngroup of humans organization"
+  },
+  {
+    "qid": "Q875382",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q875382",
+    "uri": "http://www.wikidata.org/entity/Q875382",
+    "label": "The Meaning of Liff",
+    "description": "humorous dictionary of toponymy and etymology",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q47461344"
+    ],
+    "type_labels": [
+      "written work"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q3892930"
+      ],
+      "people": [
+        "Q42",
+        "Q366162"
+      ],
+      "places": [
+        "Q145"
+      ],
+      "resource_types": [
+        "Q47461344"
+      ],
+      "topics": [
+        "Q485762"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Pan Books"
+      ],
+      "people": [
+        "Douglas Adams",
+        "John Lloyd"
+      ],
+      "places": [
+        "United Kingdom"
+      ],
+      "resource_types": [
+        "written work"
+      ],
+      "topics": [
+        "toponymy"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1983-11-11T00:00:00Z",
+          "display": "1983-11-11",
+          "year": 1983,
+          "precision": 11
+        }
+      ]
+    },
+    "years": [
+      1983
+    ],
+    "first_year": 1983,
+    "urls": {},
+    "identifiers": {
+      "P243": [
+        "14272991"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "The Meaning of Liff\nhumorous dictionary of toponymy and etymology\nwritten work\nPan Books\nDouglas Adams John Lloyd\nUnited Kingdom\nwritten work\ntoponymy"
+  },
+  {
+    "qid": "Q902712",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q902712",
+    "uri": "http://www.wikidata.org/entity/Q902712",
+    "label": "Dirk Gently's Holistic Detective Agency",
+    "description": "1987 novel by Douglas Adams",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q7725634"
+    ],
+    "type_labels": [
+      "literary work"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "places": [
+        "Q145"
+      ],
+      "resource_types": [
+        "Q7725634"
+      ],
+      "topics": [
+        "Q638",
+        "Q182154"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "places": [
+        "United Kingdom"
+      ],
+      "resource_types": [
+        "literary work"
+      ],
+      "topics": [
+        "music",
+        "time travel"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1987-00-00T00:00:00Z",
+          "display": "1987",
+          "year": 1987,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      1987
+    ],
+    "first_year": 1987,
+    "urls": {},
+    "identifiers": {
+      "P243": [
+        "320855177"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Dirk Gently's Holistic Detective Agency\n1987 novel by Douglas Adams\nliterary work\nDouglas Adams\nUnited Kingdom\nliterary work\nmusic time travel"
+  },
+  {
+    "qid": "Q928321",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q928321",
+    "uri": "http://www.wikidata.org/entity/Q928321",
+    "label": "Ford Prefect",
+    "description": "character from The Hitchhiker's Guide to the Galaxy",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q15632617",
+      "Q3658341"
+    ],
+    "type_labels": [
+      "fictional human",
+      "literary character"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q15632617",
+        "Q3658341"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "fictional human",
+        "literary character"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {
+      "P213": [
+        "0000000433889950"
+      ],
+      "P214": [
+        "308244067"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Ford Prefect\ncharacter from The Hitchhiker's Guide to the Galaxy\nfictional human literary character\nDouglas Adams\nfictional human literary character"
+  },
+  {
+    "qid": "Q959519",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q959519",
+    "uri": "http://www.wikidata.org/entity/Q959519",
+    "label": "Trillian",
+    "description": "fictional character",
+    "aliases": [
+      "Tricia McMillan",
+      "Trillian Astra",
+      "Tricia Marie McMillan"
+    ],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q15632617",
+      "Q3658341",
+      "Q15773347"
+    ],
+    "type_labels": [
+      "fictional human",
+      "literary character",
+      "film character"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q15632617",
+        "Q3658341",
+        "Q15773347"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "fictional human",
+        "literary character",
+        "film character"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Trillian\nfictional character\nTricia McMillan Trillian Astra Tricia Marie McMillan\nfictional human literary character film character\nDouglas Adams\nfictional human literary character film character"
+  },
+  {
+    "qid": "Q1042294",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q1042294",
+    "uri": "http://www.wikidata.org/entity/Q1042294",
+    "label": "So Long, and Thanks for All the Fish",
+    "description": "1984 novel by Douglas Adams",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q7725634"
+    ],
+    "type_labels": [
+      "literary work"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "places": [
+        "Q145"
+      ],
+      "resource_types": [
+        "Q7725634"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "places": [
+        "United Kingdom"
+      ],
+      "resource_types": [
+        "literary work"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1984-00-00T00:00:00Z",
+          "display": "1984",
+          "year": 1984,
+          "precision": 9
+        }
+      ],
+      "P571": [
+        {
+          "raw": "+1984-00-00T00:00:00Z",
+          "display": "1984",
+          "year": 1984,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      1984
+    ],
+    "first_year": 1984,
+    "urls": {},
+    "identifiers": {
+      "P214": [
+        "245922319"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "So Long, and Thanks for All the Fish\n1984 novel by Douglas Adams\nliterary work\nDouglas Adams\nUnited Kingdom\nliterary work"
+  },
+  {
+    "qid": "Q1065955",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q1065955",
+    "uri": "http://www.wikidata.org/entity/Q1065955",
+    "label": "Starship Titanic",
+    "description": "1998 adventure video game designed by Douglas Adams",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "method",
+      "software"
+    ],
+    "type_qids": [
+      "Q7889"
+    ],
+    "type_labels": [
+      "video game"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q1756332"
+      ],
+      "people": [
+        "Q42",
+        "Q3520623",
+        "Q1756332"
+      ],
+      "places": [
+        "Q145"
+      ],
+      "resource_types": [
+        "Q7889"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Simon & Schuster"
+      ],
+      "people": [
+        "Douglas Adams",
+        "The Digital Village",
+        "Simon & Schuster"
+      ],
+      "places": [
+        "United Kingdom"
+      ],
+      "resource_types": [
+        "video game"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1998-01-01T00:00:00Z",
+          "display": "1998",
+          "year": 1998,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      1998
+    ],
+    "first_year": 1998,
+    "urls": {
+      "P856": [
+        "http://starshiptitanic.com"
+      ],
+      "P973": [
+        "https://annas-archive.org/md5/c247a4e6d564a90345c450597e1ea03e"
+      ]
+    },
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Starship Titanic\n1998 adventure video game designed by Douglas Adams\nvideo game\nSimon & Schuster\nDouglas Adams The Digital Village Simon & Schuster\nUnited Kingdom\nvideo game"
+  },
+  {
+    "qid": "Q1068999",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q1068999",
+    "uri": "http://www.wikidata.org/entity/Q1068999",
+    "label": "Last Chance to See",
+    "description": "BBC radio documentary series",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "method",
+      "publication",
+      "software"
+    ],
+    "type_qids": [
+      "Q2125867"
+    ],
+    "type_labels": [
+      "radio documentary"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q3892930"
+      ],
+      "people": [
+        "Q42",
+        "Q897408"
+      ],
+      "places": [
+        "Q145"
+      ],
+      "resource_types": [
+        "Q2125867"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Pan Books"
+      ],
+      "people": [
+        "Douglas Adams",
+        "Mark Carwardine"
+      ],
+      "places": [
+        "United Kingdom"
+      ],
+      "resource_types": [
+        "radio documentary"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1990-00-00T00:00:00Z",
+          "display": "1990",
+          "year": 1990,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      1990
+    ],
+    "first_year": 1990,
+    "urls": {},
+    "identifiers": {
+      "P243": [
+        "26948233"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Last Chance to See\nBBC radio documentary series\nradio documentary\nPan Books\nDouglas Adams Mark Carwardine\nUnited Kingdom\nradio documentary"
+  },
+  {
+    "qid": "Q1198969",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q1198969",
+    "uri": "http://www.wikidata.org/entity/Q1198969",
+    "label": "Young Zaphod Plays It Safe",
+    "description": "1986 short story by Douglas Adams",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q7725634"
+    ],
+    "type_labels": [
+      "literary work"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q7725634"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "literary work"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1986-00-00T00:00:00Z",
+          "display": "1986",
+          "year": 1986,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      1986
+    ],
+    "first_year": 1986,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Young Zaphod Plays It Safe\n1986 short story by Douglas Adams\nliterary work\nDouglas Adams\nliterary work"
+  },
+  {
+    "qid": "Q1199348",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q1199348",
+    "uri": "http://www.wikidata.org/entity/Q1199348",
+    "label": "The Long Dark Tea-Time of the Soul",
+    "description": "1988 novel by Douglas Adams",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q7725634"
+    ],
+    "type_labels": [
+      "literary work"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q6273015"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "places": [
+        "Q145"
+      ],
+      "resource_types": [
+        "Q7725634"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Heinemann"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "places": [
+        "United Kingdom"
+      ],
+      "resource_types": [
+        "literary work"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1988-00-00T00:00:00Z",
+          "display": "1988",
+          "year": 1988,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      1988
+    ],
+    "first_year": 1988,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "The Long Dark Tea-Time of the Soul\n1988 novel by Douglas Adams\nliterary work\nHeinemann\nDouglas Adams\nUnited Kingdom\nliterary work"
+  },
+  {
+    "qid": "Q1879675",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q1879675",
+    "uri": "http://www.wikidata.org/entity/Q1879675",
+    "label": "42",
+    "description": "\"Answer to The Ultimate Question of Life, the Universe, and Everything\", according to The Hitchhiker's Guide to the Galaxy",
+    "aliases": [
+      "Answer to The Ultimate Question of Life, the Universe, and Everything",
+      "The Ultimate Question of Life, the Universe, and Everything",
+      "forty-two",
+      "What is the meaning of life, the universe and everything?"
+    ],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q978",
+      "Q1920566",
+      "Q1935136",
+      "Q223675"
+    ],
+    "type_labels": [
+      "meme",
+      "reply",
+      "winged words",
+      "meaning of life"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "places": [
+        "Q145"
+      ],
+      "resource_types": [
+        "Q978",
+        "Q1920566",
+        "Q1935136",
+        "Q223675"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "places": [
+        "United Kingdom"
+      ],
+      "resource_types": [
+        "meme",
+        "reply",
+        "winged words",
+        "meaning of life"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "42\n\"Answer to The Ultimate Question of Life, the Universe, and Everything\", according to The Hitchhiker's Guide to the Galaxy\nAnswer to The Ultimate Question of Life, the Universe, and Everything The Ultimate Question of Life, the Universe, and Everything forty-two What is the meaning of life, the universe and everything?\nmeme reply winged words meaning of life\nDouglas Adams\nUnited Kingdom\nmeme reply winged words meaning of life"
+  },
+  {
+    "qid": "Q2073118",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q2073118",
+    "uri": "http://www.wikidata.org/entity/Q2073118",
+    "label": "The Hitchhiker's Guide to the Galaxy",
+    "description": "fictional electronic guide book",
+    "aliases": [
+      "Don't Panic",
+      "Hitchhiker's Guide to the Galaxy"
+    ],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q74574"
+    ],
+    "type_labels": [
+      "fictional book"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42",
+        "Q928321"
+      ],
+      "resource_types": [
+        "Q74574"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams",
+        "Ford Prefect"
+      ],
+      "resource_types": [
+        "fictional book"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "The Hitchhiker's Guide to the Galaxy\nfictional electronic guide book\nDon't Panic Hitchhiker's Guide to the Galaxy\nfictional book\nDouglas Adams Ford Prefect\nfictional book"
+  },
+  {
+    "qid": "Q2754997",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q2754997",
+    "uri": "http://www.wikidata.org/entity/Q2754997",
+    "label": "Dirk Gently",
+    "description": "fictional character created by Douglas Adams",
+    "aliases": [
+      "Dirk Cjelli",
+      "Svlad Cjelli"
+    ],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q15632617",
+      "Q3658341",
+      "Q15773317"
+    ],
+    "type_labels": [
+      "fictional human",
+      "literary character",
+      "television character"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q15632617",
+        "Q3658341",
+        "Q15773317"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "fictional human",
+        "literary character",
+        "television character"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Dirk Gently\nfictional character created by Douglas Adams\nDirk Cjelli Svlad Cjelli\nfictional human literary character television character\nDouglas Adams\nfictional human literary character television character"
+  },
+  {
+    "qid": "Q3029691",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q3029691",
+    "uri": "http://www.wikidata.org/entity/Q3029691",
+    "label": "Dirk Gently",
+    "description": "British comedy detective drama TV series",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "method",
+      "publication"
+    ],
+    "type_qids": [
+      "Q5398426"
+    ],
+    "type_labels": [
+      "television series"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42",
+        "Q1991859"
+      ],
+      "places": [
+        "Q145"
+      ],
+      "resource_types": [
+        "Q5398426"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams",
+        "Howard Overman"
+      ],
+      "places": [
+        "United Kingdom"
+      ],
+      "resource_types": [
+        "television series"
+      ]
+    },
+    "dates": {
+      "P580": [
+        {
+          "raw": "+2010-12-16T00:00:00Z",
+          "display": "2010-12-16",
+          "year": 2010,
+          "precision": 11
+        }
+      ],
+      "P582": [
+        {
+          "raw": "+2012-03-19T00:00:00Z",
+          "display": "2012-03-19",
+          "year": 2012,
+          "precision": 11
+        }
+      ]
+    },
+    "years": [
+      2010,
+      2012
+    ],
+    "first_year": 2010,
+    "urls": {
+      "P856": [
+        "http://www.bbc.co.uk/programmes/b01d8jmz"
+      ]
+    },
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Dirk Gently\nBritish comedy detective drama TV series\ntelevision series\nDouglas Adams Howard Overman\nUnited Kingdom\ntelevision series"
+  },
+  {
+    "qid": "Q3107329",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q3107329",
+    "uri": "http://www.wikidata.org/entity/Q3107329",
+    "label": "The Hitchhiker's Guide to the Galaxy",
+    "description": "1979 novel by Douglas Adams",
+    "aliases": [
+      "Hitchhiker's Guide to the Galaxy",
+      "H2G2",
+      "HG2G",
+      "HHGTTG"
+    ],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q7725634"
+    ],
+    "type_labels": [
+      "literary work"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q3892930"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "places": [
+        "Q145"
+      ],
+      "resource_types": [
+        "Q7725634"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Pan Books"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "places": [
+        "United Kingdom"
+      ],
+      "resource_types": [
+        "literary work"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1979-10-12T00:00:00Z",
+          "display": "1979-10-12",
+          "year": 1979,
+          "precision": 11
+        }
+      ]
+    },
+    "years": [
+      1979
+    ],
+    "first_year": 1979,
+    "urls": {},
+    "identifiers": {
+      "P214": [
+        "308243700",
+        "175419430"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "The Hitchhiker's Guide to the Galaxy\n1979 novel by Douglas Adams\nHitchhiker's Guide to the Galaxy H2G2 HG2G HHGTTG\nliterary work\nPan Books\nDouglas Adams\nUnited Kingdom\nliterary work"
+  },
+  {
+    "qid": "Q3238422",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q3238422",
+    "uri": "http://www.wikidata.org/entity/Q3238422",
+    "label": "science fiction literature",
+    "description": "literary genre",
+    "aliases": [
+      "sci-fi literature",
+      "science fiction"
+    ],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q223393",
+      "Q108329096"
+    ],
+    "type_labels": [
+      "literary genre",
+      "art genre by arts form"
+    ],
+    "facets_qids": {
+      "resource_types": [
+        "Q223393",
+        "Q108329096"
+      ]
+    },
+    "facets_labels": {
+      "resource_types": [
+        "literary genre",
+        "art genre by arts form"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 0,
+    "in_degree": 1,
+    "search_text": "science fiction literature\nliterary genre\nsci-fi literature science fiction\nliterary genre art genre by arts form\nliterary genre art genre by arts form"
+  },
+  {
+    "qid": "Q3520623",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q3520623",
+    "uri": "http://www.wikidata.org/entity/Q3520623",
+    "label": "The Digital Village",
+    "description": "digital media company based in London, England, UK",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "organization"
+    ],
+    "type_qids": [
+      "Q4830453"
+    ],
+    "type_labels": [
+      "business"
+    ],
+    "facets_qids": {
+      "places": [
+        "Q145",
+        "Q55019"
+      ],
+      "resource_types": [
+        "Q4830453"
+      ]
+    },
+    "facets_labels": {
+      "places": [
+        "United Kingdom",
+        "Covent Garden"
+      ],
+      "resource_types": [
+        "business"
+      ]
+    },
+    "dates": {
+      "P571": [
+        {
+          "raw": "+1994-01-01T00:00:00Z",
+          "display": "1994",
+          "year": 1994,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      1994
+    ],
+    "first_year": 1994,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 0,
+    "in_degree": 1,
+    "search_text": "The Digital Village\ndigital media company based in London, England, UK\nbusiness\nUnited Kingdom Covent Garden\nbusiness"
+  },
+  {
+    "qid": "Q3521267",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q3521267",
+    "uri": "http://www.wikidata.org/entity/Q3521267",
+    "label": "The Hitchhiker's Guide to the Galaxy",
+    "description": "science fiction comedy radio series",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication",
+      "software"
+    ],
+    "type_qids": [
+      "Q3511312"
+    ],
+    "type_labels": [
+      "radio drama series"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "places": [
+        "Q145"
+      ],
+      "resource_types": [
+        "Q3511312"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "places": [
+        "United Kingdom"
+      ],
+      "resource_types": [
+        "radio drama series"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {
+      "P856": [
+        "http://www.bbc.co.uk/radio4/hitchhikers/"
+      ]
+    },
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "The Hitchhiker's Guide to the Galaxy\nscience fiction comedy radio series\nradio drama series\nDouglas Adams\nUnited Kingdom\nradio drama series"
+  },
+  {
+    "qid": "Q5301192",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q5301192",
+    "uri": "http://www.wikidata.org/entity/Q5301192",
+    "label": "Douglas Adams's Guide to The Hitchhiker's Guide to the Galaxy",
+    "description": "guide by Douglas Adams to The Hitchhiker's Guide to the Galaxy",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q106833"
+    ],
+    "type_labels": [
+      "audiobook"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q9531"
+      ],
+      "people": [
+        "Q42",
+        "Q4078781"
+      ],
+      "places": [
+        "Q145"
+      ],
+      "resource_types": [
+        "Q106833"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "British Broadcasting Corporation"
+      ],
+      "people": [
+        "Douglas Adams",
+        "Debbie Barham"
+      ],
+      "places": [
+        "United Kingdom"
+      ],
+      "resource_types": [
+        "audiobook"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1998-00-00T00:00:00Z",
+          "display": "1998",
+          "year": 1998,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      1998
+    ],
+    "first_year": 1998,
+    "urls": {},
+    "identifiers": {
+      "P243": [
+        "60404787"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Douglas Adams's Guide to The Hitchhiker's Guide to the Galaxy\nguide by Douglas Adams to The Hitchhiker's Guide to the Galaxy\naudiobook\nBritish Broadcasting Corporation\nDouglas Adams Debbie Barham\nUnited Kingdom\naudiobook"
+  },
+  {
+    "qid": "Q5610831",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q5610831",
+    "uri": "http://www.wikidata.org/entity/Q5610831",
+    "label": "Groucho Club",
+    "description": "private members' club in Soho, London",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "organization",
+      "place"
+    ],
+    "type_qids": [
+      "Q622425"
+    ],
+    "type_labels": [
+      "nightclub"
+    ],
+    "facets_qids": {
+      "places": [
+        "Q179351",
+        "Q145"
+      ],
+      "resource_types": [
+        "Q622425"
+      ]
+    },
+    "facets_labels": {
+      "places": [
+        "City of Westminster",
+        "United Kingdom"
+      ],
+      "resource_types": [
+        "nightclub"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {
+      "P856": [
+        "http://www.thegrouchoclub.com/"
+      ]
+    },
+    "identifiers": {},
+    "coordinates": [
+      {
+        "property_pid": "P625",
+        "latitude": 51.5131,
+        "longitude": -0.1321,
+        "precision": 0.0001,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      }
+    ],
+    "out_degree": 0,
+    "in_degree": 1,
+    "search_text": "Groucho Club\nprivate members' club in Soho, London\nnightclub\nCity of Westminster United Kingdom\nnightclub"
+  },
+  {
+    "qid": "Q5871811",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q5871811",
+    "uri": "http://www.wikidata.org/entity/Q5871811",
+    "label": "Hitchhiker: A Biography of Douglas Adams",
+    "description": "biography of writer Douglas Adams written by M. J. Simpson",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q7725634"
+    ],
+    "type_labels": [
+      "literary work"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q6712700"
+      ],
+      "places": [
+        "Q145"
+      ],
+      "resource_types": [
+        "Q7725634"
+      ],
+      "topics": [
+        "Q42"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "M. J. Simpson"
+      ],
+      "places": [
+        "United Kingdom"
+      ],
+      "resource_types": [
+        "literary work"
+      ],
+      "topics": [
+        "Douglas Adams"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2003-00-00T00:00:00Z",
+          "display": "2003",
+          "year": 2003,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2003
+    ],
+    "first_year": 2003,
+    "urls": {},
+    "identifiers": {
+      "P243": [
+        "53044893"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Hitchhiker: A Biography of Douglas Adams\nbiography of writer Douglas Adams written by M. J. Simpson\nliterary work\nM. J. Simpson\nUnited Kingdom\nliterary work\nDouglas Adams"
+  },
+  {
+    "qid": "Q7587479",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q7587479",
+    "uri": "http://www.wikidata.org/entity/Q7587479",
+    "label": "St. Cedd's College, Cambridge",
+    "description": "fictional college",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q89375085"
+    ],
+    "type_labels": [
+      "fictional college"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q89375085"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "fictional college"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "St. Cedd's College, Cambridge\nfictional college\nfictional college\nDouglas Adams\nfictional college"
+  },
+  {
+    "qid": "Q7739857",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q7739857",
+    "uri": "http://www.wikidata.org/entity/Q7739857",
+    "label": "The Hitchhiker's Guide to the Galaxy: The Original Radio Scripts",
+    "description": "book by Douglas Adams",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q7725634"
+    ],
+    "type_labels": [
+      "literary work"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q7725634"
+      ],
+      "topics": [
+        "Q3521267"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "literary work"
+      ],
+      "topics": [
+        "The Hitchhiker's Guide to the Galaxy"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1985-00-00T00:00:00Z",
+          "display": "1985",
+          "year": 1985,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      1985
+    ],
+    "first_year": 1985,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "The Hitchhiker's Guide to the Galaxy: The Original Radio Scripts\nbook by Douglas Adams\nliterary work\nDouglas Adams\nliterary work\nThe Hitchhiker's Guide to the Galaxy"
+  },
+  {
+    "qid": "Q7758404",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q7758404",
+    "uri": "http://www.wikidata.org/entity/Q7758404",
+    "label": "The Private Life of Genghis Khan",
+    "description": "story by Douglas Adams and Graham Chapman",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q7725634"
+    ],
+    "type_labels": [
+      "literary work"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42",
+        "Q24962"
+      ],
+      "resource_types": [
+        "Q7725634"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams",
+        "Graham Chapman"
+      ],
+      "resource_types": [
+        "literary work"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 1,
+    "search_text": "The Private Life of Genghis Khan\nstory by Douglas Adams and Graham Chapman\nliterary work\nDouglas Adams Graham Chapman\nliterary work"
+  },
+  {
+    "qid": "Q7771858",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q7771858",
+    "uri": "http://www.wikidata.org/entity/Q7771858",
+    "label": "The Utterly Utterly Merry Comic Relief Christmas Book",
+    "description": "book by Douglas Adams",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q7725634"
+    ],
+    "type_labels": [
+      "literary work"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q7725634"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "literary work"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1986-01-01T00:00:00Z",
+          "display": "1986",
+          "year": 1986,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      1986
+    ],
+    "first_year": 1986,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "The Utterly Utterly Merry Comic Relief Christmas Book\nbook by Douglas Adams\nliterary work\nDouglas Adams\nliterary work"
+  },
+  {
+    "qid": "Q15706571",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q15706571",
+    "uri": "http://www.wikidata.org/entity/Q15706571",
+    "label": "Alea Dent",
+    "description": "daughter of Arthur Dent and Trillian Astra",
+    "aliases": [
+      "Random Frequent Flyer Dent",
+      "Aléa Dent",
+      "Random Dent"
+    ],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q15632617",
+      "Q3658341"
+    ],
+    "type_labels": [
+      "fictional human",
+      "literary character"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q15632617",
+        "Q3658341"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "fictional human",
+        "literary character"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Alea Dent\ndaughter of Arthur Dent and Trillian Astra\nRandom Frequent Flyer Dent Aléa Dent Random Dent\nfictional human literary character\nDouglas Adams\nfictional human literary character"
+  },
+  {
+    "qid": "Q20736364",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q20736364",
+    "uri": "http://www.wikidata.org/entity/Q20736364",
+    "label": "Dirk Gently series",
+    "description": "series of three books by Douglas Adams",
+    "aliases": [
+      "Dirk Gently"
+    ],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q13593966"
+    ],
+    "type_labels": [
+      "literary trilogy"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q13593966"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "literary trilogy"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 1,
+    "search_text": "Dirk Gently series\nseries of three books by Douglas Adams\nDirk Gently\nliterary trilogy\nDouglas Adams\nliterary trilogy"
+  },
+  {
+    "qid": "Q20793895",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q20793895",
+    "uri": "http://www.wikidata.org/entity/Q20793895",
+    "label": "Q20793895",
+    "description": "",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q206287"
+    ],
+    "type_labels": [
+      "quotation"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q206287"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "quotation"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Q20793895\nquotation\nDouglas Adams\nquotation"
+  },
+  {
+    "qid": "Q20898239",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q20898239",
+    "uri": "http://www.wikidata.org/entity/Q20898239",
+    "label": "The Hitch Hiker's Guide to the Galaxy",
+    "description": "1979 edition of book",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q3892930"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Pan Books"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1979-00-00T00:00:00Z",
+          "display": "1979",
+          "year": 1979,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      1979
+    ],
+    "first_year": 1979,
+    "urls": {},
+    "identifiers": {
+      "P243": [
+        "11392229"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "The Hitch Hiker's Guide to the Galaxy\n1979 edition of book\nversion, edition or translation\nPan Books\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q23045921",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q23045921",
+    "uri": "http://www.wikidata.org/entity/Q23045921",
+    "label": "Shada",
+    "description": "Big Finish Productions audio drama",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication",
+      "software"
+    ],
+    "type_qids": [
+      "Q2635894"
+    ],
+    "type_labels": [
+      "radio drama"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42",
+        "Q182047"
+      ],
+      "resource_types": [
+        "Q2635894"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams",
+        "Gary Russell"
+      ],
+      "resource_types": [
+        "radio drama"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Shada\nBig Finish Productions audio drama\nradio drama\nDouglas Adams Gary Russell\nradio drama"
+  },
+  {
+    "qid": "Q23663697",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q23663697",
+    "uri": "http://www.wikidata.org/entity/Q23663697",
+    "label": "Douglas Adams: Parrots, the universe and everything",
+    "description": "University of California",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "event"
+    ],
+    "type_qids": [
+      "Q23058816"
+    ],
+    "type_labels": [
+      "TED talk"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q23058816"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "TED talk"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2010-03-16T00:00:00Z",
+          "display": "2010-03-16",
+          "year": 2010,
+          "precision": 11
+        }
+      ],
+      "P571": [
+        {
+          "raw": "+2001-05-16T00:00:00Z",
+          "display": "2001-05-16",
+          "year": 2001,
+          "precision": 11
+        }
+      ]
+    },
+    "years": [
+      2001,
+      2010
+    ],
+    "first_year": 2001,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Douglas Adams: Parrots, the universe and everything\nUniversity of California\nTED talk\nDouglas Adams\nTED talk"
+  },
+  {
+    "qid": "Q42395533",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q42395533",
+    "uri": "http://www.wikidata.org/entity/Q42395533",
+    "label": "Q42",
+    "description": "Wikidata item about Douglas Adams, an English writer and humorist",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication",
+      "software"
+    ],
+    "type_qids": [
+      "Q16222597"
+    ],
+    "type_labels": [
+      "Wikidata item"
+    ],
+    "facets_qids": {
+      "licenses": [
+        "Q6938433"
+      ],
+      "people": [
+        "Q28859214",
+        "Q18618629"
+      ],
+      "resource_types": [
+        "Q16222597"
+      ],
+      "topics": [
+        "Q42"
+      ]
+    },
+    "facets_labels": {
+      "licenses": [
+        "Creative Commons CC0 License"
+      ],
+      "people": [
+        "Wikidata editors",
+        "Denny Vrandečić"
+      ],
+      "resource_types": [
+        "Wikidata item"
+      ],
+      "topics": [
+        "Douglas Adams"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2012-10-29T00:00:00Z",
+          "display": "2012-10-29",
+          "year": 2012,
+          "precision": 11
+        }
+      ],
+      "P571": [
+        {
+          "raw": "+2012-10-29T00:00:00Z",
+          "display": "2012-10-29",
+          "year": 2012,
+          "precision": 11
+        }
+      ]
+    },
+    "years": [
+      2012
+    ],
+    "first_year": 2012,
+    "urls": {
+      "P953": [
+        "https://www.wikidata.org/wiki/Q42",
+        "http://www.wikidata.org/wiki/Special:EntityData/Q42"
+      ]
+    },
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Q42\nWikidata item about Douglas Adams, an English writer and humorist\nWikidata item\nCreative Commons CC0 License\nWikidata editors Denny Vrandečić\nWikidata item\nDouglas Adams"
+  },
+  {
+    "qid": "Q44272786",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q44272786",
+    "uri": "http://www.wikidata.org/entity/Q44272786",
+    "label": "Un Cheval dans la salle de bains",
+    "description": "French translation of the novel \"Dirk Gently's Holistic Detective Agency\"",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q3579517"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Stock"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1990-00-00T00:00:00Z",
+          "display": "1990",
+          "year": 1990,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      1990
+    ],
+    "first_year": 1990,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Un Cheval dans la salle de bains\nFrench translation of the novel \"Dirk Gently's Holistic Detective Agency\"\nversion, edition or translation\nStock\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q44272937",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q44272937",
+    "uri": "http://www.wikidata.org/entity/Q44272937",
+    "label": "Un cheval dans la salle de bains",
+    "description": "2003 edition of French translation of the novel \"Dirk Gently's Holistic Detective Agency\"",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q273819"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Éditions Gallimard"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2003-00-00T00:00:00Z",
+          "display": "2003",
+          "year": 2003,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2003
+    ],
+    "first_year": 2003,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Un cheval dans la salle de bains\n2003 edition of French translation of the novel \"Dirk Gently's Holistic Detective Agency\"\nversion, edition or translation\nÉditions Gallimard\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q55109472",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q55109472",
+    "uri": "http://www.wikidata.org/entity/Q55109472",
+    "label": "Last Chance to See",
+    "description": "book by Douglas Adams",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q7725634"
+    ],
+    "type_labels": [
+      "literary work"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q7725634"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "literary work"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1990-00-00T00:00:00Z",
+          "display": "1990",
+          "year": 1990,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      1990
+    ],
+    "first_year": 1990,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Last Chance to See\nbook by Douglas Adams\nliterary work\nDouglas Adams\nliterary work"
+  },
+  {
+    "qid": "Q60412079",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q60412079",
+    "uri": "http://www.wikidata.org/entity/Q60412079",
+    "label": "The Long Dark Tea-Time of the Soul",
+    "description": "1988 edition",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q6273015"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Heinemann"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1988-00-00T00:00:00Z",
+          "display": "1988",
+          "year": 1988,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      1988
+    ],
+    "first_year": 1988,
+    "urls": {},
+    "identifiers": {
+      "P243": [
+        "59213038"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "The Long Dark Tea-Time of the Soul\n1988 edition\nversion, edition or translation\nHeinemann\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q60488168",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q60488168",
+    "uri": "http://www.wikidata.org/entity/Q60488168",
+    "label": "Life, the Universe and Everything",
+    "description": "1982 edition",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q3892930"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Pan Books"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1982-00-00T00:00:00Z",
+          "display": "1982",
+          "year": 1982,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      1982
+    ],
+    "first_year": 1982,
+    "urls": {},
+    "identifiers": {
+      "P243": [
+        "51000970"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Life, the Universe and Everything\n1982 edition\nversion, edition or translation\nPan Books\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q72941538",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q72941538",
+    "uri": "http://www.wikidata.org/entity/Q72941538",
+    "label": "Magrathea",
+    "description": "",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q2775969"
+    ],
+    "type_labels": [
+      "fictional planet"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q2775969"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "fictional planet"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Magrathea\nfictional planet\nDouglas Adams\nfictional planet"
+  },
+  {
+    "qid": "Q96592799",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q96592799",
+    "uri": "http://www.wikidata.org/entity/Q96592799",
+    "label": "Starship Titanic",
+    "description": "fictional starship in Life, the Universe and Everything (Q721), Starship Titanic, and Douglas Adams's Starship Titanic",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q14637321",
+      "Q95513148",
+      "Q16708006"
+    ],
+    "type_labels": [
+      "fictional spacecraft",
+      "fictional shipwreck",
+      "fictional ship"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q14637321",
+        "Q95513148",
+        "Q16708006"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "fictional spacecraft",
+        "fictional shipwreck",
+        "fictional ship"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Starship Titanic\nfictional starship in Life, the Universe and Everything (Q721), Starship Titanic, and Douglas Adams's Starship Titanic\nfictional spacecraft fictional shipwreck fictional ship\nDouglas Adams\nfictional spacecraft fictional shipwreck fictional ship"
+  },
+  {
+    "qid": "Q98557758",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q98557758",
+    "uri": "http://www.wikidata.org/entity/Q98557758",
+    "label": "The Hitchhiker's Guide to the Galaxy",
+    "description": "media franchise",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q196600"
+    ],
+    "type_labels": [
+      "media franchise"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "places": [
+        "Q145"
+      ],
+      "resource_types": [
+        "Q196600"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "places": [
+        "United Kingdom"
+      ],
+      "resource_types": [
+        "media franchise"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "The Hitchhiker's Guide to the Galaxy\nmedia franchise\nmedia franchise\nDouglas Adams\nUnited Kingdom\nmedia franchise"
+  },
+  {
+    "qid": "Q105085344",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q105085344",
+    "uri": "http://www.wikidata.org/entity/Q105085344",
+    "label": "Historical Dictionary of Science Fiction",
+    "description": "online database",
+    "aliases": [
+      "HD/SF",
+      "sfdictionary.com",
+      "HDSF"
+    ],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "dataset",
+      "publication",
+      "software"
+    ],
+    "type_qids": [
+      "Q45740849",
+      "Q7094076"
+    ],
+    "type_labels": [
+      "historical dictionary",
+      "online database"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q6186844"
+      ],
+      "resource_types": [
+        "Q45740849",
+        "Q7094076"
+      ],
+      "topics": [
+        "Q24925"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Jesse Sheidlower"
+      ],
+      "resource_types": [
+        "historical dictionary",
+        "online database"
+      ],
+      "topics": [
+        "science fiction"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2021-00-00T00:00:00Z",
+          "display": "2021",
+          "year": 2021,
+          "precision": 9
+        }
+      ],
+      "P571": [
+        {
+          "raw": "+2021-00-00T00:00:00Z",
+          "display": "2021",
+          "year": 2021,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2021
+    ],
+    "first_year": 2021,
+    "urls": {
+      "P856": [
+        "https://sfdictionary.com"
+      ],
+      "P973": [
+        "https://getpocket.com/explore/item/a-dictionary-of-science-fiction-runs-from-afrofuturism-to-zero-g?utm_source=pocket-newtab-global-en-GB"
+      ]
+    },
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 0,
+    "in_degree": 1,
+    "search_text": "Historical Dictionary of Science Fiction\nonline database\nHD/SF sfdictionary.com HDSF\nhistorical dictionary online database\nJesse Sheidlower\nhistorical dictionary online database\nscience fiction"
+  },
+  {
+    "qid": "Q111263076",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q111263076",
+    "uri": "http://www.wikidata.org/entity/Q111263076",
+    "label": "Até Mais, e Obrigado Pelos Peixes!",
+    "description": "book edition",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q10370871"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Sextante Editora"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2010-01-01T00:00:00Z",
+          "display": "2010",
+          "year": 2010,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2010
+    ],
+    "first_year": 2010,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Até Mais, e Obrigado Pelos Peixes!\nbook edition\nversion, edition or translation\nSextante Editora\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q111292696",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q111292696",
+    "uri": "http://www.wikidata.org/entity/Q111292696",
+    "label": "The Deeper Meaning of Liff",
+    "description": "",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42",
+        "Q366162"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams",
+        "John Lloyd"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {
+      "P243": [
+        "1051091027"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "The Deeper Meaning of Liff\nversion, edition or translation\nDouglas Adams John Lloyd\nversion, edition or translation"
+  },
+  {
+    "qid": "Q116294401",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q116294401",
+    "uri": "http://www.wikidata.org/entity/Q116294401",
+    "label": "So Long, and Thanks for All the Fish",
+    "description": "1985 Pan edition",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q3892930"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Pan Books"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1985-00-00T00:00:00Z",
+          "display": "1985",
+          "year": 1985,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      1985
+    ],
+    "first_year": 1985,
+    "urls": {},
+    "identifiers": {
+      "P243": [
+        "48363310",
+        "12973955"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "So Long, and Thanks for All the Fish\n1985 Pan edition\nversion, edition or translation\nPan Books\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q117187377",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q117187377",
+    "uri": "http://www.wikidata.org/entity/Q117187377",
+    "label": "So Long, and Thanks for All the Fish",
+    "description": "1991 Pocket edition",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q7206385"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Pocket Books"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1991-00-00T00:00:00Z",
+          "display": "1991",
+          "year": 1991,
+          "precision": 9
+        },
+        {
+          "raw": "+1991-05-00T00:00:00Z",
+          "display": "1991-05",
+          "year": 1991,
+          "precision": 10
+        }
+      ]
+    },
+    "years": [
+      1991
+    ],
+    "first_year": 1991,
+    "urls": {},
+    "identifiers": {
+      "P243": [
+        "1028285538"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "So Long, and Thanks for All the Fish\n1991 Pocket edition\nversion, edition or translation\nPocket Books\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q117279887",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q117279887",
+    "uri": "http://www.wikidata.org/entity/Q117279887",
+    "label": "Q117279887",
+    "description": "",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q59466300",
+      "Q3331189"
+    ],
+    "type_labels": [
+      "print edition",
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q59466300",
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "print edition",
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2003-00-00T00:00:00Z",
+          "display": "2003",
+          "year": 2003,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2003
+    ],
+    "first_year": 2003,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Q117279887\nprint edition version, edition or translation\nDouglas Adams\nprint edition version, edition or translation"
+  },
+  {
+    "qid": "Q117280941",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q117280941",
+    "uri": "http://www.wikidata.org/entity/Q117280941",
+    "label": "Q117280941",
+    "description": "",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2013-00-00T00:00:00Z",
+          "display": "2013",
+          "year": 2013,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2013
+    ],
+    "first_year": 2013,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Q117280941\nversion, edition or translation\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q121946147",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q121946147",
+    "uri": "http://www.wikidata.org/entity/Q121946147",
+    "label": "Stopařův průvodce Galaxií",
+    "description": "book edition published in 2008",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q10855553"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Argo Publishing"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2008-00-00T00:00:00Z",
+          "display": "2008",
+          "year": 2008,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2008
+    ],
+    "first_year": 2008,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Stopařův průvodce Galaxií\nbook edition published in 2008\nversion, edition or translation\nArgo Publishing\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q121946148",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q121946148",
+    "uri": "http://www.wikidata.org/entity/Q121946148",
+    "label": "Stopařův průvodce Galaxií. Nepropadejte panice!",
+    "description": "book edition published in 2008",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q10855553"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Argo Publishing"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2008-00-00T00:00:00Z",
+          "display": "2008",
+          "year": 2008,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2008
+    ],
+    "first_year": 2008,
+    "urls": {
+      "P953": [
+        "http://krameriusndk.nkp.cz/search/handle/uuid:a4cf9800-b2af-11e9-8fdf-005056827e52"
+      ]
+    },
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Stopařův průvodce Galaxií. Nepropadejte panice!\nbook edition published in 2008\nversion, edition or translation\nArgo Publishing\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q121951803",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q121951803",
+    "uri": "http://www.wikidata.org/entity/Q121951803",
+    "label": "Stopařův průvodce Galaxií",
+    "description": "book edition published in 2015",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q10855553"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Argo Publishing"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2015-00-00T00:00:00Z",
+          "display": "2015",
+          "year": 2015,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2015
+    ],
+    "first_year": 2015,
+    "urls": {
+      "P953": [
+        "http://krameriusndk.nkp.cz/search/handle/uuid:0db82c40-951f-11ea-830f-005056827e51"
+      ]
+    },
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Stopařův průvodce Galaxií\nbook edition published in 2015\nversion, edition or translation\nArgo Publishing\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q121971046",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q121971046",
+    "uri": "http://www.wikidata.org/entity/Q121971046",
+    "label": "Stopařův průvodce Galaxií. Nepropadejte panice!",
+    "description": "book edition published in 2015",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q10855553"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Argo Publishing"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2015-00-00T00:00:00Z",
+          "display": "2015",
+          "year": 2015,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2015
+    ],
+    "first_year": 2015,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Stopařův průvodce Galaxií. Nepropadejte panice!\nbook edition published in 2015\nversion, edition or translation\nArgo Publishing\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q121972589",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q121972589",
+    "uri": "http://www.wikidata.org/entity/Q121972589",
+    "label": "Stopařův průvodce Galaxií",
+    "description": "book edition published in 2015",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q10855553"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Argo Publishing"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2015-00-00T00:00:00Z",
+          "display": "2015",
+          "year": 2015,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2015
+    ],
+    "first_year": 2015,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Stopařův průvodce Galaxií\nbook edition published in 2015\nversion, edition or translation\nArgo Publishing\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q121984998",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q121984998",
+    "uri": "http://www.wikidata.org/entity/Q121984998",
+    "label": "Holistická detektivní kancelář Dirka Gentlyho",
+    "description": "book edition published in 2016",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q10855553"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Argo Publishing"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2016-00-00T00:00:00Z",
+          "display": "2016",
+          "year": 2016,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2016
+    ],
+    "first_year": 2016,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Holistická detektivní kancelář Dirka Gentlyho\nbook edition published in 2016\nversion, edition or translation\nArgo Publishing\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q121985076",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q121985076",
+    "uri": "http://www.wikidata.org/entity/Q121985076",
+    "label": "Dlouhý, temný čas svačiny duše",
+    "description": "book edition published in 2016",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q10855553"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Argo Publishing"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2016-00-00T00:00:00Z",
+          "display": "2016",
+          "year": 2016,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2016
+    ],
+    "first_year": 2016,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Dlouhý, temný čas svačiny duše\nbook edition published in 2016\nversion, edition or translation\nArgo Publishing\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q121986512",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q121986512",
+    "uri": "http://www.wikidata.org/entity/Q121986512",
+    "label": "Stopařův průvodce Galaxií. Nepropadejte panice!",
+    "description": "book edition published in 2016",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q10855553"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Argo Publishing"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2016-00-00T00:00:00Z",
+          "display": "2016",
+          "year": 2016,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2016
+    ],
+    "first_year": 2016,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Stopařův průvodce Galaxií. Nepropadejte panice!\nbook edition published in 2016\nversion, edition or translation\nArgo Publishing\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q121986523",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q121986523",
+    "uri": "http://www.wikidata.org/entity/Q121986523",
+    "label": "Doctor Who. Město smrti",
+    "description": "book edition published in 2016",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q10855553"
+      ],
+      "people": [
+        "Q42",
+        "Q15490906"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Argo Publishing"
+      ],
+      "people": [
+        "Douglas Adams",
+        "James Goss"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2016-00-00T00:00:00Z",
+          "display": "2016",
+          "year": 2016,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2016
+    ],
+    "first_year": 2016,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Doctor Who. Město smrti\nbook edition published in 2016\nversion, edition or translation\nArgo Publishing\nDouglas Adams James Goss\nversion, edition or translation"
+  },
+  {
+    "qid": "Q122024403",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q122024403",
+    "uri": "http://www.wikidata.org/entity/Q122024403",
+    "label": "Stopařův průvodce Galaxií. Nepropadejte panice!",
+    "description": "book edition published in 2018",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q10855553"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Argo Publishing"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2018-00-00T00:00:00Z",
+          "display": "2018",
+          "year": 2018,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2018
+    ],
+    "first_year": 2018,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Stopařův průvodce Galaxií. Nepropadejte panice!\nbook edition published in 2018\nversion, edition or translation\nArgo Publishing\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q122036585",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q122036585",
+    "uri": "http://www.wikidata.org/entity/Q122036585",
+    "label": "Stopařův průvodce Galaxií. Nepropadejte panice!",
+    "description": "book edition published in 2019",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q10855553"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Argo Publishing"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2019-00-00T00:00:00Z",
+          "display": "2019",
+          "year": 2019,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2019
+    ],
+    "first_year": 2019,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Stopařův průvodce Galaxií. Nepropadejte panice!\nbook edition published in 2019\nversion, edition or translation\nArgo Publishing\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q122122845",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q122122845",
+    "uri": "http://www.wikidata.org/entity/Q122122845",
+    "label": "Stopařův průvodce Galaxií",
+    "description": "book edition published in 2022",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q10855553"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Argo Publishing"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2022-00-00T00:00:00Z",
+          "display": "2022",
+          "year": 2022,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2022
+    ],
+    "first_year": 2022,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Stopařův průvodce Galaxií\nbook edition published in 2022\nversion, edition or translation\nArgo Publishing\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q126718323",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q126718323",
+    "uri": "http://www.wikidata.org/entity/Q126718323",
+    "label": "Dirk Gently's Holistic Detective Agency",
+    "description": "1988 paperback edition (en)",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Dirk Gently's Holistic Detective Agency\n1988 paperback edition (en)\nversion, edition or translation\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q126720025",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q126720025",
+    "uri": "http://www.wikidata.org/entity/Q126720025",
+    "label": "The Hitchhiker's Guide to the Galaxy",
+    "description": "paperback edition (en)",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "The Hitchhiker's Guide to the Galaxy\npaperback edition (en)\nversion, edition or translation\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q133358708",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q133358708",
+    "uri": "http://www.wikidata.org/entity/Q133358708",
+    "label": "The Ultimate Hitchhiker's Guide to the Galaxy",
+    "description": "novel by Douglas Adams",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q7725634"
+    ],
+    "type_labels": [
+      "literary work"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q7725634"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "literary work"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "The Ultimate Hitchhiker's Guide to the Galaxy\nnovel by Douglas Adams\nliterary work\nDouglas Adams\nliterary work"
+  },
+  {
+    "qid": "Q134174334",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q134174334",
+    "uri": "http://www.wikidata.org/entity/Q134174334",
+    "label": "Q134174334",
+    "description": "2011 paperback edition",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189",
+      "Q113784890",
+      "Q113785224"
+    ],
+    "type_labels": [
+      "version, edition or translation",
+      "translation into Hebrew",
+      "translation from English"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q2891148"
+      ],
+      "people": [
+        "Q42",
+        "Q7024934"
+      ],
+      "resource_types": [
+        "Q3331189",
+        "Q113784890",
+        "Q113785224"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Keter Publishing House"
+      ],
+      "people": [
+        "Douglas Adams",
+        "Emanuel Lotem"
+      ],
+      "resource_types": [
+        "version, edition or translation",
+        "translation into Hebrew",
+        "translation from English"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2011-00-00T00:00:00Z",
+          "display": "2011",
+          "year": 2011,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2011
+    ],
+    "first_year": 2011,
+    "urls": {},
+    "identifiers": {
+      "P243": [
+        "782045894"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Q134174334\n2011 paperback edition\nversion, edition or translation translation into Hebrew translation from English\nKeter Publishing House\nDouglas Adams Emanuel Lotem\nversion, edition or translation translation into Hebrew translation from English"
+  },
+  {
+    "qid": "Q134175008",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q134175008",
+    "uri": "http://www.wikidata.org/entity/Q134175008",
+    "label": "Q134175008",
+    "description": "",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189",
+      "Q113784890",
+      "Q113785224"
+    ],
+    "type_labels": [
+      "version, edition or translation",
+      "translation into Hebrew",
+      "translation from English"
+    ],
+    "facets_qids": {
+      "organizations": [
+        "Q2891148"
+      ],
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189",
+        "Q113784890",
+        "Q113785224"
+      ]
+    },
+    "facets_labels": {
+      "organizations": [
+        "Keter Publishing House"
+      ],
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation",
+        "translation into Hebrew",
+        "translation from English"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1986-00-00T00:00:00Z",
+          "display": "1986",
+          "year": 1986,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      1986
+    ],
+    "first_year": 1986,
+    "urls": {},
+    "identifiers": {
+      "P243": [
+        "232929413"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Q134175008\nversion, edition or translation translation into Hebrew translation from English\nKeter Publishing House\nDouglas Adams\nversion, edition or translation translation into Hebrew translation from English"
+  },
+  {
+    "qid": "Q134392323",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q134392323",
+    "uri": "http://www.wikidata.org/entity/Q134392323",
+    "label": "Life, the Universe and Everything",
+    "description": "ebook edition (en)",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2021-00-00T00:00:00Z",
+          "display": "2021",
+          "year": 2021,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2021
+    ],
+    "first_year": 2021,
+    "urls": {},
+    "identifiers": {
+      "P243": [
+        "822969046"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Life, the Universe and Everything\nebook edition (en)\nversion, edition or translation\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q134392350",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q134392350",
+    "uri": "http://www.wikidata.org/entity/Q134392350",
+    "label": "The Restaurant at the End of the Universe",
+    "description": "ebook edition (en)",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2008-00-00T00:00:00Z",
+          "display": "2008",
+          "year": 2008,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2008
+    ],
+    "first_year": 2008,
+    "urls": {},
+    "identifiers": {
+      "P243": [
+        "474745003"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "The Restaurant at the End of the Universe\nebook edition (en)\nversion, edition or translation\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q134392361",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q134392361",
+    "uri": "http://www.wikidata.org/entity/Q134392361",
+    "label": "So Long, and Thanks for All the Fish",
+    "description": "ebook edition (en)",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2009-00-00T00:00:00Z",
+          "display": "2009",
+          "year": 2009,
+          "precision": 9
+        }
+      ]
+    },
+    "years": [
+      2009
+    ],
+    "first_year": 2009,
+    "urls": {},
+    "identifiers": {
+      "P243": [
+        "464224528"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "So Long, and Thanks for All the Fish\nebook edition (en)\nversion, edition or translation\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q135191720",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q135191720",
+    "uri": "http://www.wikidata.org/entity/Q135191720",
+    "label": "The Original Hitchhiker Radio Scripts",
+    "description": "novel by Douglas Adams",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [],
+    "type_qids": [
+      "Q7725634"
+    ],
+    "type_labels": [
+      "literary work"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q7725634"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "literary work"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "The Original Hitchhiker Radio Scripts\nnovel by Douglas Adams\nliterary work\nDouglas Adams\nliterary work"
+  },
+  {
+    "qid": "Q136562432",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q136562432",
+    "uri": "http://www.wikidata.org/entity/Q136562432",
+    "label": "The Meaning of Liff",
+    "description": "paperback edition (en)",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {},
+    "years": [],
+    "first_year": null,
+    "urls": {},
+    "identifiers": {},
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "The Meaning of Liff\npaperback edition (en)\nversion, edition or translation\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q137507811",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q137507811",
+    "uri": "http://www.wikidata.org/entity/Q137507811",
+    "label": "So Long, and Thanks for All the Fish",
+    "description": "2005 paperback edition",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+2005-04-26T00:00:00Z",
+          "display": "2005-04-26",
+          "year": 2005,
+          "precision": 11
+        }
+      ]
+    },
+    "years": [
+      2005
+    ],
+    "first_year": 2005,
+    "urls": {},
+    "identifiers": {
+      "P243": [
+        "59818112"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "So Long, and Thanks for All the Fish\n2005 paperback edition\nversion, edition or translation\nDouglas Adams\nversion, edition or translation"
+  },
+  {
+    "qid": "Q137844336",
+    "wikidata_url": "https://www.wikidata.org/wiki/Q137844336",
+    "uri": "http://www.wikidata.org/entity/Q137844336",
+    "label": "Life, the Universe and Everything",
+    "description": "1997 paperback edition",
+    "aliases": [],
+    "seed": false,
+    "depth": 1,
+    "categories": [
+      "publication"
+    ],
+    "type_qids": [
+      "Q3331189"
+    ],
+    "type_labels": [
+      "version, edition or translation"
+    ],
+    "facets_qids": {
+      "people": [
+        "Q42"
+      ],
+      "resource_types": [
+        "Q3331189"
+      ]
+    },
+    "facets_labels": {
+      "people": [
+        "Douglas Adams"
+      ],
+      "resource_types": [
+        "version, edition or translation"
+      ]
+    },
+    "dates": {
+      "P577": [
+        {
+          "raw": "+1997-06-23T00:00:00Z",
+          "display": "1997-06-23",
+          "year": 1997,
+          "precision": 11
+        }
+      ]
+    },
+    "years": [
+      1997
+    ],
+    "first_year": 1997,
+    "urls": {},
+    "identifiers": {
+      "P243": [
+        "835777635"
+      ]
+    },
+    "coordinates": [],
+    "out_degree": 1,
+    "in_degree": 0,
+    "search_text": "Life, the Universe and Everything\n1997 paperback edition\nversion, edition or translation\nDouglas Adams\nversion, edition or translation"
+  }
+]

@@ -1,0 +1,610 @@
+{
+  "categories": [
+    {
+      "label": "publication",
+      "count": 46
+    },
+    {
+      "label": "software",
+      "count": 9
+    },
+    {
+      "label": "organization",
+      "count": 5
+    },
+    {
+      "label": "method",
+      "count": 4
+    },
+    {
+      "label": "person",
+      "count": 1
+    },
+    {
+      "label": "place",
+      "count": 1
+    },
+    {
+      "label": "event",
+      "count": 1
+    },
+    {
+      "label": "dataset",
+      "count": 1
+    }
+  ],
+  "organizations": [
+    {
+      "label": "Argo Publishing",
+      "count": 12
+    },
+    {
+      "label": "Pan Books",
+      "count": 7
+    },
+    {
+      "label": "Heinemann",
+      "count": 3
+    },
+    {
+      "label": "British Broadcasting Corporation",
+      "count": 2
+    },
+    {
+      "label": "Pocket Books",
+      "count": 2
+    },
+    {
+      "label": "Keter Publishing House",
+      "count": 2
+    },
+    {
+      "label": "The Digital Village",
+      "count": 1
+    },
+    {
+      "label": "Footlights",
+      "count": 1
+    },
+    {
+      "label": "Groucho Club",
+      "count": 1
+    },
+    {
+      "label": "Harmony Books",
+      "count": 1
+    },
+    {
+      "label": "European Broadcasting Union",
+      "count": 1
+    },
+    {
+      "label": "World Wide Web Consortium",
+      "count": 1
+    },
+    {
+      "label": "Digital Preservation Coalition",
+      "count": 1
+    },
+    {
+      "label": "Permanent Committee on Geographical Names",
+      "count": 1
+    },
+    {
+      "label": "International Federation of Television Archives",
+      "count": 1
+    },
+    {
+      "label": "BBC Radio",
+      "count": 1
+    },
+    {
+      "label": "Simon & Schuster",
+      "count": 1
+    },
+    {
+      "label": "Stock",
+      "count": 1
+    },
+    {
+      "label": "Éditions Gallimard",
+      "count": 1
+    },
+    {
+      "label": "Sextante Editora",
+      "count": 1
+    }
+  ],
+  "resource_types": [
+    {
+      "label": "version, edition or translation",
+      "count": 33
+    },
+    {
+      "label": "literary work",
+      "count": 16
+    },
+    {
+      "label": "literary character",
+      "count": 8
+    },
+    {
+      "label": "fictional human",
+      "count": 7
+    },
+    {
+      "label": "radio drama series",
+      "count": 3
+    },
+    {
+      "label": "film character",
+      "count": 2
+    },
+    {
+      "label": "work",
+      "count": 2
+    },
+    {
+      "label": "television series",
+      "count": 2
+    },
+    {
+      "label": "translation into Hebrew",
+      "count": 2
+    },
+    {
+      "label": "translation from English",
+      "count": 2
+    },
+    {
+      "label": "human",
+      "count": 1
+    },
+    {
+      "label": "organisms known by a particular common name",
+      "count": 1
+    },
+    {
+      "label": "public broadcaster",
+      "count": 1
+    },
+    {
+      "label": "literary pentalogy",
+      "count": 1
+    },
+    {
+      "label": "novel series",
+      "count": 1
+    },
+    {
+      "label": "fictional robot",
+      "count": 1
+    },
+    {
+      "label": "online encyclopedia",
+      "count": 1
+    },
+    {
+      "label": "group of humans",
+      "count": 1
+    },
+    {
+      "label": "organization",
+      "count": 1
+    },
+    {
+      "label": "written work",
+      "count": 1
+    },
+    {
+      "label": "video game",
+      "count": 1
+    },
+    {
+      "label": "radio documentary",
+      "count": 1
+    },
+    {
+      "label": "meme",
+      "count": 1
+    },
+    {
+      "label": "reply",
+      "count": 1
+    },
+    {
+      "label": "winged words",
+      "count": 1
+    },
+    {
+      "label": "meaning of life",
+      "count": 1
+    },
+    {
+      "label": "fictional book",
+      "count": 1
+    },
+    {
+      "label": "television character",
+      "count": 1
+    },
+    {
+      "label": "literary genre",
+      "count": 1
+    },
+    {
+      "label": "art genre by arts form",
+      "count": 1
+    },
+    {
+      "label": "business",
+      "count": 1
+    },
+    {
+      "label": "audiobook",
+      "count": 1
+    },
+    {
+      "label": "nightclub",
+      "count": 1
+    },
+    {
+      "label": "fictional college",
+      "count": 1
+    },
+    {
+      "label": "literary trilogy",
+      "count": 1
+    },
+    {
+      "label": "quotation",
+      "count": 1
+    },
+    {
+      "label": "radio drama",
+      "count": 1
+    },
+    {
+      "label": "TED talk",
+      "count": 1
+    },
+    {
+      "label": "Wikidata item",
+      "count": 1
+    },
+    {
+      "label": "fictional planet",
+      "count": 1
+    },
+    {
+      "label": "fictional spacecraft",
+      "count": 1
+    },
+    {
+      "label": "fictional shipwreck",
+      "count": 1
+    },
+    {
+      "label": "fictional ship",
+      "count": 1
+    },
+    {
+      "label": "media franchise",
+      "count": 1
+    },
+    {
+      "label": "historical dictionary",
+      "count": 1
+    },
+    {
+      "label": "online database",
+      "count": 1
+    },
+    {
+      "label": "print edition",
+      "count": 1
+    }
+  ],
+  "topics": [
+    {
+      "label": "Douglas Adams",
+      "count": 2
+    },
+    {
+      "label": "science fiction literature",
+      "count": 1
+    },
+    {
+      "label": "Dirk Gently",
+      "count": 1
+    },
+    {
+      "label": "ABQ BioPark Zoo",
+      "count": 1
+    },
+    {
+      "label": "Capybara",
+      "count": 1
+    },
+    {
+      "label": "cat",
+      "count": 1
+    },
+    {
+      "label": "Schrödinger's cat",
+      "count": 1
+    },
+    {
+      "label": "Gusty Winds May Exist (La Bajada)",
+      "count": 1
+    },
+    {
+      "label": "toponymy",
+      "count": 1
+    },
+    {
+      "label": "music",
+      "count": 1
+    },
+    {
+      "label": "time travel",
+      "count": 1
+    },
+    {
+      "label": "The Hitchhiker's Guide to the Galaxy",
+      "count": 1
+    },
+    {
+      "label": "science fiction",
+      "count": 1
+    }
+  ],
+  "years": [
+    {
+      "label": "2016",
+      "count": 4
+    },
+    {
+      "label": "1979",
+      "count": 3
+    },
+    {
+      "label": "1990",
+      "count": 3
+    },
+    {
+      "label": "1986",
+      "count": 3
+    },
+    {
+      "label": "2010",
+      "count": 3
+    },
+    {
+      "label": "2003",
+      "count": 3
+    },
+    {
+      "label": "2008",
+      "count": 3
+    },
+    {
+      "label": "2015",
+      "count": 3
+    },
+    {
+      "label": "2001",
+      "count": 2
+    },
+    {
+      "label": "1982",
+      "count": 2
+    },
+    {
+      "label": "1998",
+      "count": 2
+    },
+    {
+      "label": "1988",
+      "count": 2
+    },
+    {
+      "label": "2012",
+      "count": 2
+    },
+    {
+      "label": "1985",
+      "count": 2
+    },
+    {
+      "label": "2021",
+      "count": 2
+    },
+    {
+      "label": "1952",
+      "count": 1
+    },
+    {
+      "label": "1927",
+      "count": 1
+    },
+    {
+      "label": "1992",
+      "count": 1
+    },
+    {
+      "label": "1999",
+      "count": 1
+    },
+    {
+      "label": "2002",
+      "count": 1
+    },
+    {
+      "label": "1980",
+      "count": 1
+    },
+    {
+      "label": "2000",
+      "count": 1
+    },
+    {
+      "label": "1981",
+      "count": 1
+    },
+    {
+      "label": "1883",
+      "count": 1
+    },
+    {
+      "label": "1983",
+      "count": 1
+    },
+    {
+      "label": "1987",
+      "count": 1
+    },
+    {
+      "label": "1984",
+      "count": 1
+    },
+    {
+      "label": "1994",
+      "count": 1
+    },
+    {
+      "label": "1991",
+      "count": 1
+    },
+    {
+      "label": "2013",
+      "count": 1
+    },
+    {
+      "label": "2018",
+      "count": 1
+    },
+    {
+      "label": "2019",
+      "count": 1
+    },
+    {
+      "label": "2022",
+      "count": 1
+    },
+    {
+      "label": "2011",
+      "count": 1
+    },
+    {
+      "label": "2009",
+      "count": 1
+    },
+    {
+      "label": "2005",
+      "count": 1
+    },
+    {
+      "label": "1997",
+      "count": 1
+    }
+  ],
+  "people": [
+    {
+      "label": "Douglas Adams",
+      "count": 77
+    },
+    {
+      "label": "John Lloyd",
+      "count": 2
+    },
+    {
+      "label": "Eoin Colfer",
+      "count": 1
+    },
+    {
+      "label": "The Digital Village",
+      "count": 1
+    },
+    {
+      "label": "Simon & Schuster",
+      "count": 1
+    },
+    {
+      "label": "Mark Carwardine",
+      "count": 1
+    },
+    {
+      "label": "Ford Prefect",
+      "count": 1
+    },
+    {
+      "label": "Howard Overman",
+      "count": 1
+    },
+    {
+      "label": "Debbie Barham",
+      "count": 1
+    },
+    {
+      "label": "M. J. Simpson",
+      "count": 1
+    },
+    {
+      "label": "Graham Chapman",
+      "count": 1
+    },
+    {
+      "label": "Gary Russell",
+      "count": 1
+    },
+    {
+      "label": "Wikidata editors",
+      "count": 1
+    },
+    {
+      "label": "Denny Vrandečić",
+      "count": 1
+    },
+    {
+      "label": "Jesse Sheidlower",
+      "count": 1
+    },
+    {
+      "label": "James Goss",
+      "count": 1
+    },
+    {
+      "label": "Emanuel Lotem",
+      "count": 1
+    }
+  ],
+  "places": [
+    {
+      "label": "United Kingdom",
+      "count": 22
+    },
+    {
+      "label": "London",
+      "count": 1
+    },
+    {
+      "label": "Broadcasting House",
+      "count": 1
+    },
+    {
+      "label": "Covent Garden",
+      "count": 1
+    },
+    {
+      "label": "City of Westminster",
+      "count": 1
+    }
+  ],
+  "licenses": [
+    {
+      "label": "Creative Commons CC0 License",
+      "count": 1
+    }
+  ]
+}

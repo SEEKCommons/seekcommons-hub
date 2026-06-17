@@ -1,0 +1,88 @@
+qid,label,description,categories,type_labels,first_year,depth,seed,wikidata_url,out_degree,in_degree
+Q42,Douglas Adams,British science fiction writer and humorist (1952–2001),person,human,1952,0,True,https://www.wikidata.org/wiki/Q42,10,79
+Q5,human,"any single member of Homo sapiens, unique extant species of the genus Homo",,organisms known by a particular common name,,1,False,https://www.wikidata.org/wiki/Q5,0,1
+Q721,"Life, the Universe and Everything",1982 novel by Douglas Adams,,literary work,1982,1,False,https://www.wikidata.org/wiki/Q721,1,0
+Q9531,British Broadcasting Corporation,British public service broadcaster,organization,public broadcaster,1927,1,False,https://www.wikidata.org/wiki/Q9531,0,1
+Q25169,The Hitchhiker's Guide to the Galaxy,1979–1992 series of five books by Douglas Adams,publication,literary pentalogy; novel series,1979,1,False,https://www.wikidata.org/wiki/Q25169,1,1
+Q187655,Mostly Harmless,1992 novel by Douglas Adams,,literary work,1992,1,False,https://www.wikidata.org/wiki/Q187655,1,0
+Q264685,Marvin the Paranoid Android,robot in The Hitchhiker's Guide to The Galaxy,,fictional robot; film character; literary character,,1,False,https://www.wikidata.org/wiki/Q264685,1,0
+Q280418,The Hitchhiker's Guide to the Galaxy Primary and Secondary Phases,radio series written by Douglas Adams,publication; software,work; radio drama series,,1,False,https://www.wikidata.org/wiki/Q280418,1,0
+Q285194,h2g2,British-based collaborative online encyclopedia project,organization; publication; software,online encyclopedia,1999,1,False,https://www.wikidata.org/wiki/Q285194,1,0
+Q468135,The Salmon of Doubt,2002 book by Douglas Adams,,literary work,2002,1,False,https://www.wikidata.org/wiki/Q468135,1,0
+Q578895,The Restaurant at the End of the Universe,1980 novel by Douglas Adams,,literary work,1980,1,False,https://www.wikidata.org/wiki/Q578895,1,0
+Q613901,Arthur Dent,fictional character,,fictional human; literary character,2000,1,False,https://www.wikidata.org/wiki/Q613901,1,0
+Q637202,Zaphod Beeblebrox,fictional character in The Hitchhiker's Guide to the Galaxy,,fictional human; literary character,,1,False,https://www.wikidata.org/wiki/Q637202,1,0
+Q673644,The Hitchhiker's Guide to the Galaxy Tertiary to Quintessential Phases,radio drama series,publication; software,work; radio drama series,,1,False,https://www.wikidata.org/wiki/Q673644,1,0
+Q779920,Slartibartfast,fictional character,,fictional human; literary character,,1,False,https://www.wikidata.org/wiki/Q779920,1,0
+Q847094,The Hitchhiker's Guide to the Galaxy,BBC television series,method; publication,television series,1981,1,False,https://www.wikidata.org/wiki/Q847094,1,0
+Q857679,Footlights,amateur theatrical club in Cambridge,organization,group of humans; organization,1883,1,False,https://www.wikidata.org/wiki/Q857679,0,1
+Q875382,The Meaning of Liff,humorous dictionary of toponymy and etymology,,written work,1983,1,False,https://www.wikidata.org/wiki/Q875382,1,0
+Q902712,Dirk Gently's Holistic Detective Agency,1987 novel by Douglas Adams,,literary work,1987,1,False,https://www.wikidata.org/wiki/Q902712,1,0
+Q928321,Ford Prefect,character from The Hitchhiker's Guide to the Galaxy,,fictional human; literary character,,1,False,https://www.wikidata.org/wiki/Q928321,1,0
+Q959519,Trillian,fictional character,,fictional human; literary character; film character,,1,False,https://www.wikidata.org/wiki/Q959519,1,0
+Q1042294,"So Long, and Thanks for All the Fish",1984 novel by Douglas Adams,,literary work,1984,1,False,https://www.wikidata.org/wiki/Q1042294,1,0
+Q1065955,Starship Titanic,1998 adventure video game designed by Douglas Adams,method; software,video game,1998,1,False,https://www.wikidata.org/wiki/Q1065955,1,0
+Q1068999,Last Chance to See,BBC radio documentary series,method; publication; software,radio documentary,1990,1,False,https://www.wikidata.org/wiki/Q1068999,1,0
+Q1198969,Young Zaphod Plays It Safe,1986 short story by Douglas Adams,,literary work,1986,1,False,https://www.wikidata.org/wiki/Q1198969,1,0
+Q1199348,The Long Dark Tea-Time of the Soul,1988 novel by Douglas Adams,,literary work,1988,1,False,https://www.wikidata.org/wiki/Q1199348,1,0
+Q1879675,42,"""Answer to The Ultimate Question of Life, the Universe, and Everything"", according to The Hitchhiker's Guide to the Galaxy",,meme; reply; winged words; meaning of life,,1,False,https://www.wikidata.org/wiki/Q1879675,1,0
+Q2073118,The Hitchhiker's Guide to the Galaxy,fictional electronic guide book,,fictional book,,1,False,https://www.wikidata.org/wiki/Q2073118,1,0
+Q2754997,Dirk Gently,fictional character created by Douglas Adams,,fictional human; literary character; television character,,1,False,https://www.wikidata.org/wiki/Q2754997,1,0
+Q3029691,Dirk Gently,British comedy detective drama TV series,method; publication,television series,2010,1,False,https://www.wikidata.org/wiki/Q3029691,1,0
+Q3107329,The Hitchhiker's Guide to the Galaxy,1979 novel by Douglas Adams,,literary work,1979,1,False,https://www.wikidata.org/wiki/Q3107329,1,0
+Q3238422,science fiction literature,literary genre,,literary genre; art genre by arts form,,1,False,https://www.wikidata.org/wiki/Q3238422,0,1
+Q3520623,The Digital Village,"digital media company based in London, England, UK",organization,business,1994,1,False,https://www.wikidata.org/wiki/Q3520623,0,1
+Q3521267,The Hitchhiker's Guide to the Galaxy,science fiction comedy radio series,publication; software,radio drama series,,1,False,https://www.wikidata.org/wiki/Q3521267,1,0
+Q5301192,Douglas Adams's Guide to The Hitchhiker's Guide to the Galaxy,guide by Douglas Adams to The Hitchhiker's Guide to the Galaxy,publication,audiobook,1998,1,False,https://www.wikidata.org/wiki/Q5301192,1,0
+Q5610831,Groucho Club,"private members' club in Soho, London",organization; place,nightclub,,1,False,https://www.wikidata.org/wiki/Q5610831,0,1
+Q5871811,Hitchhiker: A Biography of Douglas Adams,biography of writer Douglas Adams written by M. J. Simpson,,literary work,2003,1,False,https://www.wikidata.org/wiki/Q5871811,1,0
+Q7587479,"St. Cedd's College, Cambridge",fictional college,,fictional college,,1,False,https://www.wikidata.org/wiki/Q7587479,1,0
+Q7739857,The Hitchhiker's Guide to the Galaxy: The Original Radio Scripts,book by Douglas Adams,,literary work,1985,1,False,https://www.wikidata.org/wiki/Q7739857,1,0
+Q7758404,The Private Life of Genghis Khan,story by Douglas Adams and Graham Chapman,,literary work,,1,False,https://www.wikidata.org/wiki/Q7758404,1,1
+Q7771858,The Utterly Utterly Merry Comic Relief Christmas Book,book by Douglas Adams,,literary work,1986,1,False,https://www.wikidata.org/wiki/Q7771858,1,0
+Q15706571,Alea Dent,daughter of Arthur Dent and Trillian Astra,,fictional human; literary character,,1,False,https://www.wikidata.org/wiki/Q15706571,1,0
+Q20736364,Dirk Gently series,series of three books by Douglas Adams,publication,literary trilogy,,1,False,https://www.wikidata.org/wiki/Q20736364,1,1
+Q20793895,Q20793895,,,quotation,,1,False,https://www.wikidata.org/wiki/Q20793895,1,0
+Q20898239,The Hitch Hiker's Guide to the Galaxy,1979 edition of book,publication,"version, edition or translation",1979,1,False,https://www.wikidata.org/wiki/Q20898239,1,0
+Q23045921,Shada,Big Finish Productions audio drama,publication; software,radio drama,,1,False,https://www.wikidata.org/wiki/Q23045921,1,0
+Q23663697,"Douglas Adams: Parrots, the universe and everything",University of California,event,TED talk,2001,1,False,https://www.wikidata.org/wiki/Q23663697,1,0
+Q42395533,Q42,"Wikidata item about Douglas Adams, an English writer and humorist",publication; software,Wikidata item,2012,1,False,https://www.wikidata.org/wiki/Q42395533,1,0
+Q44272786,Un Cheval dans la salle de bains,"French translation of the novel ""Dirk Gently's Holistic Detective Agency""",publication,"version, edition or translation",1990,1,False,https://www.wikidata.org/wiki/Q44272786,1,0
+Q44272937,Un cheval dans la salle de bains,"2003 edition of French translation of the novel ""Dirk Gently's Holistic Detective Agency""",publication,"version, edition or translation",2003,1,False,https://www.wikidata.org/wiki/Q44272937,1,0
+Q55109472,Last Chance to See,book by Douglas Adams,,literary work,1990,1,False,https://www.wikidata.org/wiki/Q55109472,1,0
+Q60412079,The Long Dark Tea-Time of the Soul,1988 edition,publication,"version, edition or translation",1988,1,False,https://www.wikidata.org/wiki/Q60412079,1,0
+Q60488168,"Life, the Universe and Everything",1982 edition,publication,"version, edition or translation",1982,1,False,https://www.wikidata.org/wiki/Q60488168,1,0
+Q72941538,Magrathea,,,fictional planet,,1,False,https://www.wikidata.org/wiki/Q72941538,1,0
+Q96592799,Starship Titanic,"fictional starship in Life, the Universe and Everything (Q721), Starship Titanic, and Douglas Adams's Starship Titanic",,fictional spacecraft; fictional shipwreck; fictional ship,,1,False,https://www.wikidata.org/wiki/Q96592799,1,0
+Q98557758,The Hitchhiker's Guide to the Galaxy,media franchise,,media franchise,,1,False,https://www.wikidata.org/wiki/Q98557758,1,0
+Q105085344,Historical Dictionary of Science Fiction,online database,dataset; publication; software,historical dictionary; online database,2021,1,False,https://www.wikidata.org/wiki/Q105085344,0,1
+Q111263076,"Até Mais, e Obrigado Pelos Peixes!",book edition,publication,"version, edition or translation",2010,1,False,https://www.wikidata.org/wiki/Q111263076,1,0
+Q111292696,The Deeper Meaning of Liff,,publication,"version, edition or translation",,1,False,https://www.wikidata.org/wiki/Q111292696,1,0
+Q116294401,"So Long, and Thanks for All the Fish",1985 Pan edition,publication,"version, edition or translation",1985,1,False,https://www.wikidata.org/wiki/Q116294401,1,0
+Q117187377,"So Long, and Thanks for All the Fish",1991 Pocket edition,publication,"version, edition or translation",1991,1,False,https://www.wikidata.org/wiki/Q117187377,1,0
+Q117279887,Q117279887,,publication,"print edition; version, edition or translation",2003,1,False,https://www.wikidata.org/wiki/Q117279887,1,0
+Q117280941,Q117280941,,publication,"version, edition or translation",2013,1,False,https://www.wikidata.org/wiki/Q117280941,1,0
+Q121946147,Stopařův průvodce Galaxií,book edition published in 2008,publication,"version, edition or translation",2008,1,False,https://www.wikidata.org/wiki/Q121946147,1,0
+Q121946148,Stopařův průvodce Galaxií. Nepropadejte panice!,book edition published in 2008,publication,"version, edition or translation",2008,1,False,https://www.wikidata.org/wiki/Q121946148,1,0
+Q121951803,Stopařův průvodce Galaxií,book edition published in 2015,publication,"version, edition or translation",2015,1,False,https://www.wikidata.org/wiki/Q121951803,1,0
+Q121971046,Stopařův průvodce Galaxií. Nepropadejte panice!,book edition published in 2015,publication,"version, edition or translation",2015,1,False,https://www.wikidata.org/wiki/Q121971046,1,0
+Q121972589,Stopařův průvodce Galaxií,book edition published in 2015,publication,"version, edition or translation",2015,1,False,https://www.wikidata.org/wiki/Q121972589,1,0
+Q121984998,Holistická detektivní kancelář Dirka Gentlyho,book edition published in 2016,publication,"version, edition or translation",2016,1,False,https://www.wikidata.org/wiki/Q121984998,1,0
+Q121985076,"Dlouhý, temný čas svačiny duše",book edition published in 2016,publication,"version, edition or translation",2016,1,False,https://www.wikidata.org/wiki/Q121985076,1,0
+Q121986512,Stopařův průvodce Galaxií. Nepropadejte panice!,book edition published in 2016,publication,"version, edition or translation",2016,1,False,https://www.wikidata.org/wiki/Q121986512,1,0
+Q121986523,Doctor Who. Město smrti,book edition published in 2016,publication,"version, edition or translation",2016,1,False,https://www.wikidata.org/wiki/Q121986523,1,0
+Q122024403,Stopařův průvodce Galaxií. Nepropadejte panice!,book edition published in 2018,publication,"version, edition or translation",2018,1,False,https://www.wikidata.org/wiki/Q122024403,1,0
+Q122036585,Stopařův průvodce Galaxií. Nepropadejte panice!,book edition published in 2019,publication,"version, edition or translation",2019,1,False,https://www.wikidata.org/wiki/Q122036585,1,0
+Q122122845,Stopařův průvodce Galaxií,book edition published in 2022,publication,"version, edition or translation",2022,1,False,https://www.wikidata.org/wiki/Q122122845,1,0
+Q126718323,Dirk Gently's Holistic Detective Agency,1988 paperback edition (en),publication,"version, edition or translation",,1,False,https://www.wikidata.org/wiki/Q126718323,1,0
+Q126720025,The Hitchhiker's Guide to the Galaxy,paperback edition (en),publication,"version, edition or translation",,1,False,https://www.wikidata.org/wiki/Q126720025,1,0
+Q133358708,The Ultimate Hitchhiker's Guide to the Galaxy,novel by Douglas Adams,,literary work,,1,False,https://www.wikidata.org/wiki/Q133358708,1,0
+Q134174334,Q134174334,2011 paperback edition,publication,"version, edition or translation; translation into Hebrew; translation from English",2011,1,False,https://www.wikidata.org/wiki/Q134174334,1,0
+Q134175008,Q134175008,,publication,"version, edition or translation; translation into Hebrew; translation from English",1986,1,False,https://www.wikidata.org/wiki/Q134175008,1,0
+Q134392323,"Life, the Universe and Everything",ebook edition (en),publication,"version, edition or translation",2021,1,False,https://www.wikidata.org/wiki/Q134392323,1,0
+Q134392350,The Restaurant at the End of the Universe,ebook edition (en),publication,"version, edition or translation",2008,1,False,https://www.wikidata.org/wiki/Q134392350,1,0
+Q134392361,"So Long, and Thanks for All the Fish",ebook edition (en),publication,"version, edition or translation",2009,1,False,https://www.wikidata.org/wiki/Q134392361,1,0
+Q135191720,The Original Hitchhiker Radio Scripts,novel by Douglas Adams,,literary work,,1,False,https://www.wikidata.org/wiki/Q135191720,1,0
+Q136562432,The Meaning of Liff,paperback edition (en),publication,"version, edition or translation",,1,False,https://www.wikidata.org/wiki/Q136562432,1,0
+Q137507811,"So Long, and Thanks for All the Fish",2005 paperback edition,publication,"version, edition or translation",2005,1,False,https://www.wikidata.org/wiki/Q137507811,1,0
+Q137844336,"Life, the Universe and Everything",1997 paperback edition,publication,"version, edition or translation",1997,1,False,https://www.wikidata.org/wiki/Q137844336,1,0

@@ -100,7 +100,16 @@ h1 { margin: 0; font-size: 1.45rem; }
 .summary { margin: .25rem 0 .35rem; color: var(--muted); }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: .85rem; overflow: auto; min-height: 0; flex: 1; padding-right: .25rem; }
 .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; box-shadow: 0 1px 0 rgba(0,0,0,.02); }
-.card.active-card { border: 3px solid #0b57d0; box-shadow: 0 0 0 3px rgba(11, 87, 208, .2); }
+.card {
+  transition: border-color 160ms ease;
+}
+.card:hover,
+.card.hover-card,
+.card:focus-within {
+  border-color: #084fc7;
+  border-width: 2px;
+}
+.card.active-card { border: 3px solid #0b57d0; box-shadow: none; }
 .card h2 { margin: 0 0 .35rem; font-size: 1.05rem; }
 .card h2 button { all: unset; cursor: pointer; color: #0b57d0; }
 .desc { color: var(--muted); margin: .25rem 0 .7rem; min-height: 2.5em; }

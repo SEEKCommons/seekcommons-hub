@@ -119,7 +119,7 @@ function card(entity) {
   const types = (entity.type_labels || []).slice(0, 3).map(chip).join('');
   const topics = ((entity.facets_labels || {}).topics || []).slice(0, 4).map(chip).join('');
   const year = entity.first_year ? `<span class="chip">${entity.first_year}</span>` : '';
-  return `<article class="card${activeClass}" onmouseenter="focusGraphOnEntity('${entity.qid}')" onfocus="focusGraphOnEntity('${entity.qid}')">  
+  return `<article class="card${activeClass}" onmouseenter="this.classList.add('hover-card'); focusGraphOnEntity('${entity.qid}')" onmouseleave="this.classList.remove('hover-card')" onfocus="focusGraphOnEntity('${entity.qid}')">  
     <h2><button data-qid="${entity.qid}">${escapeHtml(entity.label || entity.qid)}</button></h2>
     <div class="qid">${entity.qid}${entity.seed ? ' · seed' : ''} · depth ${entity.depth}</div>
     <p class="desc">${escapeHtml(entity.description || 'No description available.')}</p>
@@ -624,16 +624,24 @@ $('clear').addEventListener('click', () => {
   render();
 });
 $('exportCsv').addEventListener('click', exportVisibleCsv);
-$('closeDialog').addEventListener('click', () => {
+
+function clearCardHighlightsAfterDialogClose() {
   selectedQid = null;
-  $('detailDialog').close();
+  focusedQid = null;
+  render();
+}
+
+$('closeDialog').addEventListener('click', () => {
+  const dialog = $('detailDialog');
+  if (dialog && dialog.open) dialog.close();
 });
+
+$('detailDialog').addEventListener('close', clearCardHighlightsAfterDialogClose);
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     const dialog = $('detailDialog');
     if (dialog && dialog.open) {
-      selectedQid = null;
       dialog.close();
       return;
     }

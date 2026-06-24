@@ -15,58 +15,91 @@
     <div class="meta" id="meta"></div>
   </header>
 
-  <main class="layout">
-    <aside class="filters">
-      <section>
-        <label for="q" class="label">Search</label>
-        <input id="q" class="search" type="search" placeholder="Try a keyword, person, topic, place…" autocomplete="off" />
-      </section>
+  <main>
+    <nav class="tab-bar" role="tablist">
+      <button class="tab tab--active" role="tab" data-tab="graph" aria-selected="true">Browse graph</button>
+      <button class="tab" role="tab" data-tab="explore" aria-selected="false">Explore connections</button>
+    </nav>
 
-      <section class="date-range">
-        <div class="label">Year range</div>
-        <div class="row">
-          <input id="yearMin" type="number" placeholder="from" />
-          <input id="yearMax" type="number" placeholder="to" />
+    <div id="tab-graph" class="tab-panel">
+      <div class="layout">
+        <aside class="filters">
+          <section>
+            <label for="q" class="label">Search</label>
+            <input id="q" class="search" type="search" placeholder="Try a keyword, person, topic, place…" autocomplete="off" />
+          </section>
+
+          <section class="date-range">
+            <div class="label">Year range</div>
+            <div class="row">
+              <input id="yearMin" type="number" placeholder="from" />
+              <input id="yearMax" type="number" placeholder="to" />
+            </div>
+          </section>
+
+          <section>
+            <div class="label">Resource category</div>
+            <div id="categoryFilters" class="facet"></div>
+          </section>
+
+          <section>
+            <div class="label">Topics</div>
+            <div id="topicFilters" class="facet"></div>
+          </section>
+
+          <section>
+            <div class="label">People</div>
+            <div id="peopleFilters" class="facet"></div>
+          </section>
+
+          <section>
+            <div class="label">Places</div>
+            <div id="placeFilters" class="facet"></div>
+          </section>
+
+          <section>
+            <button id="clear" class="button secondary">Clear filters</button>
+            <button id="exportCsv" class="button">Export visible CSV</button>
+          </section>
+        </aside>
+
+        <section class="content">
+          <section class="graph-panel">
+            <div class="graph-header">
+              <h2>Relationship graph</h2>
+              <p id="graphStatus" class="graph-status">Displaying visible resources. Hover a card to highlight its node.</p>
+            </div>
+            <div id="graph" class="graph" aria-label="Interactive relationship graph"></div>
+          </section>
+          <div class="summary" id="summary"></div>
+          <div id="cards" class="cards"></div>
+        </section>
+      </div>
+    </div>
+
+    <div id="tab-explore" class="tab-panel" hidden>
+      <div class="explore-builder">
+        <div class="explore-controls">
+          <div class="autocomplete-wrap">
+            <input id="exploreA" class="search" type="search" placeholder="Entity A…" autocomplete="off" />
+            <ul id="exploreA-dropdown" class="autocomplete-dropdown" hidden></ul>
+          </div>
+          <div class="autocomplete-wrap">
+            <input id="exploreB" class="search" type="search" placeholder="Entity B (optional)…" autocomplete="off" />
+            <ul id="exploreB-dropdown" class="autocomplete-dropdown" hidden></ul>
+          </div>
+          <button id="exploreAddBtn" class="button" disabled>Add to graph</button>
+          <button id="exploreMapBtn" class="button" disabled>Map connection</button>
+          <button id="exploreClearBtn" class="button secondary">Clear</button>
         </div>
-      </section>
-
-      <section>
-        <div class="label">Resource category</div>
-        <div id="categoryFilters" class="facet"></div>
-      </section>
-
-      <section>
-        <div class="label">Topics</div>
-        <div id="topicFilters" class="facet"></div>
-      </section>
-
-      <section>
-        <div class="label">People</div>
-        <div id="peopleFilters" class="facet"></div>
-      </section>
-
-      <section>
-        <div class="label">Places</div>
-        <div id="placeFilters" class="facet"></div>
-      </section>
-
-      <section>
-        <button id="clear" class="button secondary">Clear filters</button>
-        <button id="exportCsv" class="button">Export visible CSV</button>
-      </section>
-    </aside>
-
-    <section class="content">
-      <section class="graph-panel">
-        <div class="graph-header">
-          <h2>Relationship graph</h2>
-          <p id="graphStatus" class="graph-status">Displaying visible resources. Hover a card to highlight its node.</p>
+        <div class="explore-main">
+          <div id="exploreGraphCanvas" class="explore-graph-canvas">
+            <p class="explore-empty">Add an entity above to start building your graph.</p>
+          </div>
+          <aside id="exploreNodePanel" class="explore-node-panel" hidden></aside>
         </div>
-        <div id="graph" class="graph" aria-label="Interactive relationship graph"></div>
-      </section>
-      <div class="summary" id="summary"></div>
-      <div id="cards" class="cards"></div>
-    </section>
+      </div>
+    </div>
   </main>
 
   <dialog id="detailDialog" class="dialog">

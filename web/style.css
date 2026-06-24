@@ -92,7 +92,7 @@ h1 { margin: 0; font-size: 1.45rem; }
 .graph-label {
   fill: #28323a;
   font-size: .72rem;
-  pointer-events: none;
+  pointer-events: auto;
   paint-order: stroke;
   stroke: rgba(255, 255, 255, .95);
   stroke-width: 3;

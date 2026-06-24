@@ -245,6 +245,19 @@ function renderGraph() {
   }
 }
 
+function selectEntityFromGraph(qid) {
+  focusGraphOnEntity(qid);
+  selectedQid = qid;
+  $('cards').innerHTML = visible.map(card).join('');
+  document.querySelectorAll('button[data-qid]').forEach(btn => btn.addEventListener('click', () => openDetail(btn.dataset.qid)));
+  requestAnimationFrame(() => {
+    const activeCard = $('cards').querySelector('article.active-card');
+    if (activeCard) {
+      activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+}
+
 function renderGraphD3(data) {
   const host = $('graph');
   host.innerHTML = '';
@@ -283,24 +296,7 @@ function renderGraphD3(data) {
 
   nodes.selectAll('title').remove();
   nodes.append('title').text(d => `${d.label}${d.visible ? '' : ' (filtered out)'}`);
-
-  // Add click handlers to node circles
-  nodes.each(function(d) {
-    d3.select(this).on('click', () => {
-      focusGraphOnEntity(d.id);
-      selectedQid = d.id;
-      // Re-render cards to highlight the selection
-      $('cards').innerHTML = visible.map(card).join('');
-      document.querySelectorAll('button[data-qid]').forEach(btn => btn.addEventListener('click', () => openDetail(btn.dataset.qid)));
-      // Scroll to highlighted card
-      requestAnimationFrame(() => {
-        const activeCard = $('cards').querySelector('article.active-card');
-        if (activeCard) {
-          activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-      });
-    });
-  });
+  nodes.on('click', (_, d) => selectEntityFromGraph(d.id));
 
   const labels = labelLayer
     .selectAll('text')
@@ -308,6 +304,8 @@ function renderGraphD3(data) {
     .join('text')
     .attr('class', 'graph-label')
     .text(d => d.center ? d.label : (d.label.length > 26 ? `${d.label.slice(0, 24)}…` : d.label));
+
+  labels.on('click', (_, d) => selectEntityFromGraph(d.id));
 
   const simulation = d3.forceSimulation(data.nodes)
     .force('link', d3.forceLink(data.links)
@@ -436,20 +434,7 @@ function renderGraphFallback(data) {
     circle.setAttribute('r', String(graphNodeRadius(node)));
     circle.setAttribute('fill', graphColorFor(node));
     circle.style.cursor = 'pointer';
-    circle.addEventListener('click', () => {
-      focusGraphOnEntity(node.id);
-      selectedQid = node.id;
-      // Re-render cards to highlight the selection
-      $('cards').innerHTML = visible.map(card).join('');
-      document.querySelectorAll('button[data-qid]').forEach(btn => btn.addEventListener('click', () => openDetail(btn.dataset.qid)));
-      // Scroll to highlighted card
-      requestAnimationFrame(() => {
-        const activeCard = $('cards').querySelector('article.active-card');
-        if (activeCard) {
-          activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-      });
-    });
+    circle.addEventListener('click', () => selectEntityFromGraph(node.id));
 
     const tip = document.createElementNS('http://www.w3.org/2000/svg', 'title');
     tip.textContent = `${node.label}${node.visible ? '' : ' (filtered out)'}`;
@@ -462,6 +447,8 @@ function renderGraphFallback(data) {
       label.setAttribute('x', String(node.x + 8));
       label.setAttribute('y', String(node.y - 8));
       label.textContent = node.center ? node.label : (node.label.length > 26 ? `${node.label.slice(0, 24)}…` : node.label);
+      label.style.cursor = 'pointer';
+      label.addEventListener('click', () => selectEntityFromGraph(node.id));
       g.appendChild(label);
     }
   });

@@ -828,7 +828,7 @@ function renderExploreNodePanel(qid) {
     : '<p class="explore-empty">No connections in catalog.</p>';
 
   panel.innerHTML = `
-    <h3 class="explore-node-title">${escapeHtml(e.label || e.qid)}</h3>
+    <h3 class="explore-node-title"><button onclick="openDetail('${qid}')">${escapeHtml(e.label || e.qid)}</button></h3>
     <div class="qid" style="margin-bottom:.5rem">${e.qid}</div>
     <p class="explore-node-desc">${escapeHtml(e.description || '')}</p>
     ${relHtml}`;
@@ -871,6 +871,7 @@ function setupAutocomplete(inputId, dropdownId, onSelect) {
 }
 
 function findPath(startQid, endQid, maxHops = 5) {
+  const SKIP_LABELS = new Set(['instance of', 'subclass of']);
   if (startQid === endQid) return [{ qid: startQid, rel: null }];
   const visited = new Set([startQid]);
   const queue = [{ qid: startQid, path: [{ qid: startQid, rel: null }] }];
@@ -878,6 +879,7 @@ function findPath(startQid, endQid, maxHops = 5) {
     const { qid: cur, path } = queue.shift();
     if (path.length - 1 >= maxHops) continue;
     for (const rel of (relByQid.get(cur) || [])) {
+      if (SKIP_LABELS.has(rel.relation_label)) continue;
       const next = rel.source_qid === cur ? rel.target_qid : rel.source_qid;
       if (visited.has(next)) continue;
       visited.add(next);

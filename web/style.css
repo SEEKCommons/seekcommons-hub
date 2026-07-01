@@ -158,6 +158,8 @@ a { color: #0b57d0; }
 .explore-follow:hover { background: #d8dde2; }
 .explore-follow--added { background: #c8e6c9; color: #1b5e20; cursor: default; }
 .explore-follow--added:hover { background: #c8e6c9; }
+.explore-peers { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--border); }
+.explore-peers-label { font-size: .8rem; color: var(--muted); margin-bottom: .4rem; }
 .explore-rel-groups { display: flex; flex-direction: column; gap: .5rem; }
 .explore-rel-group { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
 .explore-rel-group-label { font-size: .8rem; color: var(--muted); min-width: 140px; flex-shrink: 0; }

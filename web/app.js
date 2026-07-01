@@ -703,6 +703,12 @@ function addPathToExploreGraph(path) {
   if (path.length) selectExploreNode(path[path.length - 1].qid);
 }
 
+function addPeerToExploreGraph(fromQid, targetQid) {
+  const path = findPath(fromQid, targetQid, 2);
+  if (path) addPathToExploreGraph(path);
+  else addExploreNode(targetQid);
+}
+
 function renderExploreGraph() {
   const host = $('exploreGraphCanvas');
   if (!host) return;
@@ -828,11 +834,23 @@ function renderExploreNodePanel(qid) {
       ).join('')}</div>`
     : '<p class="explore-empty">No connections in catalog.</p>';
 
+  const peers = findSameTypePeers(qid);
+  const category = e.categories?.[0];
+  const peersHtml = peers.length && category
+    ? `<div class="explore-peers">
+        <div class="explore-peers-label">nearby ${escapeHtml(category)}s</div>
+        <div class="explore-rel-chips">${peers.map(other => {
+          const added = exploreNodes.has(other.qid);
+          return `<button class="explore-follow${added ? ' explore-follow--added' : ''}" onclick="addPeerToExploreGraph('${qid}','${other.qid}')" ${added ? 'disabled' : ''}>${added ? '✓' : '→'} ${escapeHtml(other.label)}</button>`;
+        }).join('')}</div>
+      </div>`
+    : '';
+
   panel.innerHTML = `
     <h3 class="explore-node-title"><button onclick="openDetail('${qid}')">${escapeHtml(e.label || e.qid)}</button></h3>
     <div class="qid" style="margin-bottom:.5rem">${e.qid}</div>
     <p class="explore-node-desc">${escapeHtml(e.description || '')}</p>
-    ${relHtml}`;
+    ${relHtml}${peersHtml}`;
 }
 
 function setupAutocomplete(inputId, dropdownId, onSelect) {
@@ -890,6 +908,33 @@ function findPath(startQid, endQid, maxHops = 5) {
     }
   }
   return null;
+}
+
+function findSameTypePeers(qid, maxHops = 2) {
+  const e = byQid.get(qid);
+  if (!e) return [];
+  const category = e.categories?.[0];
+  if (!category) return [];
+  const SKIP_LABELS = new Set(['instance of', 'subclass of']);
+  const visited = new Set([qid]);
+  const peers = [];
+  let frontier = [qid];
+  for (let hop = 1; hop <= maxHops; hop++) {
+    const next = [];
+    for (const cur of frontier) {
+      for (const rel of (relByQid.get(cur) || [])) {
+        if (SKIP_LABELS.has(rel.relation_label)) continue;
+        const nqid = rel.source_qid === cur ? rel.target_qid : rel.source_qid;
+        if (visited.has(nqid)) continue;
+        visited.add(nqid);
+        next.push(nqid);
+        const ne = byQid.get(nqid);
+        if (ne && ne.categories?.[0] === category) peers.push(ne);
+      }
+    }
+    frontier = next;
+  }
+  return peers.sort((a, b) => a.label.localeCompare(b.label)).slice(0, 30);
 }
 
 document.querySelectorAll('.tab').forEach(btn =>

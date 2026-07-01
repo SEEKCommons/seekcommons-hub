@@ -667,6 +667,7 @@ function addExploreNode(qid) {
   if (!exploreNodes.has(qid)) {
     const e = byQid.get(qid);
     exploreNodes.set(qid, { qid, label: e.label, category: e.categories?.[0] || 'unknown' });
+    linkToExistingExploreNodes(qid);
   }
   renderExploreGraph();
   selectExploreNode(qid);
@@ -681,12 +682,23 @@ function addExploreEdge(sourceQid, targetQid, relLabel) {
   if (!dup) exploreEdges.push({ sourceQid, targetQid, relLabel });
 }
 
+function linkToExistingExploreNodes(qid) {
+  for (const rel of (relByQid.get(qid) || [])) {
+    if (rel.shared_qid) continue;
+    const otherQid = rel.source_qid === qid ? rel.target_qid : rel.source_qid;
+    if (exploreNodes.has(otherQid)) {
+      addExploreEdge(qid, otherQid, rel.relation_label || rel.property_label || 'related');
+    }
+  }
+}
+
 function addExploreConnection(targetQid, relLabel) {
   const fromQid = exploreSelectedQid;
   if (!exploreNodes.has(targetQid)) {
     const e = byQid.get(targetQid);
     if (!e) return;
     exploreNodes.set(targetQid, { qid: targetQid, label: e.label, category: e.categories?.[0] || 'unknown' });
+    linkToExistingExploreNodes(targetQid);
   }
   if (fromQid && fromQid !== targetQid) addExploreEdge(fromQid, targetQid, relLabel);
   renderExploreGraph();
@@ -697,7 +709,10 @@ function addPathToExploreGraph(path) {
   path.forEach(step => {
     if (!exploreNodes.has(step.qid)) {
       const e = byQid.get(step.qid);
-      if (e) exploreNodes.set(step.qid, { qid: step.qid, label: e.label, category: e.categories?.[0] || 'unknown' });
+      if (e) {
+        exploreNodes.set(step.qid, { qid: step.qid, label: e.label, category: e.categories?.[0] || 'unknown' });
+        linkToExistingExploreNodes(step.qid);
+      }
     }
   });
   path.forEach((step, i) => {

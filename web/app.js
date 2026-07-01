@@ -19,6 +19,9 @@ let fallbackZoomScale = 1;
 
 const byQid = new Map();
 const relByQid = new Map();
+const PID_LABEL = { P101:'field of work', P463:'member of', P17:'country',
+  P361:'part of', P131:'location', P159:'headquarters location',
+  P1416:'affiliation', P108:'employer', P276:'location' };
 const CATEGORY_COLORS = {
   person: '#d1495b',
   publication: '#2e7d32',
@@ -706,8 +709,21 @@ function addPathToExploreGraph(path) {
 
 function addPeerToExploreGraph(fromQid, targetQid) {
   const path = findPath(fromQid, targetQid, 2);
-  if (path) addPathToExploreGraph(path);
-  else addExploreNode(targetQid);
+  if (!path) { addExploreNode(targetQid); return; }
+  // Expand any "shares X" step into source → shared_entity → target
+  const expanded = [path[0]];
+  for (let i = 1; i < path.length; i++) {
+    const step = path[i];
+    const rel = step.rel;
+    if (rel?.shared_qid && byQid.has(rel.shared_qid)) {
+      const edgeLabel = PID_LABEL[rel.property_pid] || rel.property_label || 'related';
+      expanded.push({ qid: rel.shared_qid, rel: { relation_label: edgeLabel } });
+      expanded.push({ qid: step.qid,       rel: { relation_label: edgeLabel } });
+    } else {
+      expanded.push(step);
+    }
+  }
+  addPathToExploreGraph(expanded);
 }
 
 function renderExploreGraph() {
@@ -805,11 +821,8 @@ function renderExploreNodePanel(qid) {
     if (!other) continue;
     if (r.shared_qid && byQid.has(r.shared_qid)) {
       // Derived "shares X" relationship — show the shared entity as the node to add.
-      // property_label in relationships.json mirrors relation_label (e.g. "shares field of work"),
+      // property_label mirrors relation_label (e.g. "shares field of work"),
       // so resolve the underlying Wikidata property name via property_pid instead.
-      const PID_LABEL = { P101:'field of work', P463:'member of', P17:'country',
-        P361:'part of', P131:'location', P159:'headquarters location',
-        P1416:'affiliation', P108:'employer', P276:'location' };
       const groupLabel = PID_LABEL[r.property_pid] || r.property_label || 'related';
       if (!groups.has(groupLabel)) groups.set(groupLabel, []);
       const sharedEntity = byQid.get(r.shared_qid);
@@ -841,11 +854,8 @@ function renderExploreNodePanel(qid) {
   const peers = findSameTypePeers(qid, defaultCategory).filter(p => !explorePanelShownQids.has(p.qid));
   const categoryOptions = Object.keys(CATEGORY_COLORS).filter(c => c !== 'unknown').sort()
     .map(c => `<option value="${c}"${c === defaultCategory ? ' selected' : ''}>${c}</option>`).join('');
-  const peersHtml = `<div class="explore-peers">
-      <div class="explore-peers-header">
-        <span class="explore-peers-label">nearby</span>
-        <select class="explore-peers-select" onchange="onExplorePeerCategoryChange('${qid}',this)">${categoryOptions}</select>
-      </div>
+  const peersContent = `<div class="explore-peers">
+      <select class="explore-peers-select" onchange="onExplorePeerCategoryChange('${qid}',this)">${categoryOptions}</select>
       <div class="explore-peers-chips">${peers.length
         ? peers.map(other => {
             const added = exploreNodes.has(other.qid);
@@ -856,10 +866,17 @@ function renderExploreNodePanel(qid) {
     </div>`;
 
   panel.innerHTML = `
-    <h3 class="explore-node-title"><button onclick="openDetail('${qid}')">${escapeHtml(e.label || e.qid)}</button></h3>
-    <div class="qid" style="margin-bottom:.5rem">${e.qid}</div>
-    <p class="explore-node-desc">${escapeHtml(e.description || '')}</p>
-    ${relHtml}${peersHtml}`;
+    <div class="explore-panel-header">
+      <h3 class="explore-node-title"><button onclick="openDetail('${qid}')">${escapeHtml(e.label || e.qid)}</button></h3>
+      <div class="qid">${e.qid}</div>
+      <p class="explore-node-desc">${escapeHtml(e.description || '')}</p>
+    </div>
+    <div class="explore-panel-body">
+      <div class="explore-section-label">Connections</div>
+      ${relHtml}
+      <div class="explore-section-label explore-section-label--nearby">Nearby</div>
+      ${peersContent}
+    </div>`;
 }
 
 function setupAutocomplete(inputId, dropdownId, onSelect) {

@@ -34,6 +34,68 @@ ENTITY_ID_RE = re.compile(r"^[QP][1-9][0-9]*$")
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 WD_ENTITY_URI = "http://www.wikidata.org/entity/"
 WD_ENTITY_URL = "https://www.wikidata.org/wiki/"
+TAG_MIN_COUNT = 3
+TAG_MAX_COUNT = 5
+TAG_WORD_RE = re.compile(r"[A-Za-z][A-Za-z0-9]*(?:[-'][A-Za-z0-9]+)?")
+TAG_STOPWORDS = {
+    "about",
+    "above",
+    "after",
+    "again",
+    "against",
+    "also",
+    "among",
+    "and",
+    "are",
+    "article",
+    "been",
+    "being",
+    "between",
+    "both",
+    "but",
+    "can",
+    "could",
+    "data",
+    "did",
+    "does",
+    "during",
+    "each",
+    "for",
+    "from",
+    "had",
+    "has",
+    "have",
+    "how",
+    "into",
+    "its",
+    "may",
+    "more",
+    "not",
+    "other",
+    "our",
+    "over",
+    "published",
+    "research",
+    "resource",
+    "resources",
+    "scientific",
+    "than",
+    "that",
+    "the",
+    "their",
+    "these",
+    "this",
+    "through",
+    "using",
+    "was",
+    "were",
+    "which",
+    "with",
+    "within",
+    "work",
+    "works",
+}
+TAG_FALLBACKS = ("resource", "catalog", "wikidata")
 
 
 def now_iso() -> str:
@@ -562,8 +624,76 @@ def collect_coordinates(entity: dict, coordinate_pids: Sequence[str]) -> List[di
     return coords
 
 
-def build_text_blob(label: str, description: str, aliases: List[str], type_labels: List[str], facet_labels: Dict[str, List[str]]) -> str:
-    parts = [label, description, " ".join(aliases), " ".join(type_labels)]
+def clean_tag(value: Any) -> str:
+    tag = re.sub(r"\s+", " ", str(value or "")).strip(" .,:;|/\t\r\n")
+    if not tag or QID_RE.match(tag) or tag.startswith(("http://", "https://")):
+        return ""
+    if len(tag) > 80:
+        return ""
+    return tag
+
+
+def keyword_tag_candidates(text: str) -> Iterable[str]:
+    for match in TAG_WORD_RE.finditer(text or ""):
+        word = match.group(0).strip("-'").lower()
+        if len(word) < 3 or word in TAG_STOPWORDS or QID_RE.match(word.upper()):
+            continue
+        yield word
+
+
+def generate_tags(
+    label: str,
+    description: str,
+    categories: List[str],
+    type_labels: List[str],
+    facet_labels: Dict[str, List[str]],
+    min_count: int = TAG_MIN_COUNT,
+    max_count: int = TAG_MAX_COUNT,
+) -> List[str]:
+    tags: List[str] = []
+    seen: Set[str] = set()
+
+    def add(value: Any) -> bool:
+        tag = clean_tag(value)
+        key = tag.casefold()
+        if tag and key not in seen:
+            tags.append(tag)
+            seen.add(key)
+        return len(tags) >= max_count
+
+    def add_many(values: Iterable[Any]) -> bool:
+        for value in values:
+            if add(value):
+                return True
+        return False
+
+    priority_sources = [
+        categories,
+        type_labels[:2],
+        facet_labels.get("topics", [])[:3],
+        facet_labels.get("organizations", [])[:1],
+        facet_labels.get("places", [])[:1],
+        facet_labels.get("licenses", [])[:1],
+    ]
+    for values in priority_sources:
+        if add_many(values):
+            return tags[:max_count]
+
+    if len(tags) < min_count:
+        add_many(facet_labels.get("people", [])[: max_count - len(tags)])
+
+    if len(tags) < min_count:
+        add_many(keyword_tag_candidates(description))
+    if len(tags) < min_count:
+        add_many(keyword_tag_candidates(label))
+    if len(tags) < min_count:
+        add_many(TAG_FALLBACKS)
+
+    return tags[:max_count]
+
+
+def build_text_blob(label: str, description: str, aliases: List[str], type_labels: List[str], facet_labels: Dict[str, List[str]], tags: List[str]) -> str:
+    parts = [label, description, " ".join(aliases), " ".join(type_labels), " ".join(tags)]
     for vals in facet_labels.values():
         parts.append(" ".join(vals))
     return "\n".join(p for p in parts if p).strip()
@@ -911,7 +1041,8 @@ def build(args: argparse.Namespace) -> None:
         urls = collect_urls(ent, config.get("url_properties", []))
         identifiers = collect_identifiers(ent, config.get("identifier_properties", []))
         coordinates = collect_coordinates(ent, config.get("coordinate_properties", ["P625"]))
-        text_blob = build_text_blob(label, description, aliases, type_labels, facets_labels)
+        tags = generate_tags(label, description, categories, type_labels, facets_labels)
+        text_blob = build_text_blob(label, description, aliases, type_labels, facets_labels, tags)
         entities_out.append({
             "qid": qid,
             "wikidata_url": WD_ENTITY_URL + qid,
@@ -922,6 +1053,7 @@ def build(args: argparse.Namespace) -> None:
             "seed": qid in seed_qids,
             "depth": depths[qid],
             "categories": categories,
+            "tags": tags,
             "type_qids": type_qids,
             "type_labels": type_labels,
             "facets_qids": facets_qids,
@@ -942,6 +1074,8 @@ def build(args: argparse.Namespace) -> None:
     for ent in entities_out:
         for cat in ent["categories"]:
             facet_counts["categories"][cat] += 1
+        for tag in ent["tags"]:
+            facet_counts["tags"][tag] += 1
         for name, vals in ent["facets_labels"].items():
             for val in vals:
                 facet_counts[name][val] += 1
@@ -990,7 +1124,7 @@ def build(args: argparse.Namespace) -> None:
         save_json(os.path.join(out_dir, "property_allowlist.json"), allowlist_report)
 
     write_csv(os.path.join(out_dir, "entities.csv"), entities_out, [
-        "qid", "label", "description", "categories", "type_labels", "first_year", "depth", "seed", "wikidata_url", "out_degree", "in_degree"
+        "qid", "label", "description", "categories", "tags", "type_labels", "first_year", "depth", "seed", "wikidata_url", "out_degree", "in_degree"
     ])
     write_csv(os.path.join(out_dir, "relationships.csv"), all_relationships, [
         "relationship_type", "source_qid", "target_qid", "property_pid", "property_label", "shared_qid", "shared_label", "evidence"

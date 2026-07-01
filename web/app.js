@@ -1,15 +1,20 @@
 const DATA_BASE = '../data/';
+const DATA_VERSION = 'tags-20260701';
 let entities = [];
 let relationships = [];
 let facets = {};
 let metadata = {};
 let visible = [];
-let selected = { categories: new Set(), topics: new Set(), people: new Set(), places: new Set() };
+let selected = { categories: new Set(), tags: new Set(), topics: new Set(), people: new Set(), places: new Set() };
 
 const byQid = new Map();
 const relByQid = new Map();
 
 function $(id) { return document.getElementById(id); }
+
+function dataUrl(file) {
+  return `${DATA_BASE}${file}?v=${DATA_VERSION}`;
+}
 
 function escapeHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -44,6 +49,7 @@ function passesFilters(entity) {
   const q = $('q').value;
   if (scoreEntity(entity, q) <= 0) return false;
   if (!hasAny(entity.categories || [], selected.categories)) return false;
+  if (!hasAny(entity.tags || [], selected.tags)) return false;
   const fl = entity.facets_labels || {};
   if (!hasAny(fl.topics || [], selected.topics)) return false;
   if (!hasAny(fl.people || [], selected.people)) return false;
@@ -78,6 +84,7 @@ function renderFacet(containerId, values, selectedSet, limit=40) {
 
 function renderFacets() {
   renderFacet('categoryFilters', facets.categories || [], selected.categories, 80);
+  renderFacet('tagFilters', facets.tags || [], selected.tags, 80);
   renderFacet('topicFilters', facets.topics || [], selected.topics, 50);
   renderFacet('peopleFilters', facets.people || [], selected.people, 50);
   renderFacet('placeFilters', facets.places || [], selected.places, 50);
@@ -148,6 +155,7 @@ function openDetail(qid) {
     <div class="detail-grid">
       <div>
         ${formatFacetBlock('Categories', e.categories || [])}
+        ${formatFacetBlock('Tags', e.tags || [])}
         ${formatFacetBlock('Types', e.type_labels || [])}
         ${formatFacetBlock('Topics', fl.topics || [])}
         ${formatFacetBlock('People', fl.people || [])}
@@ -165,7 +173,7 @@ function openDetail(qid) {
 }
 
 function exportVisibleCsv() {
-  const cols = ['qid','label','description','categories','type_labels','first_year','depth','wikidata_url'];
+  const cols = ['qid','label','description','categories','tags','type_labels','first_year','depth','wikidata_url'];
   const rows = visible.map(e => cols.map(c => {
     const v = Array.isArray(e[c]) ? e[c].join('; ') : (e[c] ?? '');
     return '"' + String(v).replaceAll('"', '""') + '"';
@@ -182,10 +190,10 @@ function exportVisibleCsv() {
 
 async function load() {
   [entities, relationships, facets, metadata] = await Promise.all([
-    fetch(DATA_BASE + 'entities.json').then(r => r.json()),
-    fetch(DATA_BASE + 'relationships.json').then(r => r.json()),
-    fetch(DATA_BASE + 'facets.json').then(r => r.json()),
-    fetch(DATA_BASE + 'metadata.json').then(r => r.json())
+    fetch(dataUrl('entities.json')).then(r => r.json()),
+    fetch(dataUrl('relationships.json')).then(r => r.json()),
+    fetch(dataUrl('facets.json')).then(r => r.json()),
+    fetch(dataUrl('metadata.json')).then(r => r.json())
   ]);
   entities.forEach(e => byQid.set(e.qid, e));
   relationships.forEach(r => {

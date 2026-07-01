@@ -13,6 +13,7 @@ let exploreNodes = new Map();
 let exploreEdges = [];
 let exploreSelectedQid = null;
 let exploreSimulation = null;
+let explorePanelShownQids = new Set();
 let graphState = null;
 let fallbackZoomScale = 1;
 
@@ -822,6 +823,8 @@ function renderExploreNodePanel(qid) {
     }
   }
 
+  explorePanelShownQids = new Set([...groups.values()].flatMap(arr => arr.map(en => en.qid)));
+
   const relHtml = groups.size
     ? `<div class="explore-rel-groups">${[...groups.entries()].map(([label, others]) =>
         `<div class="explore-rel-group">
@@ -834,17 +837,23 @@ function renderExploreNodePanel(qid) {
       ).join('')}</div>`
     : '<p class="explore-empty">No connections in catalog.</p>';
 
-  const peers = findSameTypePeers(qid);
-  const category = e.categories?.[0];
-  const peersHtml = peers.length && category
-    ? `<div class="explore-peers">
-        <div class="explore-peers-label">nearby ${escapeHtml(category)}s</div>
-        <div class="explore-rel-chips">${peers.map(other => {
-          const added = exploreNodes.has(other.qid);
-          return `<button class="explore-follow${added ? ' explore-follow--added' : ''}" onclick="addPeerToExploreGraph('${qid}','${other.qid}')" ${added ? 'disabled' : ''}>${added ? '✓' : '→'} ${escapeHtml(other.label)}</button>`;
-        }).join('')}</div>
-      </div>`
-    : '';
+  const defaultCategory = e.categories?.[0];
+  const peers = findSameTypePeers(qid, defaultCategory).filter(p => !explorePanelShownQids.has(p.qid));
+  const categoryOptions = Object.keys(CATEGORY_COLORS).filter(c => c !== 'unknown').sort()
+    .map(c => `<option value="${c}"${c === defaultCategory ? ' selected' : ''}>${c}</option>`).join('');
+  const peersHtml = `<div class="explore-peers">
+      <div class="explore-peers-header">
+        <span class="explore-peers-label">nearby</span>
+        <select class="explore-peers-select" onchange="onExplorePeerCategoryChange('${qid}',this)">${categoryOptions}</select>
+      </div>
+      <div class="explore-peers-chips">${peers.length
+        ? peers.map(other => {
+            const added = exploreNodes.has(other.qid);
+            return `<button class="explore-follow${added ? ' explore-follow--added' : ''}" onclick="addPeerToExploreGraph('${qid}','${other.qid}')" ${added ? 'disabled' : ''}>${added ? '✓' : '→'} ${escapeHtml(other.label)}</button>`;
+          }).join('')
+        : `<span class="explore-empty-inline">None within 2 hops</span>`
+      }</div>
+    </div>`;
 
   panel.innerHTML = `
     <h3 class="explore-node-title"><button onclick="openDetail('${qid}')">${escapeHtml(e.label || e.qid)}</button></h3>
@@ -910,10 +919,7 @@ function findPath(startQid, endQid, maxHops = 5) {
   return null;
 }
 
-function findSameTypePeers(qid, maxHops = 2) {
-  const e = byQid.get(qid);
-  if (!e) return [];
-  const category = e.categories?.[0];
+function findSameTypePeers(qid, category, maxHops = 2) {
   if (!category) return [];
   const SKIP_LABELS = new Set(['instance of', 'subclass of']);
   const visited = new Set([qid]);
@@ -935,6 +941,18 @@ function findSameTypePeers(qid, maxHops = 2) {
     frontier = next;
   }
   return peers.sort((a, b) => a.label.localeCompare(b.label)).slice(0, 30);
+}
+
+function onExplorePeerCategoryChange(qid, selectEl) {
+  const category = selectEl.value;
+  const peers = findSameTypePeers(qid, category).filter(p => !explorePanelShownQids.has(p.qid));
+  const chips = selectEl.closest('.explore-peers').querySelector('.explore-peers-chips');
+  chips.innerHTML = peers.length
+    ? peers.map(other => {
+        const added = exploreNodes.has(other.qid);
+        return `<button class="explore-follow${added ? ' explore-follow--added' : ''}" onclick="addPeerToExploreGraph('${qid}','${other.qid}')" ${added ? 'disabled' : ''}>${added ? '✓' : '→'} ${escapeHtml(other.label)}</button>`;
+      }).join('')
+    : `<span class="explore-empty-inline">None within 2 hops</span>`;
 }
 
 document.querySelectorAll('.tab').forEach(btn =>

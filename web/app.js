@@ -895,14 +895,16 @@ document.querySelectorAll('.tab').forEach(btn =>
   btn.addEventListener('click', () => switchTab(btn.dataset.tab))
 );
 
-setupAutocomplete('exploreA', 'exploreA-dropdown', entity => {
-  exploreAEntity = entity;
-  $('exploreAddBtn').disabled = !entity;
-  $('exploreMapBtn').disabled = !(entity && exploreBEntity);
-});
 setupAutocomplete('exploreB', 'exploreB-dropdown', entity => {
   exploreBEntity = entity;
+  $('exploreAddBtn').disabled = !exploreAEntity || !!entity;
   $('exploreMapBtn').disabled = !(exploreAEntity && entity);
+});
+
+setupAutocomplete('exploreA', 'exploreA-dropdown', entity => {
+  exploreAEntity = entity;
+  $('exploreAddBtn').disabled = !entity || !!exploreBEntity;
+  $('exploreMapBtn').disabled = !(entity && exploreBEntity);
 });
 
 $('exploreAddBtn').addEventListener('click', () => {

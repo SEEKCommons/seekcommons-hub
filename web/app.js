@@ -820,9 +820,10 @@ function renderExploreNodePanel(qid) {
     ? `<div class="explore-rel-groups">${[...groups.entries()].map(([label, others]) =>
         `<div class="explore-rel-group">
           <span class="explore-rel-group-label">${escapeHtml(label)}</span>
-          <div class="explore-rel-chips">${others.map(other =>
-            `<button class="explore-follow" onclick="addExploreConnection('${other.qid}','${escapeHtml(label)}')">→ ${escapeHtml(other.label)}</button>`
-          ).join('')}</div>
+          <div class="explore-rel-chips">${others.map(other => {
+            const added = exploreNodes.has(other.qid);
+            return `<button class="explore-follow${added ? ' explore-follow--added' : ''}" onclick="addExploreConnection('${other.qid}','${escapeHtml(label)}')" ${added ? 'disabled' : ''}>${added ? '✓' : '→'} ${escapeHtml(other.label)}</button>`;
+          }).join('')}</div>
         </div>`
       ).join('')}</div>`
     : '<p class="explore-empty">No connections in catalog.</p>';

@@ -156,6 +156,8 @@ a { color: #0b57d0; }
 .explore-node-desc { color: var(--muted); font-size: .88rem; margin: 0 0 .75rem; }
 .explore-follow { border: 0; border-radius: 6px; padding: .3rem .6rem; background: var(--chip); color: var(--text); font: inherit; font-size: .85rem; cursor: pointer; }
 .explore-follow:hover { background: #d8dde2; }
+.explore-follow--added { background: #c8e6c9; color: #1b5e20; cursor: default; }
+.explore-follow--added:hover { background: #c8e6c9; }
 .explore-rel-groups { display: flex; flex-direction: column; gap: .5rem; }
 .explore-rel-group { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
 .explore-rel-group-label { font-size: .8rem; color: var(--muted); min-width: 140px; flex-shrink: 0; }

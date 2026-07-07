@@ -685,6 +685,7 @@ function addExploreEdge(sourceQid, targetQid, relLabel) {
 function linkToExistingExploreNodes(qid) {
   for (const rel of (relByQid.get(qid) || [])) {
     if (rel.shared_qid) continue;
+    if ((rel.relation_label || '').startsWith('shares ')) continue;
     const otherQid = rel.source_qid === qid ? rel.target_qid : rel.source_qid;
     if (exploreNodes.has(otherQid)) {
       addExploreEdge(qid, otherQid, rel.relation_label || rel.property_label || 'related');
@@ -706,7 +707,24 @@ function addExploreConnection(targetQid, relLabel) {
 }
 
 function addPathToExploreGraph(path) {
-  path.forEach(step => {
+  // Expand any "shares X" step into source → shared_entity → target
+  const expanded = [path[0]];
+  for (let i = 1; i < path.length; i++) {
+    const step = path[i];
+    const rel = step.rel;
+    if (rel?.shared_qid) {
+      if (byQid.has(rel.shared_qid)) {
+        const edgeLabel = PID_LABEL[rel.property_pid] || rel.property_label || 'related';
+        expanded.push({ qid: rel.shared_qid, rel: { relation_label: edgeLabel } });
+        expanded.push({ qid: step.qid,       rel: { relation_label: edgeLabel } });
+      } else {
+        expanded.push({ qid: step.qid, noEdge: true });
+      }
+    } else {
+      expanded.push(step);
+    }
+  }
+  expanded.forEach(step => {
     if (!exploreNodes.has(step.qid)) {
       const e = byQid.get(step.qid);
       if (e) {
@@ -715,30 +733,17 @@ function addPathToExploreGraph(path) {
       }
     }
   });
-  path.forEach((step, i) => {
-    if (i > 0) addExploreEdge(path[i - 1].qid, step.qid, step.rel?.relation_label || '');
+  expanded.forEach((step, i) => {
+    if (i > 0 && !step.noEdge) addExploreEdge(expanded[i - 1].qid, step.qid, step.rel?.relation_label || '');
   });
   renderExploreGraph();
-  if (path.length) selectExploreNode(path[path.length - 1].qid);
+  if (expanded.length) selectExploreNode(expanded[expanded.length - 1].qid);
 }
 
 function addPeerToExploreGraph(fromQid, targetQid) {
   const path = findPath(fromQid, targetQid, 2);
-  if (!path) { addExploreNode(targetQid); return; }
-  // Expand any "shares X" step into source → shared_entity → target
-  const expanded = [path[0]];
-  for (let i = 1; i < path.length; i++) {
-    const step = path[i];
-    const rel = step.rel;
-    if (rel?.shared_qid && byQid.has(rel.shared_qid)) {
-      const edgeLabel = PID_LABEL[rel.property_pid] || rel.property_label || 'related';
-      expanded.push({ qid: rel.shared_qid, rel: { relation_label: edgeLabel } });
-      expanded.push({ qid: step.qid,       rel: { relation_label: edgeLabel } });
-    } else {
-      expanded.push(step);
-    }
-  }
-  addPathToExploreGraph(expanded);
+  if (path) addPathToExploreGraph(path);
+  else addExploreNode(targetQid);
 }
 
 function renderExploreGraph() {
@@ -834,10 +839,9 @@ function renderExploreNodePanel(qid) {
     const otherQid = r.source_qid === qid ? r.target_qid : r.source_qid;
     const other = byQid.get(otherQid);
     if (!other) continue;
-    if (r.shared_qid && byQid.has(r.shared_qid)) {
-      // Derived "shares X" relationship — show the shared entity as the node to add.
-      // property_label mirrors relation_label (e.g. "shares field of work"),
-      // so resolve the underlying Wikidata property name via property_pid instead.
+    if (r.shared_qid) {
+      // Derived "shares X" relationship — only show when the shared entity is in the catalog.
+      if (!byQid.has(r.shared_qid)) continue;
       const groupLabel = PID_LABEL[r.property_pid] || r.property_label || 'related';
       if (!groups.has(groupLabel)) groups.set(groupLabel, []);
       const sharedEntity = byQid.get(r.shared_qid);

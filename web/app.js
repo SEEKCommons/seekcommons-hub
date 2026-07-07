@@ -7,11 +7,21 @@ let visible = [];
 let selected = { categories: new Set(), topics: new Set(), people: new Set(), places: new Set() };
 let focusedQid = null;
 let selectedQid = null;
+let exploreAEntity = null;
+let exploreBEntity = null;
+let exploreNodes = new Map();
+let exploreEdges = [];
+let exploreSelectedQid = null;
+let exploreSimulation = null;
+let explorePanelShownQids = new Set();
 let graphState = null;
 let fallbackZoomScale = 1;
 
 const byQid = new Map();
 const relByQid = new Map();
+const PID_LABEL = { P101:'field of work', P463:'member of', P17:'country',
+  P361:'part of', P131:'location', P159:'headquarters location',
+  P1416:'affiliation', P108:'employer', P276:'location' };
 const CATEGORY_COLORS = {
   person: '#d1495b',
   publication: '#2e7d32',
@@ -639,6 +649,386 @@ document.addEventListener('keydown', (e) => {
   } else if (e.shiftKey && e.key === '_') {
     fallbackZoomScale /= 1.2;
   }
+});
+
+function switchTab(tabName) {
+  document.querySelectorAll('.tab').forEach(btn => {
+    const active = btn.dataset.tab === tabName;
+    btn.classList.toggle('tab--active', active);
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  $('tab-graph').hidden = tabName !== 'graph';
+  $('tab-explore').hidden = tabName !== 'explore';
+  if (tabName === 'graph') requestAnimationFrame(() => renderGraph());
+}
+
+function addExploreNode(qid) {
+  if (!byQid.has(qid)) return;
+  if (!exploreNodes.has(qid)) {
+    const e = byQid.get(qid);
+    exploreNodes.set(qid, { qid, label: e.label, category: e.categories?.[0] || 'unknown' });
+    linkToExistingExploreNodes(qid);
+  }
+  renderExploreGraph();
+  selectExploreNode(qid);
+}
+
+function addExploreEdge(sourceQid, targetQid, relLabel) {
+  if (!exploreNodes.has(sourceQid) || !exploreNodes.has(targetQid)) return;
+  const dup = exploreEdges.some(e =>
+    (e.sourceQid === sourceQid && e.targetQid === targetQid) ||
+    (e.sourceQid === targetQid && e.targetQid === sourceQid)
+  );
+  if (!dup) exploreEdges.push({ sourceQid, targetQid, relLabel });
+}
+
+function linkToExistingExploreNodes(qid) {
+  for (const rel of (relByQid.get(qid) || [])) {
+    if (rel.shared_qid) continue;
+    if ((rel.relation_label || '').startsWith('shares ')) continue;
+    const otherQid = rel.source_qid === qid ? rel.target_qid : rel.source_qid;
+    if (exploreNodes.has(otherQid)) {
+      addExploreEdge(qid, otherQid, rel.relation_label || rel.property_label || 'related');
+    }
+  }
+}
+
+function addExploreConnection(targetQid, relLabel) {
+  const fromQid = exploreSelectedQid;
+  if (!exploreNodes.has(targetQid)) {
+    const e = byQid.get(targetQid);
+    if (!e) return;
+    exploreNodes.set(targetQid, { qid: targetQid, label: e.label, category: e.categories?.[0] || 'unknown' });
+    linkToExistingExploreNodes(targetQid);
+  }
+  if (fromQid && fromQid !== targetQid) addExploreEdge(fromQid, targetQid, relLabel);
+  renderExploreGraph();
+  selectExploreNode(targetQid);
+}
+
+function addPathToExploreGraph(path) {
+  // Expand any "shares X" step into source → shared_entity → target
+  const expanded = [path[0]];
+  for (let i = 1; i < path.length; i++) {
+    const step = path[i];
+    const rel = step.rel;
+    if (rel?.shared_qid) {
+      if (byQid.has(rel.shared_qid)) {
+        const edgeLabel = PID_LABEL[rel.property_pid] || rel.property_label || 'related';
+        expanded.push({ qid: rel.shared_qid, rel: { relation_label: edgeLabel } });
+        expanded.push({ qid: step.qid,       rel: { relation_label: edgeLabel } });
+      } else {
+        expanded.push({ qid: step.qid, noEdge: true });
+      }
+    } else {
+      expanded.push(step);
+    }
+  }
+  expanded.forEach(step => {
+    if (!exploreNodes.has(step.qid)) {
+      const e = byQid.get(step.qid);
+      if (e) {
+        exploreNodes.set(step.qid, { qid: step.qid, label: e.label, category: e.categories?.[0] || 'unknown' });
+        linkToExistingExploreNodes(step.qid);
+      }
+    }
+  });
+  expanded.forEach((step, i) => {
+    if (i > 0 && !step.noEdge) addExploreEdge(expanded[i - 1].qid, step.qid, step.rel?.relation_label || '');
+  });
+  renderExploreGraph();
+  if (expanded.length) selectExploreNode(expanded[expanded.length - 1].qid);
+}
+
+function addPeerToExploreGraph(fromQid, targetQid) {
+  const path = findPath(fromQid, targetQid, 2);
+  if (path) addPathToExploreGraph(path);
+  else addExploreNode(targetQid);
+}
+
+function renderExploreGraph() {
+  const host = $('exploreGraphCanvas');
+  if (!host) return;
+  if (exploreNodes.size === 0) {
+    if (exploreSimulation) { exploreSimulation.stop(); exploreSimulation = null; }
+    host.innerHTML = '<p class="explore-empty">Add an entity above to start building your graph.</p>';
+    return;
+  }
+  if (typeof d3 === 'undefined') { host.innerHTML = '<p class="explore-empty">Graph unavailable.</p>'; return; }
+
+  const W = host.clientWidth || 800;
+  const H = host.clientHeight || 500;
+
+  const prevPos = new Map();
+  if (exploreSimulation) {
+    exploreSimulation.nodes().forEach(n => prevPos.set(n.qid, { x: n.x, y: n.y }));
+    exploreSimulation.stop();
+  }
+
+  const nodes = [...exploreNodes.values()].map(n => ({
+    ...n,
+    x: prevPos.get(n.qid)?.x ?? W / 2 + (Math.random() - 0.5) * 100,
+    y: prevPos.get(n.qid)?.y ?? H / 2 + (Math.random() - 0.5) * 100,
+  }));
+  const links = exploreEdges.map(e => ({ source: e.sourceQid, target: e.targetQid, label: e.relLabel }));
+
+  host.innerHTML = '';
+  const svg = d3.select(host).append('svg').attr('width', W).attr('height', H);
+  const g = svg.append('g');
+  svg.call(d3.zoom().scaleExtent([0.25, 5]).on('zoom', evt => g.attr('transform', evt.transform)));
+
+  const linkEl = g.append('g').selectAll('line').data(links).enter().append('line')
+    .attr('stroke', '#7f8fa1').attr('stroke-opacity', 0.5).attr('stroke-width', 1.5);
+  const linkLabelEl = g.append('g').selectAll('text').data(links).enter().append('text')
+    .attr('font-size', '10px').attr('fill', '#666b73').attr('text-anchor', 'middle')
+    .attr('paint-order', 'stroke').attr('stroke', 'rgba(255,255,255,.85)').attr('stroke-width', 3);
+
+  const nodeG = g.append('g').selectAll('g').data(nodes).enter().append('g')
+    .attr('class', 'explore-node').attr('cursor', 'pointer')
+    .on('click', (evt, d) => selectExploreNode(d.qid))
+    .call(d3.drag()
+      .on('start', (evt, d) => { if (!evt.active) sim.alphaTarget(0.15).restart(); d.fx = d.x; d.fy = d.y; })
+      .on('drag',  (evt, d) => { d.fx = evt.x; d.fy = evt.y; })
+      .on('end',   (evt, d) => { if (!evt.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
+
+  nodeG.append('circle')
+    .attr('r', 9)
+    .attr('fill', d => CATEGORY_COLORS[d.category] || CATEGORY_COLORS.unknown)
+    .attr('stroke', d => d.qid === exploreSelectedQid ? '#0b57d0' : '#fff')
+    .attr('stroke-width', d => d.qid === exploreSelectedQid ? 2.5 : 1.5);
+
+  nodeG.append('text')
+    .attr('font-size', '11px').attr('dy', '-1em').attr('text-anchor', 'middle')
+    .attr('fill', '#28323a').attr('paint-order', 'stroke')
+    .attr('stroke', 'rgba(255,255,255,.9)').attr('stroke-width', 3)
+    .text(d => d.label.length > 24 ? d.label.slice(0, 22) + '…' : d.label);
+
+  const sim = d3.forceSimulation(nodes)
+    .force('link', d3.forceLink(links).id(d => d.qid).distance(160).strength(0.5))
+    .force('charge', d3.forceManyBody().strength(-350))
+    .force('center', d3.forceCenter(W / 2, H / 2).strength(0.05))
+    .velocityDecay(0.65)
+    .alphaDecay(0.05)
+    .on('tick', () => {
+      linkEl.attr('x1', d => d.source.x).attr('y1', d => d.source.y)
+            .attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+      linkLabelEl.attr('x', d => (d.source.x + d.target.x) / 2)
+                 .attr('y', d => (d.source.y + d.target.y) / 2 - 4).text(d => d.label);
+      nodeG.attr('transform', d => `translate(${d.x},${d.y})`);
+    });
+
+  exploreSimulation = sim;
+}
+
+function selectExploreNode(qid) {
+  exploreSelectedQid = qid;
+  d3.select('#exploreGraphCanvas').selectAll('.explore-node circle')
+    .attr('stroke', d => d.qid === qid ? '#0b57d0' : '#fff')
+    .attr('stroke-width', d => d.qid === qid ? 2.5 : 1.5);
+  renderExploreNodePanel(qid);
+}
+
+function renderExploreNodePanel(qid) {
+  const panel = $('exploreNodePanel');
+  const e = byQid.get(qid);
+  if (!e) { panel.hidden = true; return; }
+  panel.hidden = false;
+
+  const groups = new Map();
+  for (const r of (relByQid.get(qid) || [])) {
+    const otherQid = r.source_qid === qid ? r.target_qid : r.source_qid;
+    const other = byQid.get(otherQid);
+    if (!other) continue;
+    if (r.shared_qid) {
+      // Derived "shares X" relationship — only show when the shared entity is in the catalog.
+      if (!byQid.has(r.shared_qid)) continue;
+      const groupLabel = PID_LABEL[r.property_pid] || r.property_label || 'related';
+      if (!groups.has(groupLabel)) groups.set(groupLabel, []);
+      const sharedEntity = byQid.get(r.shared_qid);
+      if (!groups.get(groupLabel).some(e => e.qid === r.shared_qid)) {
+        groups.get(groupLabel).push(sharedEntity);
+      }
+    } else {
+      const label = r.relation_label || r.property_label || 'related';
+      if (!groups.has(label)) groups.set(label, []);
+      groups.get(label).push(other);
+    }
+  }
+
+  explorePanelShownQids = new Set([...groups.values()].flatMap(arr => arr.map(en => en.qid)));
+
+  const relHtml = groups.size
+    ? `<div class="explore-rel-groups">${[...groups.entries()].map(([label, others]) =>
+        `<div class="explore-rel-group">
+          <span class="explore-rel-group-label">${escapeHtml(label)}</span>
+          <div class="explore-rel-chips">${others.map(other => {
+            const added = exploreNodes.has(other.qid);
+            return `<button class="explore-follow${added ? ' explore-follow--added' : ''}" onclick="addExploreConnection('${other.qid}','${escapeHtml(label)}')" ${added ? 'disabled' : ''}>${added ? '✓' : '→'} ${escapeHtml(other.label)}</button>`;
+          }).join('')}</div>
+        </div>`
+      ).join('')}</div>`
+    : '<p class="explore-empty">No connections in catalog.</p>';
+
+  const defaultCategory = e.categories?.[0];
+  const peers = findSameTypePeers(qid, defaultCategory).filter(p => !explorePanelShownQids.has(p.qid));
+  const categoryOptions = Object.keys(CATEGORY_COLORS).filter(c => c !== 'unknown').sort()
+    .map(c => `<option value="${c}"${c === defaultCategory ? ' selected' : ''}>${c}</option>`).join('');
+  const peersContent = `<div class="explore-peers">
+      <select class="explore-peers-select" onchange="onExplorePeerCategoryChange('${qid}',this)">${categoryOptions}</select>
+      <div class="explore-peers-chips">${peers.length
+        ? peers.map(other => {
+            const added = exploreNodes.has(other.qid);
+            return `<button class="explore-follow${added ? ' explore-follow--added' : ''}" onclick="addPeerToExploreGraph('${qid}','${other.qid}')" ${added ? 'disabled' : ''}>${added ? '✓' : '→'} ${escapeHtml(other.label)}</button>`;
+          }).join('')
+        : `<span class="explore-empty-inline">None within 2 hops</span>`
+      }</div>
+    </div>`;
+
+  panel.innerHTML = `
+    <div class="explore-panel-header">
+      <h3 class="explore-node-title"><button onclick="openDetail('${qid}')">${escapeHtml(e.label || e.qid)}</button></h3>
+      <div class="qid">${e.qid}</div>
+      <p class="explore-node-desc">${escapeHtml(e.description || '')}</p>
+    </div>
+    <div class="explore-panel-body">
+      <div class="explore-section-label">Connections</div>
+      ${relHtml}
+      <div class="explore-section-label explore-section-label--nearby">Nearby</div>
+      ${peersContent}
+    </div>`;
+}
+
+function setupAutocomplete(inputId, dropdownId, onSelect) {
+  const input = $(inputId);
+  const dropdown = $(dropdownId);
+
+  function renderDropdown(results) {
+    if (!results.length) { dropdown.hidden = true; return; }
+    dropdown.innerHTML = results.map(e =>
+      `<li data-qid="${e.qid}">${escapeHtml(e.label)}<span class="ac-desc">${escapeHtml(e.description || '')}</span></li>`
+    ).join('');
+    dropdown.hidden = false;
+    dropdown.querySelectorAll('li').forEach(li => {
+      li.addEventListener('mousedown', evt => {
+        evt.preventDefault();
+        const entity = byQid.get(li.dataset.qid);
+        input.value = entity.label;
+        dropdown.hidden = true;
+        onSelect(entity);
+      });
+    });
+  }
+
+  input.addEventListener('input', () => {
+    const q = input.value.trim();
+    if (!q) { dropdown.hidden = true; onSelect(null); return; }
+    const results = entities
+      .map(e => ({ e, s: scoreEntity(e, q) }))
+      .filter(x => x.s > 0)
+      .sort((a, b) => b.s - a.s)
+      .slice(0, 8)
+      .map(x => x.e);
+    renderDropdown(results);
+  });
+  input.addEventListener('blur', () => setTimeout(() => { dropdown.hidden = true; }, 150));
+  input.addEventListener('focus', () => { if (input.value.trim()) input.dispatchEvent(new Event('input')); });
+}
+
+function findPath(startQid, endQid, maxHops = 5) {
+  const SKIP_LABELS = new Set(['instance of', 'subclass of']);
+  if (startQid === endQid) return [{ qid: startQid, rel: null }];
+  const visited = new Set([startQid]);
+  const queue = [{ qid: startQid, path: [{ qid: startQid, rel: null }] }];
+  while (queue.length) {
+    const { qid: cur, path } = queue.shift();
+    if (path.length - 1 >= maxHops) continue;
+    for (const rel of (relByQid.get(cur) || [])) {
+      if (SKIP_LABELS.has(rel.relation_label)) continue;
+      const next = rel.source_qid === cur ? rel.target_qid : rel.source_qid;
+      if (visited.has(next)) continue;
+      visited.add(next);
+      const newPath = [...path, { qid: next, rel }];
+      if (next === endQid) return newPath;
+      queue.push({ qid: next, path: newPath });
+    }
+  }
+  return null;
+}
+
+function findSameTypePeers(qid, category, maxHops = 2) {
+  if (!category) return [];
+  const SKIP_LABELS = new Set(['instance of', 'subclass of']);
+  const visited = new Set([qid]);
+  const peers = [];
+  let frontier = [qid];
+  for (let hop = 1; hop <= maxHops; hop++) {
+    const next = [];
+    for (const cur of frontier) {
+      for (const rel of (relByQid.get(cur) || [])) {
+        if (SKIP_LABELS.has(rel.relation_label)) continue;
+        const nqid = rel.source_qid === cur ? rel.target_qid : rel.source_qid;
+        if (visited.has(nqid)) continue;
+        visited.add(nqid);
+        next.push(nqid);
+        const ne = byQid.get(nqid);
+        if (ne && ne.categories?.[0] === category) peers.push(ne);
+      }
+    }
+    frontier = next;
+  }
+  return peers.sort((a, b) => a.label.localeCompare(b.label)).slice(0, 30);
+}
+
+function onExplorePeerCategoryChange(qid, selectEl) {
+  const category = selectEl.value;
+  const peers = findSameTypePeers(qid, category).filter(p => !explorePanelShownQids.has(p.qid));
+  const chips = selectEl.closest('.explore-peers').querySelector('.explore-peers-chips');
+  chips.innerHTML = peers.length
+    ? peers.map(other => {
+        const added = exploreNodes.has(other.qid);
+        return `<button class="explore-follow${added ? ' explore-follow--added' : ''}" onclick="addPeerToExploreGraph('${qid}','${other.qid}')" ${added ? 'disabled' : ''}>${added ? '✓' : '→'} ${escapeHtml(other.label)}</button>`;
+      }).join('')
+    : `<span class="explore-empty-inline">None within 2 hops</span>`;
+}
+
+document.querySelectorAll('.tab').forEach(btn =>
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab))
+);
+
+setupAutocomplete('exploreB', 'exploreB-dropdown', entity => {
+  exploreBEntity = entity;
+  $('exploreAddBtn').disabled = !exploreAEntity || !!entity;
+  $('exploreMapBtn').disabled = !(exploreAEntity && entity);
+});
+
+setupAutocomplete('exploreA', 'exploreA-dropdown', entity => {
+  exploreAEntity = entity;
+  $('exploreAddBtn').disabled = !entity || !!exploreBEntity;
+  $('exploreMapBtn').disabled = !(entity && exploreBEntity);
+});
+
+$('exploreAddBtn').addEventListener('click', () => {
+  if (exploreAEntity) addExploreNode(exploreAEntity.qid);
+});
+
+$('exploreMapBtn').addEventListener('click', () => {
+  if (!exploreAEntity || !exploreBEntity) return;
+  const path = findPath(exploreAEntity.qid, exploreBEntity.qid, 5);
+  if (path) {
+    addPathToExploreGraph(path);
+  } else {
+    $('exploreNodePanel').hidden = false;
+    $('exploreNodePanel').innerHTML = '<p class="explore-empty">No connection found within 5 hops.</p>';
+  }
+});
+
+$('exploreClearBtn').addEventListener('click', () => {
+  exploreNodes.clear();
+  exploreEdges = [];
+  exploreSelectedQid = null;
+  if (exploreSimulation) { exploreSimulation.stop(); exploreSimulation = null; }
+  $('exploreNodePanel').hidden = true;
+  renderExploreGraph();
 });
 
 load();

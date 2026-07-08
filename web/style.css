@@ -184,4 +184,9 @@ a { color: #0b57d0; }
   .graph-status { text-align: left; }
   .cards { overflow: visible; }
   .detail-grid { grid-template-columns: 1fr; }
+  .explore-controls { flex-wrap: wrap; align-items: center; }
+  .explore-controls .autocomplete-wrap { flex: 1 1 100%; }
+  .explore-main { flex-direction: column; }
+  .explore-graph-canvas { min-height: 260px; }
+  .explore-node-panel { width: auto; }
 }

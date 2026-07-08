@@ -14,8 +14,9 @@
   "property_allowlist_strict": true,
   "tagging": {
     "min_count": 0,
-    "max_count": 5,
+    "max_count": 8,
     "include_people": false,
+    "include_places": false,
     "include_keyword_fallback": false,
     "fallback_tags": []
   },

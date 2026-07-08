@@ -671,6 +671,7 @@ def normalize_tagging_config(config: dict) -> dict:
         "min_count": min_count,
         "max_count": max_count,
         "include_people": bool(raw.get("include_people", False)),
+        "include_places": bool(raw.get("include_places", False)),
         "include_keyword_fallback": bool(raw.get("include_keyword_fallback", False)),
         "fallback_tags": [str(tag) for tag in fallback_tags],
     }
@@ -685,6 +686,7 @@ def generate_tags(
     min_count: int = TAG_MIN_COUNT,
     max_count: int = TAG_MAX_COUNT,
     include_people: bool = False,
+    include_places: bool = False,
     include_keyword_fallback: bool = False,
     fallback_tags: Sequence[str] = TAG_FALLBACKS,
 ) -> List[str]:
@@ -710,9 +712,10 @@ def generate_tags(
         type_labels[:2],
         facet_labels.get("topics", [])[:3],
         facet_labels.get("organizations", [])[:1],
-        facet_labels.get("places", [])[:1],
         facet_labels.get("licenses", [])[:1],
     ]
+    if include_places:
+        priority_sources.insert(-1, facet_labels.get("places", [])[:1])
     for values in priority_sources:
         if add_many(values):
             return tags[:max_count]
@@ -1403,6 +1406,7 @@ def build(args: argparse.Namespace) -> None:
             min_count=tagging["min_count"],
             max_count=tagging["max_count"],
             include_people=tagging["include_people"],
+            include_places=tagging["include_places"],
             include_keyword_fallback=tagging["include_keyword_fallback"],
             fallback_tags=tagging["fallback_tags"],
         )

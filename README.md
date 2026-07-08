@@ -81,9 +81,9 @@ The builder compiles this file into the internal config structures it needs. `hu
 
 ## Tagging policy
 
-`hub_config.json` controls display tag generation through the `tagging` block. The default policy only promotes high-confidence categories, resource types, topics, organizations, places, and licenses into `tags`; it does not backfill tags with people names, free-text keywords, or generic fallback terms.
+`hub_config.json` controls display tag generation through the `tagging` block. The default policy only promotes high-confidence categories, resource types, topics, organizations, and licenses into `tags`; it does not backfill tags with people names, place names, free-text keywords, or generic fallback terms.
 
-People are still available in `facets_labels.people`, the People filter, detail pages, and search text. They are just not promoted into the general tag facet by default.
+People and places are still available in `facets_labels.people` / `facets_labels.places`, the People and Places filters, detail pages, and search text. They are just not promoted into the general tag facet by default.
 
 ## Semantic classification
 

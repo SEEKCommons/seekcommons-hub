@@ -1,11 +1,11 @@
 const DATA_BASE = '../data/';
-const DATA_VERSION = 'tags-20260701';
+const DATA_VERSION = 'semantic-20260708';
 let entities = [];
 let relationships = [];
 let facets = {};
 let metadata = {};
 let visible = [];
-let selected = { categories: new Set(), tags: new Set(), topics: new Set(), people: new Set(), places: new Set() };
+let selected = { categories: new Set(), semanticCategories: new Set(), tags: new Set(), topics: new Set(), people: new Set(), places: new Set() };
 
 const byQid = new Map();
 const relByQid = new Map();
@@ -45,10 +45,20 @@ function hasAny(values, set) {
   return (values || []).some(v => set.has(v));
 }
 
+function semanticLabels(entity) {
+  if (Array.isArray(entity.semantic_category_labels) && entity.semantic_category_labels.length) {
+    return entity.semantic_category_labels;
+  }
+  return (entity.semantic_categories || [])
+    .map(item => typeof item === 'string' ? item : item.label)
+    .filter(Boolean);
+}
+
 function passesFilters(entity) {
   const q = $('q').value;
   if (scoreEntity(entity, q) <= 0) return false;
   if (!hasAny(entity.categories || [], selected.categories)) return false;
+  if (!hasAny(semanticLabels(entity), selected.semanticCategories)) return false;
   if (!hasAny(entity.tags || [], selected.tags)) return false;
   const fl = entity.facets_labels || {};
   if (!hasAny(fl.topics || [], selected.topics)) return false;
@@ -84,6 +94,7 @@ function renderFacet(containerId, values, selectedSet, limit=40) {
 
 function renderFacets() {
   renderFacet('categoryFilters', facets.categories || [], selected.categories, 80);
+  renderFacet('semanticCategoryFilters', facets.semantic_categories || [], selected.semanticCategories, 80);
   renderFacet('tagFilters', facets.tags || [], selected.tags, 80);
   renderFacet('topicFilters', facets.topics || [], selected.topics, 50);
   renderFacet('peopleFilters', facets.people || [], selected.people, 50);
@@ -93,6 +104,7 @@ function renderFacets() {
 function chip(label) { return `<span class="chip">${escapeHtml(label)}</span>`; }
 
 function card(entity) {
+  const semantic = semanticLabels(entity).slice(0, 3).map(chip).join('');
   const categories = (entity.categories || []).map(chip).join('');
   const types = (entity.type_labels || []).slice(0, 3).map(chip).join('');
   const topics = ((entity.facets_labels || {}).topics || []).slice(0, 4).map(chip).join('');
@@ -101,6 +113,7 @@ function card(entity) {
     <h2><button data-qid="${entity.qid}">${escapeHtml(entity.label || entity.qid)}</button></h2>
     <div class="qid">${entity.qid}${entity.seed ? ' · seed' : ''} · depth ${entity.depth}</div>
     <p class="desc">${escapeHtml(entity.description || 'No description available.')}</p>
+    <div class="chips">${semantic}</div>
     <div class="chips">${categories}${types}${year}</div>
     <div class="chips">${topics}</div>
   </article>`;
@@ -155,6 +168,7 @@ function openDetail(qid) {
     <div class="detail-grid">
       <div>
         ${formatFacetBlock('Categories', e.categories || [])}
+        ${formatFacetBlock('Semantic categories', semanticLabels(e))}
         ${formatFacetBlock('Tags', e.tags || [])}
         ${formatFacetBlock('Types', e.type_labels || [])}
         ${formatFacetBlock('Topics', fl.topics || [])}
@@ -173,9 +187,10 @@ function openDetail(qid) {
 }
 
 function exportVisibleCsv() {
-  const cols = ['qid','label','description','categories','tags','type_labels','first_year','depth','wikidata_url'];
+  const cols = ['qid','label','description','categories','semantic_categories','tags','type_labels','first_year','depth','wikidata_url'];
   const rows = visible.map(e => cols.map(c => {
-    const v = Array.isArray(e[c]) ? e[c].join('; ') : (e[c] ?? '');
+    const raw = c === 'semantic_categories' ? semanticLabels(e) : e[c];
+    const v = Array.isArray(raw) ? raw.join('; ') : (raw ?? '');
     return '"' + String(v).replaceAll('"', '""') + '"';
   }).join(','));
   const csv = cols.join(',') + '\n' + rows.join('\n');

@@ -13,8 +13,10 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import itertools
 import json
+import math
 import os
 import re
 import sys
@@ -34,7 +36,7 @@ ENTITY_ID_RE = re.compile(r"^[QP][1-9][0-9]*$")
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 WD_ENTITY_URI = "http://www.wikidata.org/entity/"
 WD_ENTITY_URL = "https://www.wikidata.org/wiki/"
-TAG_MIN_COUNT = 3
+TAG_MIN_COUNT = 0
 TAG_MAX_COUNT = 5
 TAG_WORD_RE = re.compile(r"[A-Za-z][A-Za-z0-9]*(?:[-'][A-Za-z0-9]+)?")
 TAG_STOPWORDS = {
@@ -95,7 +97,7 @@ TAG_STOPWORDS = {
     "work",
     "works",
 }
-TAG_FALLBACKS = ("resource", "catalog", "wikidata")
+TAG_FALLBACKS: Tuple[str, ...] = ()
 
 
 def now_iso() -> str:
@@ -113,7 +115,9 @@ def load_json(path: str) -> dict:
 
 
 def save_json(path: str, data: Any) -> None:
-    os.makedirs(os.path.dirname(path), exist_ok=True)
+    dir_name = os.path.dirname(path)
+    if dir_name:
+        os.makedirs(dir_name, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2, sort_keys=False)
 
@@ -641,6 +645,37 @@ def keyword_tag_candidates(text: str) -> Iterable[str]:
         yield word
 
 
+def normalize_tagging_config(config: dict) -> dict:
+    raw = config.get("tagging", {})
+    if raw is None:
+        raw = {}
+    if not isinstance(raw, dict):
+        raise ValueError("tagging must be a JSON object when present.")
+
+    min_count = int(raw.get("min_count", TAG_MIN_COUNT))
+    max_count = int(raw.get("max_count", TAG_MAX_COUNT))
+    if min_count < 0:
+        raise ValueError("tagging.min_count must be non-negative.")
+    if max_count < 0:
+        raise ValueError("tagging.max_count must be non-negative.")
+    if min_count > max_count:
+        raise ValueError("tagging.min_count cannot be greater than tagging.max_count.")
+
+    fallback_tags = raw.get("fallback_tags", TAG_FALLBACKS)
+    if fallback_tags is None:
+        fallback_tags = []
+    if not isinstance(fallback_tags, (list, tuple)):
+        raise ValueError("tagging.fallback_tags must be a JSON array when present.")
+
+    return {
+        "min_count": min_count,
+        "max_count": max_count,
+        "include_people": bool(raw.get("include_people", False)),
+        "include_keyword_fallback": bool(raw.get("include_keyword_fallback", False)),
+        "fallback_tags": [str(tag) for tag in fallback_tags],
+    }
+
+
 def generate_tags(
     label: str,
     description: str,
@@ -649,6 +684,9 @@ def generate_tags(
     facet_labels: Dict[str, List[str]],
     min_count: int = TAG_MIN_COUNT,
     max_count: int = TAG_MAX_COUNT,
+    include_people: bool = False,
+    include_keyword_fallback: bool = False,
+    fallback_tags: Sequence[str] = TAG_FALLBACKS,
 ) -> List[str]:
     tags: List[str] = []
     seen: Set[str] = set()
@@ -679,17 +717,324 @@ def generate_tags(
         if add_many(values):
             return tags[:max_count]
 
-    if len(tags) < min_count:
+    if include_people and len(tags) < min_count:
         add_many(facet_labels.get("people", [])[: max_count - len(tags)])
 
-    if len(tags) < min_count:
+    if include_keyword_fallback and len(tags) < min_count:
         add_many(keyword_tag_candidates(description))
-    if len(tags) < min_count:
+    if include_keyword_fallback and len(tags) < min_count:
         add_many(keyword_tag_candidates(label))
-    if len(tags) < min_count:
-        add_many(TAG_FALLBACKS)
+    if fallback_tags and len(tags) < min_count:
+        add_many(fallback_tags)
 
     return tags[:max_count]
+
+
+def normalize_semantic_config(config: dict, config_path: str) -> dict:
+    raw = config.get("semantic_classification", {})
+    if raw is None:
+        raw = {}
+    if not isinstance(raw, dict):
+        raise ValueError("semantic_classification must be a JSON object when present.")
+
+    taxonomy_ref = raw.get("taxonomy_path") or config.get("semantic_categories_path") or "semantic_categories.json"
+    taxonomy_path = resolve_relative_path(config_path, str(taxonomy_ref)) if taxonomy_ref else None
+
+    cache_ref = raw.get("cache_path", ".cache/semantic_embeddings.json")
+    cache_path = resolve_relative_path(config_path, str(cache_ref)) if cache_ref else None
+
+    profile_facets = raw.get("profile_facets", ["topics"])
+    if not isinstance(profile_facets, list):
+        raise ValueError("semantic_classification.profile_facets must be a JSON array when present.")
+
+    threshold = float(raw.get("threshold", 0.34))
+    max_categories = int(raw.get("max_categories", 3))
+    batch_size = int(raw.get("batch_size", 64))
+    if max_categories < 0:
+        raise ValueError("semantic_classification.max_categories must be non-negative.")
+    if batch_size <= 0:
+        raise ValueError("semantic_classification.batch_size must be positive.")
+
+    return {
+        "enabled": bool(raw.get("enabled", False)),
+        "provider": str(raw.get("provider", "openai")),
+        "model": str(raw.get("model", "text-embedding-3-small")),
+        "api_url": str(raw.get("api_url", "https://api.openai.com/v1/embeddings")),
+        "api_key_env": str(raw.get("api_key_env", "OPENAI_API_KEY")),
+        "taxonomy_path": taxonomy_path,
+        "threshold": threshold,
+        "max_categories": max_categories,
+        "batch_size": batch_size,
+        "cache_path": cache_path,
+        "profile_facets": [str(name) for name in profile_facets],
+        "fail_on_error": bool(raw.get("fail_on_error", False)),
+    }
+
+
+def load_semantic_taxonomy(path: Optional[str]) -> List[dict]:
+    if not path:
+        return []
+    data = load_json(path)
+    categories = data.get("categories", [])
+    if not isinstance(categories, list):
+        raise ValueError(f"Semantic taxonomy must contain a list under 'categories': {path}")
+
+    out: List[dict] = []
+    seen: Set[str] = set()
+    for item in categories:
+        if not isinstance(item, dict):
+            raise ValueError(f"Semantic taxonomy entries must be objects: {path}")
+        cid = str(item.get("id", "")).strip()
+        label = str(item.get("label", "")).strip()
+        if not cid or not label:
+            raise ValueError(f"Semantic taxonomy entries must have id and label: {path}")
+        if cid in seen:
+            raise ValueError(f"Duplicate semantic category id: {cid}")
+        seen.add(cid)
+        out.append({
+            "id": cid,
+            "label": label,
+            "description": str(item.get("description", "")).strip(),
+            "examples": [str(v).strip() for v in item.get("examples", []) if str(v).strip()],
+            "related_terms": [str(v).strip() for v in item.get("related_terms", []) if str(v).strip()],
+        })
+    return out
+
+
+def semantic_config_report(semantic_config: dict, semantic_taxonomy: Sequence[dict], status: str = "configured") -> dict:
+    api_key_env = semantic_config.get("api_key_env", "OPENAI_API_KEY")
+    return {
+        "enabled": semantic_config.get("enabled", False),
+        "status": status,
+        "provider": semantic_config.get("provider"),
+        "model": semantic_config.get("model"),
+        "taxonomy_path": semantic_config.get("taxonomy_path"),
+        "category_count": len(semantic_taxonomy),
+        "threshold": semantic_config.get("threshold"),
+        "max_categories": semantic_config.get("max_categories"),
+        "profile_facets": semantic_config.get("profile_facets", []),
+        "cache_path": semantic_config.get("cache_path"),
+        "api_key_env": api_key_env,
+        "api_key_env_present": bool(os.environ.get(str(api_key_env))),
+    }
+
+
+def semantic_category_profile(category: dict) -> str:
+    parts = [
+        f"Category: {category.get('label', '')}",
+        f"Description: {category.get('description', '')}",
+    ]
+    examples = category.get("examples") or []
+    if examples:
+        parts.append("Examples: " + "; ".join(examples))
+    related_terms = category.get("related_terms") or []
+    if related_terms:
+        parts.append("Related terms: " + "; ".join(related_terms))
+    return "\n".join(part for part in parts if part.strip())
+
+
+def build_semantic_profile(
+    label: str,
+    description: str,
+    aliases: List[str],
+    categories: List[str],
+    type_labels: List[str],
+    facet_labels: Dict[str, List[str]],
+    profile_facets: Sequence[str],
+) -> str:
+    parts = [
+        f"Title: {label}",
+        f"Description: {description}",
+    ]
+    if aliases:
+        parts.append("Alternate names: " + "; ".join(aliases[:6]))
+    if categories:
+        parts.append("Resource categories: " + "; ".join(categories))
+    if type_labels:
+        parts.append("Resource types: " + "; ".join(type_labels[:6]))
+    for name in profile_facets:
+        vals = facet_labels.get(name, [])
+        if vals:
+            parts.append(f"{name.replace('_', ' ').title()}: " + "; ".join(vals[:8]))
+    return "\n".join(part for part in parts if part and not part.endswith(": "))
+
+
+class OpenAIEmbeddingClient:
+    def __init__(self, api_key: str, api_url: str, model: str, user_agent: str, max_retries: int = 4):
+        self.api_key = api_key
+        self.api_url = api_url
+        self.model = model
+        self.user_agent = user_agent
+        self.max_retries = max_retries
+
+    def embed(self, texts: Sequence[str]) -> List[List[float]]:
+        if not texts:
+            return []
+        payload = json.dumps({"model": self.model, "input": list(texts)}).encode("utf-8")
+        headers = {
+            "Authorization": f"Bearer {self.api_key}",
+            "Content-Type": "application/json",
+            "User-Agent": self.user_agent,
+        }
+        last_error: Optional[Exception] = None
+        for attempt in range(self.max_retries):
+            try:
+                request = urllib.request.Request(self.api_url, data=payload, headers=headers, method="POST")
+                with urllib.request.urlopen(request, timeout=60) as response:
+                    data = json.loads(response.read().decode("utf-8"))
+                rows = sorted(data.get("data", []), key=lambda row: row.get("index", 0))
+                embeddings = [row.get("embedding", []) for row in rows]
+                if len(embeddings) != len(texts):
+                    raise ValueError(f"Embedding response contained {len(embeddings)} vectors for {len(texts)} texts.")
+                return embeddings
+            except urllib.error.HTTPError as e:
+                detail = e.read().decode("utf-8", "replace")[:1000]
+                last_error = RuntimeError(f"OpenAI embeddings HTTP {e.code}: {detail}")
+            except Exception as e:  # noqa: BLE001 - keep builder resilient around optional embeddings.
+                last_error = e
+            if attempt < self.max_retries - 1:
+                time.sleep(min(2 ** attempt, 8))
+        raise RuntimeError(f"Embedding request failed after {self.max_retries} attempts: {last_error}")
+
+
+def embedding_cache_key(provider: str, model: str, text: str) -> str:
+    raw = f"{provider}\0{model}\0{text}".encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def load_embedding_cache(path: Optional[str]) -> Dict[str, List[float]]:
+    if not path or not os.path.exists(path):
+        return {}
+    data = load_json(path)
+    embeddings = data.get("embeddings", {})
+    if isinstance(embeddings, dict):
+        return {str(k): v for k, v in embeddings.items() if isinstance(v, list)}
+    return {}
+
+
+def save_embedding_cache(path: Optional[str], cache: Dict[str, List[float]]) -> None:
+    if not path:
+        return
+    save_json(path, {"schema_version": "1.0", "generated_at": now_iso(), "embeddings": cache})
+
+
+def embed_texts_cached(
+    texts: Sequence[str],
+    semantic_config: dict,
+    client: OpenAIEmbeddingClient,
+    cache: Dict[str, List[float]],
+) -> List[List[float]]:
+    provider = semantic_config["provider"]
+    model = semantic_config["model"]
+    batch_size = int(semantic_config["batch_size"])
+    keys = [embedding_cache_key(provider, model, text) for text in texts]
+    missing_texts: List[str] = []
+    missing_keys: List[str] = []
+    for key, text in zip(keys, texts):
+        if key not in cache:
+            missing_keys.append(key)
+            missing_texts.append(text)
+
+    for i in range(0, len(missing_texts), batch_size):
+        batch = missing_texts[i : i + batch_size]
+        batch_keys = missing_keys[i : i + batch_size]
+        vectors = client.embed(batch)
+        for key, vector in zip(batch_keys, vectors):
+            cache[key] = vector
+
+    return [cache[key] for key in keys]
+
+
+def cosine_similarity(a: Sequence[float], b: Sequence[float]) -> float:
+    if not a or not b or len(a) != len(b):
+        return 0.0
+    dot = sum(x * y for x, y in zip(a, b))
+    norm_a = math.sqrt(sum(x * x for x in a))
+    norm_b = math.sqrt(sum(y * y for y in b))
+    if norm_a == 0 or norm_b == 0:
+        return 0.0
+    return dot / (norm_a * norm_b)
+
+
+def apply_semantic_classification(
+    entities: List[dict],
+    semantic_profiles: Dict[str, str],
+    semantic_taxonomy: Sequence[dict],
+    semantic_config: dict,
+    user_agent: str,
+) -> dict:
+    for ent in entities:
+        ent["semantic_categories"] = []
+        ent["semantic_category_labels"] = []
+
+    report = semantic_config_report(semantic_config, semantic_taxonomy, "disabled")
+    if not semantic_config.get("enabled", False):
+        return report
+    if not semantic_taxonomy:
+        report["status"] = "skipped_empty_taxonomy"
+        return report
+    if semantic_config.get("provider") != "openai":
+        raise ValueError(f"Unsupported semantic embedding provider: {semantic_config.get('provider')}")
+
+    api_key_env = semantic_config.get("api_key_env", "OPENAI_API_KEY")
+    api_key = os.environ.get(str(api_key_env))
+    if not api_key:
+        report["status"] = "skipped_missing_api_key"
+        print(f"Semantic classification skipped: {api_key_env} is not set.", file=sys.stderr)
+        return report
+
+    try:
+        cache = load_embedding_cache(semantic_config.get("cache_path"))
+        client = OpenAIEmbeddingClient(
+            api_key=api_key,
+            api_url=semantic_config["api_url"],
+            model=semantic_config["model"],
+            user_agent=user_agent,
+        )
+        category_texts = [semantic_category_profile(cat) for cat in semantic_taxonomy]
+        category_vectors = embed_texts_cached(category_texts, semantic_config, client, cache)
+        qids = [ent["qid"] for ent in entities]
+        entity_texts = [semantic_profiles.get(qid, "") for qid in qids]
+        entity_vectors = embed_texts_cached(entity_texts, semantic_config, client, cache)
+
+        assigned_count = 0
+        for ent, vector in zip(entities, entity_vectors):
+            scored = []
+            for category, category_vector in zip(semantic_taxonomy, category_vectors):
+                score = cosine_similarity(vector, category_vector)
+                if score >= semantic_config["threshold"]:
+                    scored.append((score, category))
+            scored.sort(key=lambda item: (-item[0], item[1]["label"]))
+            picked = scored[: int(semantic_config["max_categories"])]
+            ent["semantic_categories"] = [
+                {
+                    "id": category["id"],
+                    "label": category["label"],
+                    "score": round(score, 4),
+                    "source": f"embedding:{semantic_config['provider']}:{semantic_config['model']}",
+                }
+                for score, category in picked
+            ]
+            ent["semantic_category_labels"] = [category["label"] for _score, category in picked]
+            if ent["semantic_category_labels"]:
+                assigned_count += 1
+                ent["search_text"] = (ent.get("search_text", "") + "\n" + " ".join(ent["semantic_category_labels"])).strip()
+
+        try:
+            save_embedding_cache(semantic_config.get("cache_path"), cache)
+        except Exception as e:  # noqa: BLE001 - cache persistence is only an optimization.
+            print(f"Semantic embedding cache was not saved: {e}", file=sys.stderr)
+
+        report = semantic_config_report(semantic_config, semantic_taxonomy, "ok")
+        report["assigned_entity_count"] = assigned_count
+        return report
+    except Exception as e:  # noqa: BLE001 - semantic classification is optional.
+        if semantic_config.get("fail_on_error", False):
+            raise
+        report["status"] = "error"
+        report["error"] = str(e)
+        print(f"Semantic classification failed: {e}", file=sys.stderr)
+        return report
 
 
 def build_text_blob(label: str, description: str, aliases: List[str], type_labels: List[str], facet_labels: Dict[str, List[str]], tags: List[str]) -> str:
@@ -881,6 +1226,9 @@ def build(args: argparse.Namespace) -> None:
     incoming_limit = int(config.get("incoming_limit_per_property_per_qid", 75))
     outgoing_props, incoming_props, outgoing_limits, incoming_limits, allowlist_report = normalize_property_allowlist(config)
     endpoints = config.get("sparql_endpoints", ["https://query-main.wikidata.org/sparql", "https://query-scholarly.wikidata.org/sparql"])
+    tagging = normalize_tagging_config(config)
+    semantic_config = normalize_semantic_config(config, args.config)
+    semantic_taxonomy = load_semantic_taxonomy(semantic_config.get("taxonomy_path"))
 
     if args.validate_config:
         validation_report = {
@@ -898,6 +1246,8 @@ def build(args: argparse.Namespace) -> None:
             },
             "facet_properties": config.get("facet_properties", {}),
             "derived_shared_properties": config.get("derived_relationships", {}).get("shared_properties", {}),
+            "tagging": tagging,
+            "semantic_classification": semantic_config_report(semantic_config, semantic_taxonomy),
             "status": "ok",
         }
         print(json.dumps(validation_report, indent=2))
@@ -910,6 +1260,8 @@ def build(args: argparse.Namespace) -> None:
     print(f"Expansion: max_hops={max_hops}, max_nodes={max_nodes}")
     if property_allowlist_path:
         print(f"Property allow-list: {property_allowlist_path}")
+    if semantic_config.get("enabled", False):
+        print(f"Semantic taxonomy: {semantic_config.get('taxonomy_path')} ({len(semantic_taxonomy)} categories)")
 
     entity_cache: Dict[str, dict] = {}
     edge_map: Dict[Tuple[str, str, str], dict] = {}
@@ -1025,6 +1377,7 @@ def build(args: argparse.Namespace) -> None:
     in_counts = Counter(e["target_qid"] for e in explicit_edges)
 
     entities_out: List[dict] = []
+    semantic_profiles: Dict[str, str] = {}
     for qid in all_qids:
         ent = entity_cache.get(qid, {})
         label = entity_label(ent, language, qid)
@@ -1041,8 +1394,28 @@ def build(args: argparse.Namespace) -> None:
         urls = collect_urls(ent, config.get("url_properties", []))
         identifiers = collect_identifiers(ent, config.get("identifier_properties", []))
         coordinates = collect_coordinates(ent, config.get("coordinate_properties", ["P625"]))
-        tags = generate_tags(label, description, categories, type_labels, facets_labels)
+        tags = generate_tags(
+            label,
+            description,
+            categories,
+            type_labels,
+            facets_labels,
+            min_count=tagging["min_count"],
+            max_count=tagging["max_count"],
+            include_people=tagging["include_people"],
+            include_keyword_fallback=tagging["include_keyword_fallback"],
+            fallback_tags=tagging["fallback_tags"],
+        )
         text_blob = build_text_blob(label, description, aliases, type_labels, facets_labels, tags)
+        semantic_profiles[qid] = build_semantic_profile(
+            label,
+            description,
+            aliases,
+            categories,
+            type_labels,
+            facets_labels,
+            semantic_config["profile_facets"],
+        )
         entities_out.append({
             "qid": qid,
             "wikidata_url": WD_ENTITY_URL + qid,
@@ -1054,6 +1427,8 @@ def build(args: argparse.Namespace) -> None:
             "depth": depths[qid],
             "categories": categories,
             "tags": tags,
+            "semantic_categories": [],
+            "semantic_category_labels": [],
             "type_qids": type_qids,
             "type_labels": type_labels,
             "facets_qids": facets_qids,
@@ -1069,6 +1444,14 @@ def build(args: argparse.Namespace) -> None:
             "search_text": text_blob,
         })
 
+    semantic_report = apply_semantic_classification(
+        entities_out,
+        semantic_profiles,
+        semantic_taxonomy,
+        semantic_config,
+        config["user_agent"],
+    )
+
     # Facet counts for app initialization.
     facet_counts: Dict[str, Counter] = defaultdict(Counter)
     for ent in entities_out:
@@ -1076,6 +1459,8 @@ def build(args: argparse.Namespace) -> None:
             facet_counts["categories"][cat] += 1
         for tag in ent["tags"]:
             facet_counts["tags"][tag] += 1
+        for label in ent["semantic_category_labels"]:
+            facet_counts["semantic_categories"][label] += 1
         for name, vals in ent["facets_labels"].items():
             for val in vals:
                 facet_counts[name][val] += 1
@@ -1094,6 +1479,8 @@ def build(args: argparse.Namespace) -> None:
         "derived_relationship_count": len(derived_edges),
         "source": "Wikidata via wbgetentities + WDQS main/scholarly endpoints",
         "property_allowlist": config.get("_property_allowlist") or allowlist_report,
+        "tagging": tagging,
+        "semantic_classification": semantic_report,
         "active_property_counts": {
             "outgoing": len(outgoing_props),
             "incoming": len(incoming_props),
@@ -1124,7 +1511,7 @@ def build(args: argparse.Namespace) -> None:
         save_json(os.path.join(out_dir, "property_allowlist.json"), allowlist_report)
 
     write_csv(os.path.join(out_dir, "entities.csv"), entities_out, [
-        "qid", "label", "description", "categories", "tags", "type_labels", "first_year", "depth", "seed", "wikidata_url", "out_degree", "in_degree"
+        "qid", "label", "description", "categories", "tags", "semantic_category_labels", "type_labels", "first_year", "depth", "seed", "wikidata_url", "out_degree", "in_degree"
     ])
     write_csv(os.path.join(out_dir, "relationships.csv"), all_relationships, [
         "relationship_type", "source_qid", "target_qid", "property_pid", "property_label", "shared_qid", "shared_label", "evidence"

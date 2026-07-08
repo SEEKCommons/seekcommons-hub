@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-01T12:04:14Z",
+  "generated_at": "2026-07-08T11:30:56Z",
   "seed_qids": [
     "Q102173167",
     "Q113791515",
@@ -76,12 +76,12 @@
     "Q91595787",
     "Q96768289"
   ],
-  "max_hops": 2,
+  "max_hops": 1,
   "max_nodes": 1500,
-  "include_incoming": true,
-  "entity_count": 1500,
-  "explicit_relationship_count": 17828,
-  "derived_relationship_count": 40597,
+  "include_incoming": false,
+  "entity_count": 248,
+  "explicit_relationship_count": 484,
+  "derived_relationship_count": 996,
   "source": "Wikidata via wbgetentities + WDQS main/scholarly endpoints",
   "property_allowlist": {
     "path": "/home/bob/projects/bookish-funicular/property_allowlist.json",
@@ -114,6 +114,29 @@
     "coordinate_property_count": 1,
     "facet_property_count": 20,
     "derived_property_count": 23
+  },
+  "tagging": {
+    "min_count": 0,
+    "max_count": 5,
+    "include_people": false,
+    "include_keyword_fallback": false,
+    "fallback_tags": []
+  },
+  "semantic_classification": {
+    "enabled": true,
+    "status": "skipped_missing_api_key",
+    "provider": "openai",
+    "model": "text-embedding-3-small",
+    "taxonomy_path": "/home/bob/projects/bookish-funicular/semantic_categories.json",
+    "category_count": 14,
+    "threshold": 0.34,
+    "max_categories": 3,
+    "profile_facets": [
+      "topics"
+    ],
+    "cache_path": "/home/bob/projects/bookish-funicular/.cache/semantic_embeddings.json",
+    "api_key_env": "OPENAI_API_KEY",
+    "api_key_env_present": false
   },
   "active_property_counts": {
     "outgoing": 31,

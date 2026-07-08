@@ -1277,6 +1277,16 @@ def build(args: argparse.Namespace) -> None:
             print(f"Fetching entities: {', '.join(batch)}")
             entity_cache.update(client.wbgetentities(batch, language=language))
 
+    def ensure_entity_labels(qids: Iterable[str]) -> None:
+        missing = [
+            q
+            for q in sorted(set(qids))
+            if QID_RE.match(q) and not entity_cache.get(q, {}).get("labels")
+        ]
+        for batch in chunked(missing, 50):
+            print(f"Fetching labels: {', '.join(batch)}")
+            entity_cache.update(client.wbgetentities(batch, language=language))
+
     ensure_entities(seed_qids)
 
     while frontier:
@@ -1355,9 +1365,13 @@ def build(args: argparse.Namespace) -> None:
             for _pid, parsed, _claim in iter_claim_values(ent, pid):
                 if parsed.get("kind") == "entity" and QID_RE.match(parsed.get("id", "")):
                     referenced_qids.add(parsed["id"])
+    for qid in all_qids:
+        for vals in collect_facets(entity_cache.get(qid, {}), config.get("facet_properties", {})).values():
+            referenced_qids.update(q for q in vals if QID_RE.match(q))
     for classes in config.get("category_classes", {}).values():
         referenced_qids.update(q for q in classes if QID_RE.match(q))
     ensure_entities(referenced_qids)
+    ensure_entity_labels(referenced_qids)
 
     label_map = {qid: entity_label(entity_cache.get(qid), language, qid) for qid in referenced_qids}
 
@@ -1455,6 +1469,15 @@ def build(args: argparse.Namespace) -> None:
         semantic_config,
         config["user_agent"],
     )
+    unresolved_facet_label_qids = sorted({
+        str(val)
+        for ent in entities_out
+        for vals in ent.get("facets_labels", {}).values()
+        for val in vals
+        if QID_RE.match(str(val))
+    })
+    if unresolved_facet_label_qids:
+        print(f"Warning: {len(unresolved_facet_label_qids)} facet labels still unresolved.", file=sys.stderr)
 
     # Facet counts for app initialization.
     facet_counts: Dict[str, Counter] = defaultdict(Counter)
@@ -1485,6 +1508,8 @@ def build(args: argparse.Namespace) -> None:
         "property_allowlist": config.get("_property_allowlist") or allowlist_report,
         "tagging": tagging,
         "semantic_classification": semantic_report,
+        "unresolved_facet_label_count": len(unresolved_facet_label_qids),
+        "unresolved_facet_label_sample": unresolved_facet_label_qids[:25],
         "active_property_counts": {
             "outgoing": len(outgoing_props),
             "incoming": len(incoming_props),

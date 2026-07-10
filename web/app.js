@@ -16,6 +16,7 @@ let exploreSelectedQid = null;
 let exploreSimulation = null;
 let explorePanelShownQids = new Set();
 let graphState = null;
+let exploreGraphState = null;
 let fallbackZoomScale = 1;
 const EXCLUDED_DISPLAY_QIDS = new Set(['Q5']);
 
@@ -317,6 +318,26 @@ function centerGraphOnNode(qid, animate = true) {
 
   const selection = animate ? graphState.svg.transition().duration(GRAPH_MOTION.panDurationMs) : graphState.svg;
   selection.call(graphState.zoom.transform, transform);
+}
+
+function graphZoomIn() {
+  if (!graphState?.zoom || !graphState?.svg) return;
+  graphState.zoom.scaleBy(graphState.svg, 1.4);
+}
+
+function graphZoomOut() {
+  if (!graphState?.zoom || !graphState?.svg) return;
+  graphState.zoom.scaleBy(graphState.svg, 1 / 1.4);
+}
+
+function exploreZoomIn() {
+  if (!exploreGraphState?.zoom || !exploreGraphState?.svg) return;
+  exploreGraphState.svg.transition().duration(250).call(exploreGraphState.zoom.scaleBy, 1.4);
+}
+
+function exploreZoomOut() {
+  if (!exploreGraphState?.zoom || !exploreGraphState?.svg) return;
+  exploreGraphState.svg.transition().duration(250).call(exploreGraphState.zoom.scaleBy, 1 / 1.4);
 }
 
 function focusGraphOnEntity(qid, options = {}) {
@@ -886,7 +907,9 @@ function renderExploreGraph() {
   host.innerHTML = '';
   const svg = d3.select(host).append('svg').attr('width', W).attr('height', H);
   const g = svg.append('g');
-  svg.call(d3.zoom().scaleExtent([0.25, 5]).on('zoom', evt => g.attr('transform', evt.transform)));
+  const exploreZoom = d3.zoom().scaleExtent([0.25, 5]).on('zoom', evt => g.attr('transform', evt.transform));
+  svg.call(exploreZoom);
+  exploreGraphState = { svg, zoom: exploreZoom };
 
   const linkEl = g.append('g').selectAll('line').data(links).enter().append('line')
     .attr('stroke', '#7f8fa1').attr('stroke-opacity', 0.5).attr('stroke-width', 1.5);

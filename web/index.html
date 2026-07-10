@@ -70,6 +70,10 @@
               <p id="graphStatus" class="graph-status">Displaying visible resources. Hover a card to highlight its node.</p>
             </div>
             <div id="graph" class="graph" aria-label="Interactive relationship graph"></div>
+            <div class="zoom-controls">
+              <button class="zoom-btn" onclick="graphZoomIn()" aria-label="Zoom in">+</button>
+              <button class="zoom-btn" onclick="graphZoomOut()" aria-label="Zoom out">−</button>
+            </div>
           </section>
           <div class="summary" id="summary"></div>
           <div id="cards" class="cards"></div>
@@ -93,8 +97,14 @@
           <button id="exploreClearBtn" class="button secondary">Clear</button>
         </div>
         <div class="explore-main">
-          <div id="exploreGraphCanvas" class="explore-graph-canvas">
-            <p class="explore-empty">Add an entity above to start building your graph.</p>
+          <div class="explore-graph-wrap">
+            <div id="exploreGraphCanvas" class="explore-graph-canvas">
+              <p class="explore-empty">Add an entity above to start building your graph.</p>
+            </div>
+            <div class="zoom-controls">
+              <button class="zoom-btn" onclick="exploreZoomIn()" aria-label="Zoom in">+</button>
+              <button class="zoom-btn" onclick="exploreZoomOut()" aria-label="Zoom out">−</button>
+            </div>
           </div>
           <aside id="exploreNodePanel" class="explore-node-panel" hidden></aside>
         </div>

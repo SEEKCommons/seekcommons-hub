@@ -1002,12 +1002,27 @@ function renderExploreNodePanel(qid) {
       <div class="qid">${e.qid}</div>
       <p class="explore-node-desc">${escapeHtml(e.description || '')}</p>
     </div>
+    <div class="explore-panel-tabs" role="tablist">
+      <button class="explore-panel-tab explore-panel-tab--active" role="tab" aria-selected="true" data-panel="connections">Connections</button>
+      <button class="explore-panel-tab" role="tab" aria-selected="false" data-panel="nearby">Nearby</button>
+    </div>
     <div class="explore-panel-body">
-      <div class="explore-section-label">Connections</div>
-      ${relHtml}
-      <div class="explore-section-label explore-section-label--nearby">Nearby</div>
-      ${peersContent}
+      <div class="explore-tab-panel" data-panel="connections">${relHtml}</div>
+      <div class="explore-tab-panel" data-panel="nearby" hidden>${peersContent}</div>
     </div>`;
+
+  panel.querySelectorAll('.explore-panel-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.panel;
+      panel.querySelectorAll('.explore-panel-tab').forEach(t => {
+        t.classList.toggle('explore-panel-tab--active', t.dataset.panel === target);
+        t.setAttribute('aria-selected', t.dataset.panel === target);
+      });
+      panel.querySelectorAll('.explore-tab-panel').forEach(p => {
+        p.hidden = p.dataset.panel !== target;
+      });
+    });
+  });
 }
 
 function setupAutocomplete(inputId, dropdownId, onSelect) {

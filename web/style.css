@@ -152,12 +152,15 @@ a { color: #0b57d0; }
 .explore-graph-canvas svg { width: 100%; height: 100%; display: block; }
 .explore-empty { color: var(--muted); text-align: center; padding: 2rem 1rem; margin: 0; }
 .explore-node-panel { width: 380px; flex-shrink: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
-.explore-panel-header { padding: 1rem 1rem .5rem; flex-shrink: 0; }
-.explore-panel-body { overflow-y: auto; flex: 1; padding: 0 1rem .75rem; border-top: 1px solid var(--border); }
+.explore-panel-header { padding: 1rem; flex-shrink: 0; background: var(--bg); border-bottom: 1px solid var(--border); }
+.explore-panel-tabs { display: flex; gap: .2rem; border-bottom: 2px solid var(--border); flex-shrink: 0; padding: .5rem 1rem 0; }
+.explore-panel-tab { all: unset; cursor: pointer; padding: .4rem .85rem; font: inherit; font-size: .85rem; color: var(--muted); border-radius: 6px 6px 0 0; border: 1px solid transparent; border-bottom: none; position: relative; bottom: -2px; transition: color 120ms, background 120ms; }
+.explore-panel-tab:hover { color: var(--text); background: var(--chip); }
+.explore-panel-tab--active { color: var(--accent); font-weight: 650; background: var(--panel); border-color: var(--border); border-bottom-color: var(--panel); }
+.explore-panel-body { overflow-y: auto; flex: 1; padding: .75rem 1rem 1rem; }
 .explore-section-label { font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: .6rem 0 .3rem; }
-.explore-section-label--nearby { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--border); }
 .explore-node-title { margin: 0 0 .2rem; font-size: 1.05rem; }
-.explore-node-desc { color: var(--muted); font-size: .88rem; margin: 0 0 .25rem; }
+.explore-node-desc { color: var(--muted); font-size: .88rem; margin: 0; }
 .explore-follow { border: 0; border-radius: 6px; padding: .3rem .6rem; background: var(--chip); color: var(--text); font: inherit; font-size: .85rem; cursor: pointer; }
 .explore-follow:hover { background: #d8dde2; }
 .explore-follow--added { background: #c8e6c9; color: #1b5e20; cursor: default; }

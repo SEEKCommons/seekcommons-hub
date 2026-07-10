@@ -1188,4 +1188,23 @@ $('exploreClearBtn').addEventListener('click', () => {
   renderExploreGraph();
 });
 
+function buildLegend(listId) {
+  const list = $(listId);
+  if (!list) return;
+  list.innerHTML = Object.entries(CATEGORY_COLORS).map(([cat, color]) =>
+    `<li><span class="graph-legend-dot" style="background:${color}"></span>${cat[0].toUpperCase() + cat.slice(1)}</li>`
+  ).join('');
+  const legend = list.closest('details');
+  if (legend) {
+    const hiddenParent = legend.closest('[hidden]');
+    if (hiddenParent) hiddenParent.removeAttribute('hidden');
+    legend.open = true;
+    legend.style.minWidth = legend.offsetWidth + 'px';
+    legend.open = false;
+    if (hiddenParent) hiddenParent.setAttribute('hidden', '');
+  }
+}
+buildLegend('graphLegendList');
+buildLegend('exploreLegendList');
+
 load();

@@ -151,6 +151,16 @@ a { color: #0b57d0; }
 .explore-graph-wrap { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; }
 .explore-graph-canvas { flex: 1; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; min-height: 0; position: relative; }
 .zoom-controls { position: absolute; bottom: .75rem; right: .75rem; display: flex; flex-direction: column; gap: .3rem; z-index: 5; }
+.graph-wrap { position: relative; }
+.graph-legend { position: absolute; top: .75rem; right: .75rem; z-index: 5; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.1); font-size: .8rem; }
+.graph-legend > summary { cursor: pointer; padding: .35rem .65rem; list-style: none; user-select: none; font-weight: 600; color: var(--text); white-space: nowrap; }
+.graph-legend > summary::-webkit-details-marker { display: none; }
+.graph-legend > summary::before { content: '\25BE\00a0'; }
+.graph-legend[open] > summary { border-bottom: 1px solid var(--border); }
+.graph-legend[open] > summary::before { content: '\25B4\00a0'; }
+.graph-legend-list { margin: 0; padding: .35rem .65rem .45rem; list-style: none; display: flex; flex-direction: column; gap: .22rem; }
+.graph-legend-list li { display: flex; align-items: center; gap: .45rem; white-space: nowrap; }
+.graph-legend-dot { width: .6rem; height: .6rem; border-radius: 50%; flex-shrink: 0; }
 .zoom-btn { width: 1.9rem; height: 1.9rem; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); color: var(--text); font: inherit; font-size: 1.15rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
 .zoom-btn:hover { background: var(--chip); }
 .explore-graph-canvas svg { width: 100%; height: 100%; display: block; }

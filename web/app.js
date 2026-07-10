@@ -788,6 +788,16 @@ function switchTab(tabName) {
   if (tabName === 'graph') requestAnimationFrame(() => renderGraph());
 }
 
+function removeExploreNode(qid) {
+  exploreNodes.delete(qid);
+  exploreEdges = exploreEdges.filter(e => e.sourceQid !== qid && e.targetQid !== qid);
+  if (exploreSelectedQid === qid) {
+    exploreSelectedQid = null;
+    $('exploreNodePanel').hidden = true;
+  }
+  renderExploreGraph();
+}
+
 function addExploreNode(qid) {
   if (!byQid.has(qid) || !isDisplayQid(qid)) return;
   if (!exploreNodes.has(qid)) {
@@ -1021,7 +1031,10 @@ function renderExploreNodePanel(qid) {
 
   panel.innerHTML = `
     <div class="explore-panel-header">
-      <h3 class="explore-node-title"><button onclick="openDetail('${qid}')">${escapeHtml(e.label || e.qid)}</button></h3>
+      <div class="explore-panel-header-top">
+        <h3 class="explore-node-title"><button onclick="openDetail('${qid}')">${escapeHtml(e.label || e.qid)}</button></h3>
+        <button class="explore-remove-btn" onclick="removeExploreNode('${qid}')" title="Remove from graph">Remove</button>
+      </div>
       <div class="qid">${e.qid}</div>
       <p class="explore-node-desc">${escapeHtml(e.description || '')}</p>
     </div>

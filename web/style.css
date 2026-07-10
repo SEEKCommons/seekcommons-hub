@@ -167,6 +167,9 @@ a { color: #0b57d0; }
 .explore-empty { color: var(--muted); text-align: center; padding: 2rem 1rem; margin: 0; }
 .explore-node-panel { width: 380px; flex-shrink: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
 .explore-panel-header { padding: 1rem; flex-shrink: 0; background: var(--bg); border-bottom: 1px solid var(--border); }
+.explore-panel-header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
+.explore-remove-btn { flex-shrink: 0; border: 1px solid #f5c2c2; border-radius: 6px; padding: .2rem .5rem; background: #fff5f5; color: #9b2626; font: inherit; font-size: .8rem; cursor: pointer; margin-top: .1rem; }
+.explore-remove-btn:hover { background: #ffe0e0; }
 .explore-panel-tabs { display: flex; gap: .2rem; border-bottom: 2px solid var(--border); flex-shrink: 0; padding: .5rem 1rem 0; }
 .explore-panel-tab { all: unset; cursor: pointer; padding: .4rem .85rem; font: inherit; font-size: .85rem; color: var(--muted); border-radius: 6px 6px 0 0; border: 1px solid transparent; border-bottom: none; position: relative; bottom: -2px; transition: color 120ms, background 120ms; }
 .explore-panel-tab:hover { color: var(--text); background: var(--chip); }

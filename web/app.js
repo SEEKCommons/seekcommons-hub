@@ -26,16 +26,16 @@ const PID_LABEL = { P101:'field of work', P463:'member of', P17:'country',
   P361:'part of', P131:'location', P159:'headquarters location',
   P1416:'affiliation', P108:'employer', P276:'location' };
 const CATEGORY_COLORS = {
-  person: '#d1495b',
-  publication: '#2e7d32',
-  dataset: '#006d77',
-  software: '#3f51b5',
-  hardware: '#8d6e63',
-  project: '#ff8f00',
-  organization: '#5e35b1',
-  place: '#00838f',
-  event: '#6d4c41',
-  unknown: '#607d8b'
+  person:       '#CC6677',
+  publication:  '#117733',
+  dataset:      '#4499CC',
+  software:     '#332288',
+  hardware:     '#AA8800',
+  project:      '#AA4499',
+  organization: '#882255',
+  place:        '#44AA99',
+  event:        '#999933',
+  unknown:      '#6B7280'
 };
 
 const GRAPH_MOTION = {

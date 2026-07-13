@@ -72,6 +72,7 @@
             <div class="graph-wrap">
               <div id="graph" class="graph" aria-label="Interactive relationship graph"></div>
               <div class="zoom-controls">
+                <button id="graphBackBtn" class="zoom-btn" onclick="graphBack()" aria-label="Go back" title="Go back" disabled>←</button>
                 <button class="zoom-btn" onclick="graphZoomIn()" aria-label="Zoom in">+</button>
                 <button class="zoom-btn" onclick="graphZoomOut()" aria-label="Zoom out">−</button>
               </div>
@@ -100,6 +101,7 @@
           </div>
           <button id="exploreAddBtn" class="button" disabled>Add to graph</button>
           <button id="exploreMapBtn" class="button" disabled>Map connection</button>
+          <button id="exploreBackBtn" class="button secondary" onclick="exploreBack()" disabled>Undo</button>
           <button id="exploreClearBtn" class="button secondary">Clear</button>
         </div>
         <div class="explore-main">

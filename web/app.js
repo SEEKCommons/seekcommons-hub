@@ -17,6 +17,8 @@ let explorePanelShownQids = new Set();
 let graphState = null;
 let exploreGraphState = null;
 let fallbackZoomScale = 1;
+let graphFocusHistory = [];
+let exploreHistory = [];
 
 const byQid = new Map();
 const relByQid = new Map();
@@ -241,6 +243,48 @@ function exploreZoomOut() {
   exploreGraphState.svg.transition().duration(250).call(exploreGraphState.zoom.scaleBy, 1 / 1.4);
 }
 
+function updateBackButtons() {
+  const gb = $('graphBackBtn');
+  const eb = $('exploreBackBtn');
+  if (gb) gb.disabled = graphFocusHistory.length === 0;
+  if (eb) eb.disabled = exploreHistory.length === 0;
+}
+
+function graphBack() {
+  if (!graphFocusHistory.length) return;
+  focusedQid = graphFocusHistory.pop();
+  renderGraph();
+  if (focusedQid) setTimeout(() => centerGraphOnNode(focusedQid, true), 50);
+  updateBackButtons();
+}
+
+function saveExploreSnapshot() {
+  if (exploreHistory.length >= 40) exploreHistory.shift();
+  exploreHistory.push({
+    nodes: new Map(exploreNodes),
+    edges: [...exploreEdges],
+    selectedQid: exploreSelectedQid
+  });
+  updateBackButtons();
+}
+
+function exploreBack() {
+  if (!exploreHistory.length) return;
+  const snap = exploreHistory.pop();
+  exploreNodes = new Map(snap.nodes);
+  exploreEdges = [...snap.edges];
+  exploreSelectedQid = snap.selectedQid;
+  renderExploreGraph();
+  const panel = $('exploreNodePanel');
+  if (exploreSelectedQid && exploreNodes.has(exploreSelectedQid)) {
+    panel.hidden = false;
+    renderExploreNodePanel(exploreSelectedQid);
+  } else {
+    panel.hidden = true;
+  }
+  updateBackButtons();
+}
+
 function focusGraphOnEntity(qid, options = {}) {
   focusedQid = qid;
   renderGraph();
@@ -277,6 +321,9 @@ function renderGraph() {
 }
 
 function selectEntityFromGraph(qid) {
+  if (graphFocusHistory.length >= 40) graphFocusHistory.shift();
+  graphFocusHistory.push(focusedQid);
+  updateBackButtons();
   focusGraphOnEntity(qid);
   selectedQid = qid;
   $('cards').innerHTML = visible.map(card).join('');
@@ -684,6 +731,7 @@ function switchTab(tabName) {
 }
 
 function removeExploreNode(qid) {
+  saveExploreSnapshot();
   exploreNodes.delete(qid);
   exploreEdges = exploreEdges.filter(e => e.sourceQid !== qid && e.targetQid !== qid);
   if (exploreSelectedQid === qid) {
@@ -696,6 +744,7 @@ function removeExploreNode(qid) {
 function addExploreNode(qid) {
   if (!byQid.has(qid)) return;
   if (!exploreNodes.has(qid)) {
+    saveExploreSnapshot();
     const e = byQid.get(qid);
     exploreNodes.set(qid, { qid, label: e.label, category: e.categories?.[0] || 'unknown' });
     linkToExistingExploreNodes(qid);
@@ -725,6 +774,7 @@ function linkToExistingExploreNodes(qid) {
 }
 
 function addExploreConnection(targetQid, relLabel) {
+  saveExploreSnapshot();
   const fromQid = exploreSelectedQid;
   if (!exploreNodes.has(targetQid)) {
     const e = byQid.get(targetQid);
@@ -738,6 +788,7 @@ function addExploreConnection(targetQid, relLabel) {
 }
 
 function addPathToExploreGraph(path) {
+  saveExploreSnapshot();
   // Expand any "shares X" step into source → shared_entity → target
   const expanded = [path[0]];
   for (let i = 1; i < path.length; i++) {
@@ -1074,6 +1125,7 @@ $('exploreMapBtn').addEventListener('click', () => {
 });
 
 $('exploreClearBtn').addEventListener('click', () => {
+  if (exploreNodes.size > 0) saveExploreSnapshot();
   exploreNodes.clear();
   exploreEdges = [];
   exploreSelectedQid = null;

@@ -188,7 +188,7 @@ a { color: #0b57d0; }
 .explore-peers-chips { display: flex; flex-wrap: wrap; gap: .3rem; }
 .explore-empty-inline { font-size: .85rem; color: var(--muted); }
 .explore-rel-groups { display: flex; flex-direction: column; gap: .5rem; }
-.explore-rel-group { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.explore-rel-group { display: block; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
 .explore-rel-group-label { font-size: .8rem; color: var(--muted); min-width: 140px; flex-shrink: 0; }
 .explore-rel-chips { display: flex; flex-wrap: wrap; gap: .3rem; }
 

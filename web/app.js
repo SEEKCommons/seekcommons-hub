@@ -730,6 +730,54 @@ function switchTab(tabName) {
   if (tabName === 'graph') requestAnimationFrame(() => renderGraph());
 }
 
+function setupContentResizer() {
+  const resizer = $('contentResizer');
+  const graphPanel = document.querySelector('.graph-panel');
+  const content = document.querySelector('.content');
+  if (!resizer || !graphPanel || !content) return;
+
+  const MIN_GRAPH_HEIGHT = 160;
+  const MIN_CARDS_HEIGHT = 120;
+
+  resizer.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    resizer.setPointerCapture(e.pointerId);
+    resizer.classList.add('dragging');
+    const startY = e.clientY;
+    const startHeight = graphPanel.getBoundingClientRect().height;
+    const maxHeight = content.getBoundingClientRect().height - resizer.getBoundingClientRect().height - MIN_CARDS_HEIGHT;
+
+    const onMove = (moveEvt) => {
+      const proposed = startHeight + (moveEvt.clientY - startY);
+      const clamped = Math.min(Math.max(proposed, MIN_GRAPH_HEIGHT), Math.max(maxHeight, MIN_GRAPH_HEIGHT));
+      graphPanel.style.flex = `0 0 ${clamped}px`;
+    };
+    const onUp = (upEvt) => {
+      resizer.releasePointerCapture(upEvt.pointerId);
+      resizer.classList.remove('dragging');
+      document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerup', onUp);
+      renderGraph();
+    };
+    document.addEventListener('pointermove', onMove);
+    document.addEventListener('pointerup', onUp);
+  });
+
+  resizer.addEventListener('keydown', (e) => {
+    const step = 24;
+    let delta = 0;
+    if (e.key === 'ArrowUp') delta = -step;
+    else if (e.key === 'ArrowDown') delta = step;
+    else return;
+    e.preventDefault();
+    const startHeight = graphPanel.getBoundingClientRect().height;
+    const maxHeight = content.getBoundingClientRect().height - resizer.getBoundingClientRect().height - MIN_CARDS_HEIGHT;
+    const clamped = Math.min(Math.max(startHeight + delta, MIN_GRAPH_HEIGHT), Math.max(maxHeight, MIN_GRAPH_HEIGHT));
+    graphPanel.style.flex = `0 0 ${clamped}px`;
+    renderGraph();
+  });
+}
+
 function removeExploreNode(qid) {
   saveExploreSnapshot();
   exploreNodes.delete(qid);
@@ -1152,5 +1200,6 @@ function buildLegend(listId) {
 }
 buildLegend('graphLegendList');
 buildLegend('exploreLegendList');
+setupContentResizer();
 
 load();

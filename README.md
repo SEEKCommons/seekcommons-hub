@@ -23,7 +23,6 @@ seekcommons-resource-hub-poc/
   README.md
   seed-qids.txt
   hub_config.json
-  semantic_categories.json
   property_allowlist.json
   docs/
     property-allowlist.md
@@ -78,28 +77,6 @@ The builder compiles this file into the internal config structures it needs. `hu
 ```json
 "property_allowlist_path": "property_allowlist.json"
 ```
-
-## Tagging policy
-
-`hub_config.json` controls display tag generation through the `tagging` block. The default policy only promotes high-confidence categories, resource types, topics, organizations, and licenses into `tags`; it does not backfill tags with people names, place names, free-text keywords, or generic fallback terms.
-
-People and places are still available in `facets_labels.people` / `facets_labels.places`, the People and Places filters, detail pages, and search text. They are just not promoted into the general tag facet by default.
-
-## Semantic classification
-
-The builder can assign broad browse categories with embeddings instead of promoting raw Wikidata facet values into tags. `hub_config.json` enables this through the `semantic_classification` block, and the controlled vocabulary lives in:
-
-```txt
-semantic_categories.json
-```
-
-The default provider is OpenAI embeddings with `text-embedding-3-small`. Set an API key before running a build:
-
-```bash
-export OPENAI_API_KEY=...
-```
-
-If the key is not present, the build still completes and records `skipped_missing_api_key` in `data/metadata.json`. Semantic classification writes `semantic_categories` and `semantic_category_labels` onto each entity and adds a `semantic_categories` facet for the browser UI.
 
 The human-readable review version is:
 
@@ -172,7 +149,7 @@ The builder writes:
 - `data/relationships.json` — explicit and derived relationship records
 - `data/explicit_relationships.json` — direct Wikidata statement edges
 - `data/derived_relationships.json` — catalog convenience links based on shared values
-- `data/facets.json` — precomputed facet counts, including semantic category counts when available
+- `data/facets.json` — precomputed facet counts
 - `data/metadata.json` — build metadata, including active allow-list counts
 - `data/property_allowlist.json` — the exact allow-list used by the build
 - `data/entities.csv` — tabular export

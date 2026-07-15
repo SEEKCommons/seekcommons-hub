@@ -518,21 +518,6 @@
       "date": true
     },
     {
-      "pid": "P767",
-      "label": "contributor to the creative work or subject",
-      "group": "outputs",
-      "expansion": {
-        "outgoing": true,
-        "incoming": true,
-        "incoming_label": "contributed to creative work",
-        "limit": 50
-      },
-      "roles": [],
-      "risk": "low",
-      "notes": "Useful only for person pages.",
-      "date": true
-    },
-    {
       "pid": "P2860",
       "label": "cites work",
       "group": "scholarly",

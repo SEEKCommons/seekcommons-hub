@@ -12,29 +12,6 @@
   ],
   "property_allowlist_path": "property_allowlist.json",
   "property_allowlist_strict": true,
-  "tagging": {
-    "min_count": 0,
-    "max_count": 8,
-    "include_people": false,
-    "include_places": false,
-    "include_keyword_fallback": false,
-    "fallback_tags": []
-  },
-  "semantic_classification": {
-    "enabled": true,
-    "provider": "openai",
-    "model": "text-embedding-3-small",
-    "api_key_env": "OPENAI_API_KEY",
-    "taxonomy_path": "semantic_categories.json",
-    "cache_path": ".cache/semantic_embeddings.json",
-    "threshold": 0.34,
-    "max_categories": 3,
-    "batch_size": 64,
-    "profile_facets": [
-      "topics"
-    ],
-    "fail_on_error": false
-  },
   "category_classes": {
     "person": [
       "Q5"

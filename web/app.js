@@ -19,6 +19,18 @@ let exploreGraphState = null;
 let fallbackZoomScale = 1;
 let graphFocusHistory = [];
 let exploreHistory = [];
+let mixTopicA = null;
+let mixTopicB = null;
+let mixResult = null;
+let mixSimulation = null;
+let mixGraphState = null;
+let mixSelectedQid = null;
+
+const TOPIC_FACET_LIMIT = 50;
+const MIX_COLORS = { A: '#4477AA', B: '#CC6677', bridge: '#EE7733' };
+const MIX_TAG_WEIGHT = 3;
+const MIX_MAX_BRIDGES = 40;
+const MIX_MAX_SIDE = 40;
 
 const byQid = new Map();
 const relByQid = new Map();
@@ -119,7 +131,7 @@ function renderFacet(containerId, values, selectedSet, limit=40) {
 
 function renderFacets() {
   renderFacet('categoryFilters', facets.categories || [], selected.categories, 80);
-  renderFacet('topicFilters', facets.topics || [], selected.topics, 50);
+  renderFacet('topicFilters', facets.topics || [], selected.topics, TOPIC_FACET_LIMIT);
   renderFacet('peopleFilters', facets.people || [], selected.people, 50);
   renderFacet('placeFilters', facets.places || [], selected.places, 50);
 }
@@ -663,6 +675,7 @@ async function load() {
   const allowText = allowCount ? `<br>${allowCount} allow-listed properties` : '';
   $('meta').innerHTML = `${metadata.entity_count || entities.length} entities<br>${metadata.explicit_relationship_count || 0} explicit + ${metadata.derived_relationship_count || 0} derived relations${allowText}<br>${escapeHtml(metadata.generated_at || '')}`;
   renderFacets();
+  populateMixTopics();
   render();
 }
 
@@ -711,6 +724,11 @@ $('closeInfoDialog').addEventListener('click', () => {
   if (dialog && dialog.open) dialog.close();
 });
 
+$('closeMixInfoDialog').addEventListener('click', () => {
+  const dialog = $('mixInfoDialog');
+  if (dialog && dialog.open) dialog.close();
+});
+
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     const dialog = $('detailDialog');
@@ -735,7 +753,9 @@ function switchTab(tabName) {
   });
   $('tab-graph').hidden = tabName !== 'graph';
   $('tab-explore').hidden = tabName !== 'explore';
+  $('tab-mixing').hidden = tabName !== 'mixing';
   if (tabName === 'graph') requestAnimationFrame(() => renderGraph());
+  if (tabName === 'mixing' && mixResult) requestAnimationFrame(() => renderMixingGraph());
 }
 
 function setupContentResizer() {
@@ -1149,9 +1169,265 @@ function onExplorePeerCategoryChange(qid, selectEl) {
     : `<span class="explore-empty-inline">None within 2 hops</span>`;
 }
 
+function populateMixTopics() {
+  const opts = '<option value="">Topic %s…</option>' +
+    (facets.topics || []).slice(0, TOPIC_FACET_LIMIT).map(t =>
+      `<option value="${escapeHtml(t.label)}">${escapeHtml(t.label)} (${t.count})</option>`
+    ).join('');
+  $('mixTopicA').innerHTML = opts.replace('%s', 'A');
+  $('mixTopicB').innerHTML = opts.replace('%s', 'B');
+}
+
+const MIX_SKIP_LABELS = new Set(['instance of', 'subclass of']);
+
+function computeBridges(topicA, topicB) {
+  const inTopic = (e, t) => ((e.facets_labels || {}).topics || []).includes(t);
+  const setA = new Set();
+  const setB = new Set();
+  entities.forEach(e => {
+    if (inTopic(e, topicA)) setA.add(e.qid);
+    if (inTopic(e, topicB)) setB.add(e.qid);
+  });
+
+  // For each neighbor of a topic group, count how many distinct group members reach it.
+  const reach = (memberSet) => {
+    const counts = new Map();
+    memberSet.forEach(qid => {
+      const seen = new Set();
+      for (const r of (relByQid.get(qid) || [])) {
+        if (MIX_SKIP_LABELS.has(r.relation_label)) continue;
+        const n = r.source_qid === qid ? r.target_qid : r.source_qid;
+        if (n === qid || seen.has(n)) continue;
+        seen.add(n);
+        counts.set(n, (counts.get(n) || 0) + 1);
+      }
+    });
+    return counts;
+  };
+  const linksToA = reach(setA);
+  const linksToB = reach(setB);
+
+  const candidates = new Set();
+  setA.forEach(q => { if (setB.has(q)) candidates.add(q); });         // tagged with both topics
+  linksToA.forEach((_c, q) => { if (linksToB.has(q)) candidates.add(q); }); // links into both groups
+
+  const bridges = [];
+  candidates.forEach(qid => {
+    if (!byQid.has(qid)) return;
+    const taggedBoth = setA.has(qid) && setB.has(qid);
+    const aLinks = linksToA.get(qid) || 0;
+    const bLinks = linksToB.get(qid) || 0;
+    const score = (taggedBoth ? MIX_TAG_WEIGHT : 0) + Math.sqrt(aLinks * bLinks);
+    if (score <= 0) return;
+    bridges.push({ qid, score, taggedBoth, aLinks, bLinks });
+  });
+  bridges.sort((a, b) => b.score - a.score);
+  return { setA, setB, bridges: bridges.slice(0, MIX_MAX_BRIDGES) };
+}
+
+function buildMixGraphData(result) {
+  const bridgeSet = new Set(result.bridges.map(b => b.qid));
+  const scoreByQid = new Map(result.bridges.map(b => [b.qid, b.score]));
+  const aSide = new Set();
+  const bSide = new Set();
+
+  // Pull in the topic-group members that actually connect to a bridge node.
+  bridgeSet.forEach(bq => {
+    for (const r of (relByQid.get(bq) || [])) {
+      if (MIX_SKIP_LABELS.has(r.relation_label)) continue;
+      const n = r.source_qid === bq ? r.target_qid : r.source_qid;
+      if (bridgeSet.has(n) || !byQid.has(n)) continue;
+      if (result.setA.has(n) && aSide.size < MIX_MAX_SIDE) aSide.add(n);
+      else if (result.setB.has(n) && bSide.size < MIX_MAX_SIDE) bSide.add(n);
+    }
+  });
+  bSide.forEach(q => { if (aSide.has(q)) bSide.delete(q); });
+
+  const included = new Set([...bridgeSet, ...aSide, ...bSide]);
+  const sideOf = (qid) => bridgeSet.has(qid) ? 'bridge' : (aSide.has(qid) ? 'A' : 'B');
+  const maxScore = result.bridges.length ? result.bridges[0].score : 1;
+
+  const nodes = [...included].map(qid => {
+    const e = byQid.get(qid);
+    const side = sideOf(qid);
+    return {
+      qid, label: e.label || qid, side,
+      score: scoreByQid.get(qid) || 0,
+      norm: side === 'bridge' ? (scoreByQid.get(qid) || 0) / (maxScore || 1) : 0,
+    };
+  });
+  const links = relationships
+    .filter(r => included.has(r.source_qid) && included.has(r.target_qid) && !MIX_SKIP_LABELS.has(r.relation_label))
+    .map(r => ({ source: r.source_qid, target: r.target_qid }));
+  return { nodes, links };
+}
+
+function renderMixLegend() {
+  const list = $('mixLegendList');
+  if (!list) return;
+  const items = [
+    [MIX_COLORS.A, mixTopicA ? `Topic A · ${mixTopicA}` : 'Topic A'],
+    [MIX_COLORS.B, mixTopicB ? `Topic B · ${mixTopicB}` : 'Topic B'],
+    [MIX_COLORS.bridge, 'Bridge (size = strength)'],
+  ];
+  list.innerHTML = items.map(([color, label]) =>
+    `<li><span class="graph-legend-dot" style="background:${color}"></span>${escapeHtml(label)}</li>`
+  ).join('');
+}
+
+function renderMixingGraph() {
+  const host = $('mixGraphCanvas');
+  if (!host) return;
+  renderMixLegend();
+  if (!mixResult || !mixResult.bridges.length) {
+    if (mixSimulation) { mixSimulation.stop(); mixSimulation = null; }
+    host.innerHTML = `<p class="explore-empty">${mixResult
+      ? 'No bridging resources found for these two topics.'
+      : 'Pick two topics above to find the resources that bridge them.'}</p>`;
+    return;
+  }
+  if (typeof d3 === 'undefined') { host.innerHTML = '<p class="explore-empty">Graph unavailable.</p>'; return; }
+
+  const W = host.clientWidth || 800;
+  const H = host.clientHeight || 500;
+  const data = buildMixGraphData(mixResult);
+
+  const prevPos = new Map();
+  if (mixSimulation) {
+    mixSimulation.nodes().forEach(n => prevPos.set(n.qid, { x: n.x, y: n.y }));
+    mixSimulation.stop();
+  }
+
+  const targetX = s => s === 'A' ? W * 0.2 : s === 'B' ? W * 0.8 : W * 0.5;
+  const nodes = data.nodes.map(n => ({
+    ...n,
+    x: prevPos.get(n.qid)?.x ?? targetX(n.side) + (Math.random() - 0.5) * 60,
+    y: prevPos.get(n.qid)?.y ?? H / 2 + (Math.random() - 0.5) * 120,
+  }));
+  const links = data.links;
+  const radius = d => d.side === 'bridge' ? 7 + 12 * d.norm : 6;
+
+  host.innerHTML = '';
+  const svg = d3.select(host).append('svg').attr('width', W).attr('height', H);
+  const g = svg.append('g');
+  const zoom = d3.zoom().scaleExtent([0.25, 5]).on('zoom', evt => g.attr('transform', evt.transform));
+  svg.call(zoom);
+  mixGraphState = { svg, zoom };
+
+  const linkEl = g.append('g').selectAll('line').data(links).enter().append('line')
+    .attr('stroke', '#7f8fa1').attr('stroke-opacity', 0.4).attr('stroke-width', 1.2);
+
+  const nodeG = g.append('g').selectAll('g').data(nodes).enter().append('g')
+    .attr('class', 'mix-node').attr('cursor', 'pointer')
+    .on('click', (evt, d) => selectMixNode(d.qid))
+    .call(d3.drag()
+      .on('start', (evt, d) => { if (!evt.active) sim.alphaTarget(0.15).restart(); d.fx = d.x; d.fy = d.y; })
+      .on('drag',  (evt, d) => { d.fx = evt.x; d.fy = evt.y; })
+      .on('end',   (evt, d) => { if (!evt.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
+
+  nodeG.append('circle')
+    .attr('r', radius)
+    .attr('fill', d => MIX_COLORS[d.side] || MIX_COLORS.A)
+    .attr('stroke', d => d.qid === mixSelectedQid ? '#0b57d0' : (d.side === 'bridge' ? '#b34700' : '#fff'))
+    .attr('stroke-width', d => d.qid === mixSelectedQid ? 3 : (d.side === 'bridge' ? 2 : 1.5));
+
+  nodeG.append('text')
+    .attr('font-size', d => d.side === 'bridge' ? '11px' : '10px')
+    .attr('dy', d => -radius(d) - 3).attr('text-anchor', 'middle')
+    .attr('fill', '#28323a').attr('paint-order', 'stroke')
+    .attr('stroke', 'rgba(255,255,255,.9)').attr('stroke-width', 3)
+    .attr('opacity', d => d.side === 'bridge' ? 1 : 0.7)
+    .text(d => d.label.length > 24 ? d.label.slice(0, 22) + '…' : d.label);
+
+  const sim = d3.forceSimulation(nodes)
+    .force('link', d3.forceLink(links).id(d => d.qid).distance(90).strength(0.3))
+    .force('charge', d3.forceManyBody().strength(-260))
+    .force('collide', d3.forceCollide().radius(d => radius(d) + 6))
+    .force('x', d3.forceX(d => targetX(d.side)).strength(0.18))
+    .force('y', d3.forceY(H / 2).strength(0.05))
+    .velocityDecay(0.6)
+    .alphaDecay(0.045)
+    .on('tick', () => {
+      linkEl.attr('x1', d => d.source.x).attr('y1', d => d.source.y)
+            .attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+      nodeG.attr('transform', d => `translate(${d.x},${d.y})`);
+    });
+  mixSimulation = sim;
+}
+
+function selectMixNode(qid) {
+  mixSelectedQid = qid;
+  d3.select('#mixGraphCanvas').selectAll('.mix-node circle')
+    .attr('stroke', d => d.qid === qid ? '#0b57d0' : (d.side === 'bridge' ? '#b34700' : '#fff'))
+    .attr('stroke-width', d => d.qid === qid ? 3 : (d.side === 'bridge' ? 2 : 1.5));
+  renderMixingList();
+}
+
+function renderMixingList() {
+  const panel = $('mixNodePanel');
+  if (!panel) return;
+  if (!mixResult || !mixResult.bridges.length) { panel.hidden = true; return; }
+  panel.hidden = false;
+  const rows = mixResult.bridges.map((b, i) => {
+    const e = byQid.get(b.qid);
+    const active = b.qid === mixSelectedQid ? ' mix-rank-row--active' : '';
+    return `<li class="mix-rank-row${active}" onclick="selectMixNode('${b.qid}')">
+      <span class="mix-rank-num">${i + 1}</span>
+      <span class="mix-rank-body">
+        <button class="mix-rank-label" onclick="event.stopPropagation();openDetail('${b.qid}')">${escapeHtml(e.label || b.qid)}</button>
+        <span class="mix-rank-meta">score ${b.score.toFixed(1)} · →A ${b.aLinks} · →B ${b.bLinks}${b.taggedBoth ? ' · tagged both' : ''}</span>
+      </span>
+    </li>`;
+  }).join('');
+  panel.innerHTML = `<div class="explore-panel-header">
+      <h3 class="explore-node-title">Bridging resources</h3>
+      <p class="explore-node-desc">${mixResult.bridges.length} resources connecting <strong>${escapeHtml(mixTopicA)}</strong> and <strong>${escapeHtml(mixTopicB)}</strong>.<button class="mix-info-btn icon-button" type="button" aria-haspopup="dialog" aria-label="How bridges are scored" title="How bridges are scored" onclick="$('mixInfoDialog').showModal()">i</button></p>
+    </div>
+    <ol class="mix-rank-list">${rows}</ol>`;
+}
+
+function runMixing() {
+  if (!mixTopicA || !mixTopicB || mixTopicA === mixTopicB) return;
+  mixResult = computeBridges(mixTopicA, mixTopicB);
+  mixSelectedQid = null;
+  renderMixingGraph();
+  renderMixingList();
+}
+
+function clearMixing() {
+  mixTopicA = null;
+  mixTopicB = null;
+  mixResult = null;
+  mixSelectedQid = null;
+  $('mixTopicA').selectedIndex = 0;
+  $('mixTopicB').selectedIndex = 0;
+  $('mixRunBtn').disabled = true;
+  if (mixSimulation) { mixSimulation.stop(); mixSimulation = null; }
+  $('mixNodePanel').hidden = true;
+  renderMixingGraph();
+}
+
+function mixZoomIn() {
+  if (!mixGraphState?.zoom || !mixGraphState?.svg) return;
+  mixGraphState.svg.transition().duration(250).call(mixGraphState.zoom.scaleBy, 1.4);
+}
+
+function mixZoomOut() {
+  if (!mixGraphState?.zoom || !mixGraphState?.svg) return;
+  mixGraphState.svg.transition().duration(250).call(mixGraphState.zoom.scaleBy, 1 / 1.4);
+}
+
 document.querySelectorAll('.tab').forEach(btn =>
   btn.addEventListener('click', () => switchTab(btn.dataset.tab))
 );
+
+function updateMixRunState() {
+  $('mixRunBtn').disabled = !(mixTopicA && mixTopicB && mixTopicA !== mixTopicB);
+}
+$('mixTopicA').addEventListener('change', e => { mixTopicA = e.target.value || null; updateMixRunState(); });
+$('mixTopicB').addEventListener('change', e => { mixTopicB = e.target.value || null; updateMixRunState(); });
+$('mixRunBtn').addEventListener('click', runMixing);
+$('mixClearBtn').addEventListener('click', clearMixing);
 
 setupAutocomplete('exploreB', 'exploreB-dropdown', entity => {
   exploreBEntity = entity;
@@ -1208,6 +1484,7 @@ function buildLegend(listId) {
 }
 buildLegend('graphLegendList');
 buildLegend('exploreLegendList');
+renderMixLegend();
 setupContentResizer();
 
 load();

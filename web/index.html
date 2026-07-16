@@ -12,6 +12,7 @@
     <nav class="tab-bar" role="tablist">
       <button class="tab tab--active" role="tab" data-tab="graph" aria-selected="true">Browse graph</button>
       <button class="tab" role="tab" data-tab="explore" aria-selected="false">Explore connections</button>
+      <button class="tab" role="tab" data-tab="mixing" aria-selected="false">Bridge topics</button>
     </nav>
     <button id="infoBtn" class="icon-button" type="button" aria-label="About this resource hub" aria-haspopup="dialog" title="About">i</button>
   </header>
@@ -118,6 +119,37 @@
         </div>
       </div>
     </div>
+
+    <div id="tab-mixing" class="tab-panel" hidden>
+      <div class="explore-builder">
+        <div class="explore-controls">
+          <select id="mixTopicA" class="mix-select" aria-label="Topic A">
+            <option value="">Topic A…</option>
+          </select>
+          <select id="mixTopicB" class="mix-select" aria-label="Topic B">
+            <option value="">Topic B…</option>
+          </select>
+          <button id="mixRunBtn" class="button" disabled>Show bridges</button>
+          <button id="mixClearBtn" class="button secondary">Clear</button>
+        </div>
+        <div class="explore-main">
+          <div class="explore-graph-wrap">
+            <div id="mixGraphCanvas" class="explore-graph-canvas">
+              <p class="explore-empty">Pick two topics above to find the resources that bridge them.</p>
+            </div>
+            <div class="zoom-controls">
+              <button class="zoom-btn" onclick="mixZoomIn()" aria-label="Zoom in">+</button>
+              <button class="zoom-btn" onclick="mixZoomOut()" aria-label="Zoom out">−</button>
+            </div>
+            <details class="graph-legend" id="mixLegend" open>
+              <summary>Legend</summary>
+              <ul class="graph-legend-list" id="mixLegendList"></ul>
+            </details>
+          </div>
+          <aside id="mixNodePanel" class="explore-node-panel" hidden></aside>
+        </div>
+      </div>
+    </div>
   </main>
 
   <dialog id="detailDialog" class="dialog">
@@ -129,6 +161,19 @@
     <button id="closeInfoDialog" class="close" aria-label="Close">×</button>
     <p class="tagline">Search and browse a bounded Wikidata-derived resource catalog without requiring knowledge of graphs or SPARQL.</p>
     <div class="meta" id="meta"></div>
+  </dialog>
+
+  <dialog id="mixInfoDialog" class="dialog dialog--narrow">
+    <button id="closeMixInfoDialog" class="close" aria-label="Close">×</button>
+    <h2>How bridges are scored</h2>
+    <p>For the two topics you pick, each topic's <em>group</em> is every resource tagged with that topic. A resource is a <strong>bridge</strong> when it connects the two groups, by being tagged with both topics, and/or by having relationships that reach into both.</p>
+    <ul class="mix-info-list">
+      <li><strong>&rarr;A</strong> / <strong>&rarr;B</strong> &mdash; how many distinct Topic&nbsp;A / Topic&nbsp;B resources it links to in the relationship graph.</li>
+      <li><strong>tagged both</strong> &mdash; the resource itself carries both topic tags.</li>
+      <li><strong>Score</strong> = <code>(tagged both ? 3 : 0) + &radic;(&rarr;A &times; &rarr;B)</code>.<br />
+        The geometric mean rewards resources that reach <em>both</em> sides rather than many on just one side; the flat bonus lifts resources tagged with both topics.</li>
+    </ul>
+    <p>In the graph, a larger node means a higher score. <span style="color:#4477AA;font-weight:650">Blue</span> = Topic&nbsp;A group, <span style="color:#CC6677;font-weight:650">red</span> = Topic&nbsp;B group, <span style="color:#EE7733;font-weight:650">orange</span> = bridge.</p>
   </dialog>
 
   <script src="vendor/d3.v7.min.js"></script>

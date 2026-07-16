@@ -8,19 +8,15 @@
 </head>
 <body>
   <header class="topbar">
-    <div>
-      <h1>Resource Hub PoC</h1>
-      <p class="tagline">Search and browse a bounded Wikidata-derived resource catalog without requiring knowledge of graphs or SPARQL.</p>
-    </div>
-    <div class="meta" id="meta"></div>
-  </header>
-
-  <main>
+    <h1>Resource Hub PoC</h1>
     <nav class="tab-bar" role="tablist">
       <button class="tab tab--active" role="tab" data-tab="graph" aria-selected="true">Browse graph</button>
       <button class="tab" role="tab" data-tab="explore" aria-selected="false">Explore connections</button>
     </nav>
+    <button id="infoBtn" class="icon-button" type="button" aria-label="About this resource hub" aria-haspopup="dialog" title="About">i</button>
+  </header>
 
+  <main>
     <div id="tab-graph" class="tab-panel">
       <div class="layout">
         <aside class="filters">
@@ -127,6 +123,12 @@
   <dialog id="detailDialog" class="dialog">
     <button id="closeDialog" class="close" aria-label="Close">×</button>
     <div id="detail"></div>
+  </dialog>
+
+  <dialog id="infoDialog" class="dialog dialog--narrow">
+    <button id="closeInfoDialog" class="close" aria-label="Close">×</button>
+    <p class="tagline">Search and browse a bounded Wikidata-derived resource catalog without requiring knowledge of graphs or SPARQL.</p>
+    <div class="meta" id="meta"></div>
   </dialog>
 
   <script src="vendor/d3.v7.min.js"></script>

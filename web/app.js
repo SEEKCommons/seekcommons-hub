@@ -134,7 +134,6 @@ function card(entity) {
   const year = entity.first_year ? `<span class="chip">${entity.first_year}</span>` : '';
   return `<article class="card${activeClass}" onmouseenter="this.classList.add('hover-card'); focusGraphOnEntity('${entity.qid}')" onmouseleave="this.classList.remove('hover-card')" onfocus="focusGraphOnEntity('${entity.qid}')">  
     <h2><button data-qid="${entity.qid}">${escapeHtml(entity.label || entity.qid)}</button></h2>
-    <div class="qid">${entity.qid}${entity.seed ? ' · seed' : ''} · depth ${entity.depth}</div>
     <p class="desc">${escapeHtml(entity.description || 'No description available.')}</p>
     <div class="chips">${categories}${types}${year}</div>
     <div class="chips">${topics}</div>
@@ -702,6 +701,15 @@ $('closeDialog').addEventListener('click', () => {
 });
 
 $('detailDialog').addEventListener('close', clearCardHighlightsAfterDialogClose);
+
+$('infoBtn').addEventListener('click', () => {
+  $('infoDialog').showModal();
+});
+
+$('closeInfoDialog').addEventListener('click', () => {
+  const dialog = $('infoDialog');
+  if (dialog && dialog.open) dialog.close();
+});
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {

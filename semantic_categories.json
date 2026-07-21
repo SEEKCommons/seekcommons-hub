@@ -37,23 +37,6 @@
       ]
     },
     {
-      "id": "open_data",
-      "label": "Open data",
-      "description": "Resources focused on publishing, sharing, licensing, discovering, reusing, or governing open and reusable datasets.",
-      "examples": [
-        "open data portals",
-        "dataset repositories",
-        "data sharing guidance",
-        "metadata for reuse"
-      ],
-      "related_terms": [
-        "FAIR data",
-        "data reuse",
-        "data stewardship",
-        "open science"
-      ]
-    },
-    {
       "id": "data_infrastructure",
       "label": "Data infrastructure",
       "description": "Resources that support data storage, metadata, identifiers, repositories, catalogs, interoperability, standards, pipelines, or long-term preservation.",
@@ -68,40 +51,6 @@
         "data management",
         "knowledge infrastructure",
         "research infrastructure"
-      ]
-    },
-    {
-      "id": "software_tools",
-      "label": "Software tools",
-      "description": "Software, code, applications, libraries, scripts, platforms, or computational tools used to collect, analyze, visualize, publish, or manage research data.",
-      "examples": [
-        "analysis software",
-        "data visualization tools",
-        "open source libraries",
-        "web applications"
-      ],
-      "related_terms": [
-        "software package",
-        "source code",
-        "computational workflow",
-        "toolkit"
-      ]
-    },
-    {
-      "id": "hardware_instrumentation",
-      "label": "Hardware and instrumentation",
-      "description": "Physical devices, sensors, instruments, lab equipment, field equipment, kits, or hardware platforms used for measurement, sampling, fabrication, or data collection.",
-      "examples": [
-        "sensor kits",
-        "scientific instruments",
-        "open hardware",
-        "sampling equipment"
-      ],
-      "related_terms": [
-        "instrumentation",
-        "measurement device",
-        "hardware platform",
-        "field kit"
       ]
     },
     {
@@ -170,40 +119,6 @@
         "public participation",
         "open government",
         "community action"
-      ]
-    },
-    {
-      "id": "science_studies",
-      "label": "Science and technology studies",
-      "description": "Resources about the social, cultural, historical, ethical, political, or institutional dimensions of science, technology, expertise, and knowledge production.",
-      "examples": [
-        "science policy studies",
-        "social studies of science",
-        "technology governance",
-        "public understanding of science"
-      ],
-      "related_terms": [
-        "STS",
-        "expertise",
-        "knowledge production",
-        "sociotechnical systems"
-      ]
-    },
-    {
-      "id": "funding_programs",
-      "label": "Funding and programs",
-      "description": "Grants, funding opportunities, sponsored programs, institutional initiatives, calls for proposals, or resources about supporting research and public-interest projects.",
-      "examples": [
-        "grant programs",
-        "funding calls",
-        "research initiatives",
-        "sponsored projects"
-      ],
-      "related_terms": [
-        "grant",
-        "program",
-        "funding",
-        "initiative"
       ]
     }
   ]

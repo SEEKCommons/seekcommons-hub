@@ -58,17 +58,38 @@ function escapeHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-function norm(s) { return String(s ?? '').toLowerCase().normalize('NFKD'); }
+function norm(s) {
+  return String(s ?? '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
+    .replace(/\s+/g, ' ');
+}
 
 function scoreEntity(entity, query) {
-  if (!query.trim()) return 1;
-  const terms = norm(query).split(/\s+/).filter(Boolean);
+  const normalizedQuery = norm(query);
+  if (!normalizedQuery) return 1;
+  const terms = normalizedQuery.split(/\s+/).filter(Boolean);
   if (!terms.length) return 1;
   const label = norm(entity.label);
   const desc = norm(entity.description);
   const aliases = norm((entity.aliases || []).join(' '));
   const text = norm(entity.search_text || '');
+  const combined = [label, aliases, desc, text].filter(Boolean).join(' ');
+
+  if (terms.length > 1 && !terms.every(term => combined.includes(term))) {
+    return 0;
+  }
+
   let score = 0;
+  if (terms.length > 1) {
+    if (label.includes(normalizedQuery)) score += 24;
+    if (aliases.includes(normalizedQuery)) score += 18;
+    if (desc.includes(normalizedQuery)) score += 12;
+    if (text.includes(normalizedQuery)) score += 6;
+  }
   for (const t of terms) {
     if (label.includes(t)) score += 8;
     if (aliases.includes(t)) score += 5;
@@ -104,20 +125,9 @@ function semanticLabels(entity) {
     .filter(Boolean);
 }
 
-function displayTypeLabels(entity) {
-  return (entity.type_labels || []).filter(label => String(label).toLowerCase() !== 'human');
-}
-
-function passesFilters(entity) {
+function passesKeywordAndYear(entity) {
   const q = $('q').value;
   if (scoreEntity(entity, q) <= 0) return false;
-  if (!hasAny(entity.categories || [], selected.categories)) return false;
-  if (!hasAny(semanticLabels(entity), selected.semanticCategories)) return false;
-  if (!hasAny(entity.tags || [], selected.tags)) return false;
-  const fl = entity.facets_labels || {};
-  if (!hasAny(fl.topics || [], selected.topics)) return false;
-  if (!hasAny(fl.people || [], selected.people)) return false;
-  if (!hasAny(fl.places || [], selected.places)) return false;
   const ymin = $('yearMin').value ? Number($('yearMin').value) : null;
   const ymax = $('yearMax').value ? Number($('yearMax').value) : null;
   if (ymin !== null || ymax !== null) {
@@ -126,6 +136,35 @@ function passesFilters(entity) {
     if (ymin !== null && !years.some(y => y >= ymin)) return false;
     if (ymax !== null && !years.some(y => y <= ymax)) return false;
   }
+  return true;
+}
+
+function facetCountsFromEntities(valuesByEntity) {
+  const counts = new Map();
+  valuesByEntity.forEach(values => {
+    (values || []).forEach(value => {
+      if (!value) return;
+      counts.set(value, (counts.get(value) || 0) + 1);
+    });
+  });
+  return Array.from(counts.entries())
+    .sort((a, b) => (b[1] - a[1]) || a[0].localeCompare(b[0]))
+    .map(([label, count]) => ({ label, count }));
+}
+
+function displayTypeLabels(entity) {
+  return (entity.type_labels || []).filter(label => String(label).toLowerCase() !== 'human');
+}
+
+function passesFilters(entity) {
+  if (!passesKeywordAndYear(entity)) return false;
+  if (!hasAny(entity.categories || [], selected.categories)) return false;
+  if (!hasAny(semanticLabels(entity), selected.semanticCategories)) return false;
+  if (!hasAny(entity.tags || [], selected.tags)) return false;
+  const fl = entity.facets_labels || {};
+  if (!hasAny(fl.topics || [], selected.topics)) return false;
+  if (!hasAny(fl.people || [], selected.people)) return false;
+  if (!hasAny(fl.places || [], selected.places)) return false;
   return true;
 }
 
@@ -148,12 +187,13 @@ function renderFacet(containerId, values, selectedSet, limit=40) {
 }
 
 function renderFacets() {
-  renderFacet('categoryFilters', facets.categories || [], selected.categories, 80);
-  renderFacet('semanticCategoryFilters', facets.semantic_categories || [], selected.semanticCategories, 80);
-  renderFacet('tagFilters', facets.tags || [], selected.tags, 80);
-  renderFacet('topicFilters', facets.topics || [], selected.topics, 50);
-  renderFacet('peopleFilters', facets.people || [], selected.people, 50);
-  renderFacet('placeFilters', facets.places || [], selected.places, 50);
+  const keywordScoped = entities.filter(isDisplayEntity).filter(passesKeywordAndYear);
+  renderFacet('categoryFilters', facetCountsFromEntities(keywordScoped.map(e => e.categories || [])), selected.categories, 80);
+  renderFacet('semanticCategoryFilters', facetCountsFromEntities(keywordScoped.map(e => semanticLabels(e))), selected.semanticCategories, 80);
+  renderFacet('tagFilters', facetCountsFromEntities(keywordScoped.map(e => e.tags || [])), selected.tags, 80);
+  renderFacet('topicFilters', facetCountsFromEntities(keywordScoped.map(e => (e.facets_labels || {}).topics || [])), selected.topics, 50);
+  renderFacet('peopleFilters', facetCountsFromEntities(keywordScoped.map(e => (e.facets_labels || {}).people || [])), selected.people, 50);
+  renderFacet('placeFilters', facetCountsFromEntities(keywordScoped.map(e => (e.facets_labels || {}).places || [])), selected.places, 50);
 }
 
 function chip(label) { return `<span class="chip">${escapeHtml(label)}</span>`; }
@@ -510,6 +550,7 @@ function renderGraphFallback(data) {
 
 function render() {
   const q = $('q').value;
+  renderFacets();
   visible = entities
     .filter(isDisplayEntity)
     .filter(passesFilters)

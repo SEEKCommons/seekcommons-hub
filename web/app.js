@@ -17,6 +17,7 @@ let exploreSimulation = null;
 let explorePanelShownQids = new Set();
 let graphState = null;
 let fallbackZoomScale = 1;
+const EXCLUDED_DISPLAY_QIDS = new Set(['Q5']);
 
 const byQid = new Map();
 const relByQid = new Map();
@@ -82,6 +83,18 @@ function hasAny(values, set) {
   return (values || []).some(v => set.has(v));
 }
 
+function isDisplayEntity(entity) {
+  return !!entity && !EXCLUDED_DISPLAY_QIDS.has(entity.qid);
+}
+
+function isDisplayQid(qid) {
+  return !EXCLUDED_DISPLAY_QIDS.has(qid);
+}
+
+function isDisplayRelationship(rel) {
+  return isDisplayQid(rel.source_qid) && isDisplayQid(rel.target_qid);
+}
+
 function semanticLabels(entity) {
   if (Array.isArray(entity.semantic_category_labels) && entity.semantic_category_labels.length) {
     return entity.semantic_category_labels;
@@ -89,6 +102,10 @@ function semanticLabels(entity) {
   return (entity.semantic_categories || [])
     .map(item => typeof item === 'string' ? item : item.label)
     .filter(Boolean);
+}
+
+function displayTypeLabels(entity) {
+  return (entity.type_labels || []).filter(label => String(label).toLowerCase() !== 'human');
 }
 
 function passesFilters(entity) {
@@ -145,7 +162,7 @@ function card(entity) {
   const activeClass = entity.qid === selectedQid || entity.qid === focusedQid ? ' active-card' : '';
   const semantic = semanticLabels(entity).slice(0, 3).map(chip).join('');
   const categories = (entity.categories || []).map(chip).join('');
-  const types = (entity.type_labels || []).slice(0, 3).map(chip).join('');
+  const types = displayTypeLabels(entity).slice(0, 3).map(chip).join('');
   const topics = ((entity.facets_labels || {}).topics || []).slice(0, 4).map(chip).join('');
   const year = entity.first_year ? `<span class="chip">${entity.first_year}</span>` : '';
   return `<article class="card${activeClass}" onmouseenter="this.classList.add('hover-card'); focusGraphOnEntity('${entity.qid}')" onmouseleave="this.classList.remove('hover-card')" onfocus="focusGraphOnEntity('${entity.qid}')">  
@@ -160,7 +177,7 @@ function card(entity) {
 
 function buildDefaultGraphData() {
   const limit = 220;
-  const nodes = visible.slice(0, limit).map(e => ({ id: e.qid, label: e.label, category: e.categories?.[0] || 'unknown', center: false, visible: true }));
+  const nodes = visible.filter(isDisplayEntity).slice(0, limit).map(e => ({ id: e.qid, label: e.label, category: e.categories?.[0] || 'unknown', center: false, visible: true }));
   const nodeIds = new Set(nodes.map(n => n.id));
   const links = relationships
     .filter(r => nodeIds.has(r.source_qid) && nodeIds.has(r.target_qid))
@@ -175,6 +192,7 @@ function buildFocusedGraphData(centerQid) {
 
   const nodes = new Map();
   const addNode = (qid, entity, isCenter = false) => {
+    if (EXCLUDED_DISPLAY_QIDS.has(qid)) return;
     if (!nodes.has(qid)) {
       const e = entity || byQid.get(qid);
       if (e) nodes.set(qid, { id: qid, label: e.label, category: e.categories?.[0] || 'unknown', center: isCenter, visible: visible.some(v => v.qid === qid) });
@@ -186,6 +204,7 @@ function buildFocusedGraphData(centerQid) {
   const neighborQids = new Set();
   centerRels.forEach(r => {
     const other = r.source_qid === centerQid ? r.target_qid : r.source_qid;
+    if (EXCLUDED_DISPLAY_QIDS.has(other)) return;
     neighborQids.add(other);
     addNode(other, null, false);
   });
@@ -193,6 +212,7 @@ function buildFocusedGraphData(centerQid) {
   const links = [];
   const seenPairs = new Set();
   centerRels.slice(0, 180).forEach(r => {
+    if (EXCLUDED_DISPLAY_QIDS.has(r.source_qid) || EXCLUDED_DISPLAY_QIDS.has(r.target_qid)) return;
     const key = [r.source_qid, r.target_qid].sort().join('-');
     if (!seenPairs.has(key)) {
       links.push({ source: r.source_qid, target: r.target_qid, ...r });
@@ -205,6 +225,7 @@ function buildFocusedGraphData(centerQid) {
     !(r.source_qid === centerQid || r.target_qid === centerQid)
   );
   contextRels.slice(0, 50).forEach(r => {
+    if (EXCLUDED_DISPLAY_QIDS.has(r.source_qid) || EXCLUDED_DISPLAY_QIDS.has(r.target_qid)) return;
     const key = [r.source_qid, r.target_qid].sort().join('-');
     if (!seenPairs.has(key)) {
       links.push({ source: r.source_qid, target: r.target_qid, hiddenNeighbor: true, ...r });
@@ -490,6 +511,7 @@ function renderGraphFallback(data) {
 function render() {
   const q = $('q').value;
   visible = entities
+    .filter(isDisplayEntity)
     .filter(passesFilters)
     .map(e => ({ entity: e, score: scoreEntity(e, q) }))
     .sort((a, b) => (b.score - a.score) || (a.entity.depth - b.entity.depth) || a.entity.label.localeCompare(b.entity.label))
@@ -550,7 +572,7 @@ function openDetail(qid) {
         ${formatFacetBlock('Categories', e.categories || [])}
         ${formatFacetBlock('Semantic categories', semanticLabels(e))}
         ${formatFacetBlock('Tags', e.tags || [])}
-        ${formatFacetBlock('Types', e.type_labels || [])}
+        ${formatFacetBlock('Types', displayTypeLabels(e))}
         ${formatFacetBlock('Topics', fl.topics || [])}
         ${formatFacetBlock('People', fl.people || [])}
       </div>
@@ -687,7 +709,7 @@ function switchTab(tabName) {
 }
 
 function addExploreNode(qid) {
-  if (!byQid.has(qid)) return;
+  if (!byQid.has(qid) || !isDisplayQid(qid)) return;
   if (!exploreNodes.has(qid)) {
     const e = byQid.get(qid);
     exploreNodes.set(qid, { qid, label: e.label, category: e.categories?.[0] || 'unknown' });
@@ -698,6 +720,7 @@ function addExploreNode(qid) {
 }
 
 function addExploreEdge(sourceQid, targetQid, relLabel) {
+  if (!isDisplayQid(sourceQid) || !isDisplayQid(targetQid)) return;
   if (!exploreNodes.has(sourceQid) || !exploreNodes.has(targetQid)) return;
   const dup = exploreEdges.some(e =>
     (e.sourceQid === sourceQid && e.targetQid === targetQid) ||
@@ -708,9 +731,11 @@ function addExploreEdge(sourceQid, targetQid, relLabel) {
 
 function linkToExistingExploreNodes(qid) {
   for (const rel of (relByQid.get(qid) || [])) {
+    if (!isDisplayRelationship(rel)) continue;
     if (rel.shared_qid) continue;
     if ((rel.relation_label || '').startsWith('shares ')) continue;
     const otherQid = rel.source_qid === qid ? rel.target_qid : rel.source_qid;
+    if (!isDisplayQid(otherQid)) continue;
     if (exploreNodes.has(otherQid)) {
       addExploreEdge(qid, otherQid, rel.relation_label || rel.property_label || 'related');
     }
@@ -718,6 +743,7 @@ function linkToExistingExploreNodes(qid) {
 }
 
 function addExploreConnection(targetQid, relLabel) {
+  if (!isDisplayQid(targetQid)) return;
   const fromQid = exploreSelectedQid;
   if (!exploreNodes.has(targetQid)) {
     const e = byQid.get(targetQid);
@@ -749,6 +775,7 @@ function addPathToExploreGraph(path) {
     }
   }
   expanded.forEach(step => {
+    if (!isDisplayQid(step.qid)) return;
     if (!exploreNodes.has(step.qid)) {
       const e = byQid.get(step.qid);
       if (e) {
@@ -758,13 +785,14 @@ function addPathToExploreGraph(path) {
     }
   });
   expanded.forEach((step, i) => {
-    if (i > 0 && !step.noEdge) addExploreEdge(expanded[i - 1].qid, step.qid, step.rel?.relation_label || '');
+    if (i > 0 && !step.noEdge && isDisplayQid(expanded[i - 1].qid) && isDisplayQid(step.qid)) addExploreEdge(expanded[i - 1].qid, step.qid, step.rel?.relation_label || '');
   });
   renderExploreGraph();
   if (expanded.length) selectExploreNode(expanded[expanded.length - 1].qid);
 }
 
 function addPeerToExploreGraph(fromQid, targetQid) {
+  if (!isDisplayQid(fromQid) || !isDisplayQid(targetQid)) return;
   const path = findPath(fromQid, targetQid, 2);
   if (path) addPathToExploreGraph(path);
   else addExploreNode(targetQid);
@@ -860,12 +888,13 @@ function renderExploreNodePanel(qid) {
 
   const groups = new Map();
   for (const r of (relByQid.get(qid) || [])) {
+    if (!isDisplayRelationship(r)) continue;
     const otherQid = r.source_qid === qid ? r.target_qid : r.source_qid;
     const other = byQid.get(otherQid);
     if (!other) continue;
     if (r.shared_qid) {
       // Derived "shares X" relationship — only show when the shared entity is in the catalog.
-      if (!byQid.has(r.shared_qid)) continue;
+      if (!byQid.has(r.shared_qid) || !isDisplayQid(r.shared_qid)) continue;
       const groupLabel = PID_LABEL[r.property_pid] || r.property_label || 'related';
       if (!groups.has(groupLabel)) groups.set(groupLabel, []);
       const sharedEntity = byQid.get(r.shared_qid);
@@ -947,6 +976,7 @@ function setupAutocomplete(inputId, dropdownId, onSelect) {
     const q = input.value.trim();
     if (!q) { dropdown.hidden = true; onSelect(null); return; }
     const results = entities
+      .filter(isDisplayEntity)
       .map(e => ({ e, s: scoreEntity(e, q) }))
       .filter(x => x.s > 0)
       .sort((a, b) => b.s - a.s)
@@ -960,6 +990,7 @@ function setupAutocomplete(inputId, dropdownId, onSelect) {
 
 function findPath(startQid, endQid, maxHops = 5) {
   const SKIP_LABELS = new Set(['instance of', 'subclass of']);
+  if (!isDisplayQid(startQid) || !isDisplayQid(endQid)) return null;
   if (startQid === endQid) return [{ qid: startQid, rel: null }];
   const visited = new Set([startQid]);
   const queue = [{ qid: startQid, path: [{ qid: startQid, rel: null }] }];
@@ -967,8 +998,10 @@ function findPath(startQid, endQid, maxHops = 5) {
     const { qid: cur, path } = queue.shift();
     if (path.length - 1 >= maxHops) continue;
     for (const rel of (relByQid.get(cur) || [])) {
+      if (!isDisplayRelationship(rel)) continue;
       if (SKIP_LABELS.has(rel.relation_label)) continue;
       const next = rel.source_qid === cur ? rel.target_qid : rel.source_qid;
+      if (!isDisplayQid(next)) continue;
       if (visited.has(next)) continue;
       visited.add(next);
       const newPath = [...path, { qid: next, rel }];
@@ -982,6 +1015,7 @@ function findPath(startQid, endQid, maxHops = 5) {
 function findSameTypePeers(qid, category, maxHops = 2) {
   if (!category) return [];
   const SKIP_LABELS = new Set(['instance of', 'subclass of']);
+  if (!isDisplayQid(qid)) return [];
   const visited = new Set([qid]);
   const peers = [];
   let frontier = [qid];
@@ -989,8 +1023,10 @@ function findSameTypePeers(qid, category, maxHops = 2) {
     const next = [];
     for (const cur of frontier) {
       for (const rel of (relByQid.get(cur) || [])) {
+        if (!isDisplayRelationship(rel)) continue;
         if (SKIP_LABELS.has(rel.relation_label)) continue;
         const nqid = rel.source_qid === cur ? rel.target_qid : rel.source_qid;
+        if (!isDisplayQid(nqid)) continue;
         if (visited.has(nqid)) continue;
         visited.add(nqid);
         next.push(nqid);

@@ -122,23 +122,6 @@
       ]
     },
     {
-      "id": "scholarly_communication",
-      "label": "Scholarly communication",
-      "description": "Publications, preprints, reports, journals, citation networks, peer review, repositories, and resources about disseminating scholarly knowledge.",
-      "examples": [
-        "journal articles",
-        "preprint servers",
-        "research reports",
-        "scholarly publishing"
-      ],
-      "related_terms": [
-        "publication",
-        "citation",
-        "peer review",
-        "open access"
-      ]
-    },
-    {
       "id": "education_training",
       "label": "Education and training",
       "description": "Teaching materials, workshops, curricula, tutorials, courses, documentation, learning resources, or training programs.",
@@ -153,23 +136,6 @@
         "capacity building",
         "learning resource",
         "course"
-      ]
-    },
-    {
-      "id": "public_health",
-      "label": "Public health",
-      "description": "Resources about population health, exposure, epidemiology, health equity, environmental health, community health, disease prevention, or health surveillance.",
-      "examples": [
-        "environmental health studies",
-        "health surveillance",
-        "exposure assessment",
-        "community health data"
-      ],
-      "related_terms": [
-        "epidemiology",
-        "health equity",
-        "public health data",
-        "exposure science"
       ]
     },
     {

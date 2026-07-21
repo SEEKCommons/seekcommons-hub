@@ -189,7 +189,8 @@ function renderFacet(containerId, values, selectedSet, limit=40) {
 function renderFacets() {
   const keywordScoped = entities.filter(isDisplayEntity).filter(passesKeywordAndYear);
   renderFacet('categoryFilters', facetCountsFromEntities(keywordScoped.map(e => e.categories || [])), selected.categories, 80);
-  renderFacet('semanticCategoryFilters', facetCountsFromEntities(keywordScoped.map(e => semanticLabels(e))), selected.semanticCategories, 80);
+  const semanticScoped = facetCountsFromEntities(keywordScoped.map(e => semanticLabels(e)));
+  renderFacet('semanticCategoryFilters', semanticScoped.length ? semanticScoped : (facets.semantic_categories || []), selected.semanticCategories, 80);
   renderFacet('tagFilters', facetCountsFromEntities(keywordScoped.map(e => e.tags || [])), selected.tags, 80);
   renderFacet('topicFilters', facetCountsFromEntities(keywordScoped.map(e => (e.facets_labels || {}).topics || [])), selected.topics, 50);
   renderFacet('peopleFilters', facetCountsFromEntities(keywordScoped.map(e => (e.facets_labels || {}).people || [])), selected.people, 50);

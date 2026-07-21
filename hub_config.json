@@ -5,7 +5,7 @@
   "incoming_limit_per_property_per_qid": 75,
   "request_pause_seconds": 0.2,
   "language": "en",
-  "user_agent": "SEEKCommons-Resource-Hub-PoC/0.1 (https://seekcommons.org; contact: replace-me@example.org)",
+  "user_agent": "SEEKCommons-Resource-Hub-PoC/0.1 (https://seekcommons.org; contact: lfrmurillo@nd.edu)",
   "sparql_endpoints": [
     "https://query-main.wikidata.org/sparql",
     "https://query-scholarly.wikidata.org/sparql"
@@ -22,14 +22,15 @@
   },
   "semantic_classification": {
     "enabled": true,
-    "provider": "openai",
-    "model": "text-embedding-3-small",
-    "api_key_env": "OPENAI_API_KEY",
+    "provider": "tinfoil",
+    "model": "nomic-embed-text",
+    "api_url": "https://inference.tinfoil.sh/v1/embeddings",
+    "api_key_env": "TINFOIL_API_KEY",
     "taxonomy_path": "semantic_categories.json",
     "cache_path": ".cache/semantic_embeddings.json",
     "threshold": 0.34,
     "max_categories": 3,
-    "batch_size": 64,
+    "batch_size": 32,
     "profile_facets": [
       "topics"
     ],

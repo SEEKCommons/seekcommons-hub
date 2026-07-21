@@ -93,10 +93,10 @@ The builder can assign broad browse categories with embeddings instead of promot
 semantic_categories.json
 ```
 
-The default provider is OpenAI embeddings with `text-embedding-3-small`. Set an API key before running a build:
+The default provider is Tinfoil embeddings with `nomic-embed-text`. Set an API key before running a build:
 
 ```bash
-export OPENAI_API_KEY=...
+export TINFOIL_API_KEY=...
 ```
 
 If the key is not present, the build still completes and records `skipped_missing_api_key` in `data/metadata.json`. Semantic classification writes `semantic_categories` and `semantic_category_labels` onto each entity and adds a `semantic_categories` facet for the browser UI.

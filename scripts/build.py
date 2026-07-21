@@ -760,10 +760,10 @@ def normalize_semantic_config(config: dict, config_path: str) -> dict:
 
     return {
         "enabled": bool(raw.get("enabled", False)),
-        "provider": str(raw.get("provider", "openai")),
-        "model": str(raw.get("model", "text-embedding-3-small")),
-        "api_url": str(raw.get("api_url", "https://api.openai.com/v1/embeddings")),
-        "api_key_env": str(raw.get("api_key_env", "OPENAI_API_KEY")),
+        "provider": str(raw.get("provider", "tinfoil")),
+        "model": str(raw.get("model", "nomic-embed-text")),
+        "api_url": str(raw.get("api_url", "https://inference.tinfoil.sh/v1/embeddings")),
+        "api_key_env": str(raw.get("api_key_env", "TINFOIL_API_KEY")),
         "taxonomy_path": taxonomy_path,
         "threshold": threshold,
         "max_categories": max_categories,
@@ -805,7 +805,7 @@ def load_semantic_taxonomy(path: Optional[str]) -> List[dict]:
 
 
 def semantic_config_report(semantic_config: dict, semantic_taxonomy: Sequence[dict], status: str = "configured") -> dict:
-    api_key_env = semantic_config.get("api_key_env", "OPENAI_API_KEY")
+    api_key_env = semantic_config.get("api_key_env", "TINFOIL_API_KEY")
     return {
         "enabled": semantic_config.get("enabled", False),
         "status": status,
@@ -862,7 +862,7 @@ def build_semantic_profile(
     return "\n".join(part for part in parts if part and not part.endswith(": "))
 
 
-class OpenAIEmbeddingClient:
+class TinfoilEmbeddingClient:
     def __init__(self, api_key: str, api_url: str, model: str, user_agent: str, max_retries: int = 4):
         self.api_key = api_key
         self.api_url = api_url
@@ -892,7 +892,7 @@ class OpenAIEmbeddingClient:
                 return embeddings
             except urllib.error.HTTPError as e:
                 detail = e.read().decode("utf-8", "replace")[:1000]
-                last_error = RuntimeError(f"OpenAI embeddings HTTP {e.code}: {detail}")
+                last_error = RuntimeError(f"Tinfoil embeddings HTTP {e.code}: {detail}")
             except Exception as e:  # noqa: BLE001 - keep builder resilient around optional embeddings.
                 last_error = e
             if attempt < self.max_retries - 1:
@@ -924,7 +924,7 @@ def save_embedding_cache(path: Optional[str], cache: Dict[str, List[float]]) -> 
 def embed_texts_cached(
     texts: Sequence[str],
     semantic_config: dict,
-    client: OpenAIEmbeddingClient,
+    client: TinfoilEmbeddingClient,
     cache: Dict[str, List[float]],
 ) -> List[List[float]]:
     provider = semantic_config["provider"]
@@ -976,10 +976,10 @@ def apply_semantic_classification(
     if not semantic_taxonomy:
         report["status"] = "skipped_empty_taxonomy"
         return report
-    if semantic_config.get("provider") != "openai":
+    if semantic_config.get("provider") != "tinfoil":
         raise ValueError(f"Unsupported semantic embedding provider: {semantic_config.get('provider')}")
 
-    api_key_env = semantic_config.get("api_key_env", "OPENAI_API_KEY")
+    api_key_env = semantic_config.get("api_key_env", "TINFOIL_API_KEY")
     api_key = os.environ.get(str(api_key_env))
     if not api_key:
         report["status"] = "skipped_missing_api_key"
@@ -988,7 +988,7 @@ def apply_semantic_classification(
 
     try:
         cache = load_embedding_cache(semantic_config.get("cache_path"))
-        client = OpenAIEmbeddingClient(
+        client = TinfoilEmbeddingClient(
             api_key=api_key,
             api_url=semantic_config["api_url"],
             model=semantic_config["model"],

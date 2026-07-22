@@ -643,7 +643,7 @@ function render() {
     .map(e => ({ entity: e, score: scoreEntity(e, q) }))
     .sort((a, b) => (b.score - a.score) || (a.entity.depth - b.entity.depth) || a.entity.label.localeCompare(b.entity.label))
     .map(x => x.entity);
-  $('summary').textContent = `${visible.length.toLocaleString()} of ${entities.length.toLocaleString()} resources shown`;
+  $('summary').textContent = `${visible.length.toLocaleString()} of ${entities.length.toLocaleString()} entities shown`;
   $('cards').innerHTML = visible.map(card).join('');
   document.querySelectorAll('button[data-qid]').forEach(btn => btn.addEventListener('click', () => {
     openDetail(btn.dataset.qid);
@@ -732,6 +732,105 @@ function exportVisibleCsv() {
   URL.revokeObjectURL(url);
 }
 
+function xmlEscape(s) {
+  return String(s ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;');
+}
+
+function exportVisibleGraphml() {
+  const visibleQids = new Set(visible.map(e => e.qid));
+  const visibleRelationships = relationships.filter(r =>
+    visibleQids.has(r.source_qid) &&
+    visibleQids.has(r.target_qid) &&
+    isDisplayRelationship(r)
+  );
+
+  const nodeRows = visible.map(e => {
+    const category = (e.categories || [])[0] || 'unknown';
+    const year = e.first_year ?? '';
+    return [
+      `    <node id="${xmlEscape(e.qid)}">`,
+      `      <data key="n_label">${xmlEscape(e.label || e.qid)}</data>`,
+      `      <data key="n_description">${xmlEscape(e.description || '')}</data>`,
+      `      <data key="n_category">${xmlEscape(category)}</data>`,
+      `      <data key="n_year">${xmlEscape(year)}</data>`,
+      `    </node>`
+    ].join('\n');
+  });
+
+  const edgeRows = visibleRelationships.map((r, idx) => [
+    `    <edge id="e${idx}" source="${xmlEscape(r.source_qid)}" target="${xmlEscape(r.target_qid)}">`,
+    `      <data key="e_relation">${xmlEscape(r.relation_label || r.property_label || 'related')}</data>`,
+    `      <data key="e_property_pid">${xmlEscape(r.property_pid || '')}</data>`,
+    `      <data key="e_property_label">${xmlEscape(r.property_label || '')}</data>`,
+    `      <data key="e_type">${xmlEscape(r.relationship_type || 'explicit')}</data>`,
+    `    </edge>`
+  ].join('\n'));
+
+  const graphml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<graphml xmlns="http://graphml.graphdrawing.org/xmlns">',
+    '  <key id="n_label" for="node" attr.name="label" attr.type="string"/>',
+    '  <key id="n_description" for="node" attr.name="description" attr.type="string"/>',
+    '  <key id="n_category" for="node" attr.name="category" attr.type="string"/>',
+    '  <key id="n_year" for="node" attr.name="first_year" attr.type="string"/>',
+    '  <key id="e_relation" for="edge" attr.name="relation_label" attr.type="string"/>',
+    '  <key id="e_property_pid" for="edge" attr.name="property_pid" attr.type="string"/>',
+    '  <key id="e_property_label" for="edge" attr.name="property_label" attr.type="string"/>',
+    '  <key id="e_type" for="edge" attr.name="relationship_type" attr.type="string"/>',
+    '  <graph id="visible-network" edgedefault="undirected">',
+    nodeRows.join('\n'),
+    edgeRows.join('\n'),
+    '  </graph>',
+    '</graphml>'
+  ].join('\n');
+
+  const blob = new Blob([graphml], { type: 'application/graphml+xml;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'resource-hub-visible.graphml';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function setupExportMenu(menuId = 'exportMenu', toggleId = 'exportMenuToggle', listId = 'exportMenuList') {
+  const exportMenu = $(menuId);
+  const exportMenuToggle = $(toggleId);
+  const exportMenuList = $(listId);
+  if (!exportMenu || !exportMenuToggle || !exportMenuList) return;
+
+  const closeMenu = () => {
+    exportMenuList.hidden = true;
+    exportMenuToggle.setAttribute('aria-expanded', 'false');
+  };
+
+  const openMenu = () => {
+    exportMenuList.hidden = false;
+    exportMenuToggle.setAttribute('aria-expanded', 'true');
+  };
+
+  exportMenuToggle.addEventListener('click', (event) => {
+    event.stopPropagation();
+    if (exportMenuList.hidden) openMenu();
+    else closeMenu();
+  });
+
+  exportMenuList.addEventListener('click', () => closeMenu());
+
+  document.addEventListener('click', (event) => {
+    if (!exportMenu.contains(event.target)) closeMenu();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenu();
+  });
+}
+
 async function load() {
   const files = ['entities.json', 'relationships.json', 'facets.json', 'metadata.json'];
   let loaded = false;
@@ -794,6 +893,12 @@ $('clear').addEventListener('click', () => {
   render();
 });
 $('exportCsv').addEventListener('click', exportVisibleCsv);
+$('exportGraphml').addEventListener('click', exportVisibleGraphml);
+setupExportMenu('exportMenu', 'exportMenuToggle', 'exportMenuList');
+
+$('exploreExportCsv').addEventListener('click', exportVisibleCsv);
+$('exploreExportGraphml').addEventListener('click', exportVisibleGraphml);
+setupExportMenu('exploreExportMenu', 'exploreExportMenuToggle', 'exploreExportMenuList');
 
 function clearCardHighlightsAfterDialogClose() {
   selectedQid = null;

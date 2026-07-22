@@ -67,9 +67,15 @@
             <div id="placeFilters" class="facet"></div>
           </section>
 
-          <section>
+          <section class="filter-actions">
             <button id="clear" class="button secondary">Clear filters</button>
-            <button id="exportCsv" class="button">Export visible CSV</button>
+            <div id="exportMenu" class="export-menu">
+              <button id="exportMenuToggle" type="button" class="button button--export" aria-haspopup="true" aria-expanded="false">Export data</button>
+              <div id="exportMenuList" class="export-menu__list" hidden>
+                <button id="exportCsv" type="button" class="export-menu__item">CSV (.csv)</button>
+                <button id="exportGraphml" type="button" class="export-menu__item">GraphML (.graphml)</button>
+              </div>
+            </div>
           </section>
         </aside>
 
@@ -113,6 +119,13 @@
           <button id="exploreMapBtn" class="button" disabled>Map connection</button>
           <button id="exploreBackBtn" class="button secondary" onclick="exploreBack()" disabled>Undo</button>
           <button id="exploreClearBtn" class="button secondary">Clear</button>
+          <div id="exploreExportMenu" class="export-menu">
+            <button id="exploreExportMenuToggle" type="button" class="button button--export" aria-haspopup="true" aria-expanded="false">Export</button>
+            <div id="exploreExportMenuList" class="export-menu__list" hidden>
+              <button id="exploreExportCsv" type="button" class="export-menu__item">CSV (.csv)</button>
+              <button id="exploreExportGraphml" type="button" class="export-menu__item">GraphML (.graphml)</button>
+            </div>
+          </div>
         </div>
         <div class="explore-main">
           <div class="explore-graph-wrap">
@@ -132,6 +145,7 @@
         </div>
       </div>
     </div>
+
   </main>
 
   <dialog id="detailDialog" class="dialog">
@@ -140,6 +154,6 @@
   </dialog>
 
   <script src="vendor/d3.v7.min.js"></script>
-  <script src="app.js?v=semantic-20260722"></script>
+  <script src="app.js?v=semantic-20260722-5"></script>
 </body>
 </html>

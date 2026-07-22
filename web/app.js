@@ -48,6 +48,9 @@ const GRAPH_MOTION = {
   collisionIterations: 4
 };
 
+const TOPIC_MIN_ENTITY_COUNT = 2;
+const CATEGORY_MIN_ENTITY_COUNT = 2;
+
 function $(id) { return document.getElementById(id); }
 
 function dataUrl(base, file) {
@@ -139,15 +142,17 @@ function passesKeywordAndYear(entity) {
   return true;
 }
 
-function facetCountsFromEntities(valuesByEntity) {
+function facetCountsFromEntities(valuesByEntity, minCount = 1) {
   const counts = new Map();
   valuesByEntity.forEach(values => {
-    (values || []).forEach(value => {
+    const uniqueValues = new Set((values || []).filter(Boolean));
+    uniqueValues.forEach(value => {
       if (!value) return;
       counts.set(value, (counts.get(value) || 0) + 1);
     });
   });
   return Array.from(counts.entries())
+    .filter(([, count]) => count >= minCount)
     .sort((a, b) => (b[1] - a[1]) || a[0].localeCompare(b[0]))
     .map(([label, count]) => ({ label, count }));
 }
@@ -171,7 +176,19 @@ function passesFilters(entity) {
 function renderFacet(containerId, values, selectedSet, limit=40) {
   const el = $(containerId);
   el.innerHTML = '';
-  (values || []).slice(0, limit).forEach(item => {
+  const thresholdByFacet = {
+    topicFilters: TOPIC_MIN_ENTITY_COUNT,
+    categoryFilters: CATEGORY_MIN_ENTITY_COUNT,
+  };
+  const minCount = thresholdByFacet[containerId] || 1;
+  const effectiveValues = (values || []).filter(item => (item?.count || 0) >= minCount);
+
+  const availableLabels = new Set(effectiveValues.map(item => item.label));
+  for (const label of Array.from(selectedSet)) {
+    if (!availableLabels.has(label)) selectedSet.delete(label);
+  }
+
+  effectiveValues.slice(0, limit).forEach(item => {
     const id = `${containerId}-${btoa(unescape(encodeURIComponent(item.label))).replace(/=+$/, '')}`;
     const label = document.createElement('label');
     label.innerHTML = `<input type="checkbox" id="${id}"> <span>${escapeHtml(item.label)}</span> <small>${item.count}</small>`;
@@ -188,11 +205,11 @@ function renderFacet(containerId, values, selectedSet, limit=40) {
 
 function renderFacets() {
   const keywordScoped = entities.filter(isDisplayEntity).filter(passesKeywordAndYear);
-  renderFacet('categoryFilters', facetCountsFromEntities(keywordScoped.map(e => e.categories || [])), selected.categories, 80);
+  renderFacet('categoryFilters', facetCountsFromEntities(keywordScoped.map(e => e.categories || []), CATEGORY_MIN_ENTITY_COUNT), selected.categories, 80);
   const semanticScoped = facetCountsFromEntities(keywordScoped.map(e => semanticLabels(e)));
   renderFacet('semanticCategoryFilters', semanticScoped.length ? semanticScoped : (facets.semantic_categories || []), selected.semanticCategories, 80);
   renderFacet('tagFilters', facetCountsFromEntities(keywordScoped.map(e => e.tags || [])), selected.tags, 80);
-  renderFacet('topicFilters', facetCountsFromEntities(keywordScoped.map(e => (e.facets_labels || {}).topics || [])), selected.topics, 50);
+  renderFacet('topicFilters', facetCountsFromEntities(keywordScoped.map(e => (e.facets_labels || {}).topics || []), TOPIC_MIN_ENTITY_COUNT), selected.topics, 50);
   renderFacet('peopleFilters', facetCountsFromEntities(keywordScoped.map(e => (e.facets_labels || {}).people || [])), selected.people, 50);
   renderFacet('placeFilters', facetCountsFromEntities(keywordScoped.map(e => (e.facets_labels || {}).places || [])), selected.places, 50);
 }

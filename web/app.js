@@ -643,7 +643,7 @@ function render() {
     .map(e => ({ entity: e, score: scoreEntity(e, q) }))
     .sort((a, b) => (b.score - a.score) || (a.entity.depth - b.entity.depth) || a.entity.label.localeCompare(b.entity.label))
     .map(x => x.entity);
-  $('summary').textContent = `${visible.length.toLocaleString()} of ${entities.length.toLocaleString()} resources shown.`;
+  $('summary').textContent = `${visible.length.toLocaleString()} of ${entities.length.toLocaleString()} resources shown`;
   $('cards').innerHTML = visible.map(card).join('');
   document.querySelectorAll('button[data-qid]').forEach(btn => btn.addEventListener('click', () => {
     openDetail(btn.dataset.qid);

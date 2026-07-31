@@ -20,6 +20,8 @@ It is designed for the Resource Hub pattern: use Wikidata QIDs and relationships
 
 ```txt
 seekcommons-resource-hub-poc/
+  AUTHORS
+  LICENSE
   README.md
   seed-qids.txt
   hub_config.json

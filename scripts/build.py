@@ -98,6 +98,21 @@ TAG_STOPWORDS = {
     "works",
 }
 TAG_FALLBACKS: Tuple[str, ...] = ()
+ENTITY_CSV_COLUMNS: Tuple[str, ...] = (
+    "qid",
+    "label",
+    "description",
+    "categories",
+    "tags",
+    "semantic_category_labels",
+    "type_labels",
+    "first_year",
+    "depth",
+    "seed",
+    "wikidata_url",
+    "out_degree",
+    "in_degree",
+)
 
 
 def now_iso() -> str:
@@ -924,7 +939,7 @@ def save_embedding_cache(path: Optional[str], cache: Dict[str, List[float]]) -> 
 def embed_texts_cached(
     texts: Sequence[str],
     semantic_config: dict,
-    client: TinfoilEmbeddingClient,
+    client: Optional[TinfoilEmbeddingClient],
     cache: Dict[str, List[float]],
 ) -> List[List[float]]:
     provider = semantic_config["provider"]
@@ -938,9 +953,13 @@ def embed_texts_cached(
             missing_keys.append(key)
             missing_texts.append(text)
 
+    if missing_texts and client is None:
+        raise RuntimeError("Embedding cache is incomplete and no embedding client is available.")
+
     for i in range(0, len(missing_texts), batch_size):
         batch = missing_texts[i : i + batch_size]
         batch_keys = missing_keys[i : i + batch_size]
+        assert client is not None
         vectors = client.embed(batch)
         for key, vector in zip(batch_keys, vectors):
             cache[key] = vector
@@ -966,10 +985,6 @@ def apply_semantic_classification(
     semantic_config: dict,
     user_agent: str,
 ) -> dict:
-    for ent in entities:
-        ent["semantic_categories"] = []
-        ent["semantic_category_labels"] = []
-
     report = semantic_config_report(semantic_config, semantic_taxonomy, "disabled")
     if not semantic_config.get("enabled", False):
         return report
@@ -979,28 +994,40 @@ def apply_semantic_classification(
     if semantic_config.get("provider") != "tinfoil":
         raise ValueError(f"Unsupported semantic embedding provider: {semantic_config.get('provider')}")
 
-    api_key_env = semantic_config.get("api_key_env", "TINFOIL_API_KEY")
-    api_key = os.environ.get(str(api_key_env))
-    if not api_key:
-        report["status"] = "skipped_missing_api_key"
-        print(f"Semantic classification skipped: {api_key_env} is not set.", file=sys.stderr)
-        return report
-
     try:
         cache = load_embedding_cache(semantic_config.get("cache_path"))
-        client = TinfoilEmbeddingClient(
-            api_key=api_key,
-            api_url=semantic_config["api_url"],
-            model=semantic_config["model"],
-            user_agent=user_agent,
-        )
         category_texts = [semantic_category_profile(cat) for cat in semantic_taxonomy]
-        category_vectors = embed_texts_cached(category_texts, semantic_config, client, cache)
         qids = [ent["qid"] for ent in entities]
         entity_texts = [semantic_profiles.get(qid, "") for qid in qids]
+        all_texts = category_texts + entity_texts
+        provider = semantic_config["provider"]
+        model = semantic_config["model"]
+        missing_cache_entries = sum(
+            embedding_cache_key(provider, model, text) not in cache
+            for text in all_texts
+        )
+
+        api_key_env = semantic_config.get("api_key_env", "TINFOIL_API_KEY")
+        api_key = os.environ.get(str(api_key_env))
+        if missing_cache_entries and not api_key:
+            report["status"] = "skipped_missing_api_key"
+            report["missing_cache_entry_count"] = missing_cache_entries
+            print(f"Semantic classification skipped: {api_key_env} is not set and the embedding cache is incomplete.", file=sys.stderr)
+            return report
+
+        client = None
+        if api_key:
+            client = TinfoilEmbeddingClient(
+                api_key=api_key,
+                api_url=semantic_config["api_url"],
+                model=model,
+                user_agent=user_agent,
+            )
+        category_vectors = embed_texts_cached(category_texts, semantic_config, client, cache)
         entity_vectors = embed_texts_cached(entity_texts, semantic_config, client, cache)
 
         assigned_count = 0
+        entity_updates: List[Tuple[List[dict], List[str]]] = []
         for ent, vector in zip(entities, entity_vectors):
             scored = []
             for category, category_vector in zip(semantic_taxonomy, category_vectors):
@@ -1009,7 +1036,7 @@ def apply_semantic_classification(
                     scored.append((score, category))
             scored.sort(key=lambda item: (-item[0], item[1]["label"]))
             picked = scored[: int(semantic_config["max_categories"])]
-            ent["semantic_categories"] = [
+            semantic_categories = [
                 {
                     "id": category["id"],
                     "label": category["label"],
@@ -1018,18 +1045,28 @@ def apply_semantic_classification(
                 }
                 for score, category in picked
             ]
-            ent["semantic_category_labels"] = [category["label"] for _score, category in picked]
-            if ent["semantic_category_labels"]:
+            semantic_category_labels = [category["label"] for _score, category in picked]
+            entity_updates.append((semantic_categories, semantic_category_labels))
+            if semantic_category_labels:
                 assigned_count += 1
-                ent["search_text"] = (ent.get("search_text", "") + "\n" + " ".join(ent["semantic_category_labels"])).strip()
 
         try:
             save_embedding_cache(semantic_config.get("cache_path"), cache)
         except Exception as e:  # noqa: BLE001 - cache persistence is only an optimization.
             print(f"Semantic embedding cache was not saved: {e}", file=sys.stderr)
 
+        # Apply results only after every entity and category embedding was
+        # classified successfully. This preserves existing assignments when an
+        # optional semantic refresh is skipped or fails partway through.
+        for ent, (semantic_categories, semantic_category_labels) in zip(entities, entity_updates):
+            ent["semantic_categories"] = semantic_categories
+            ent["semantic_category_labels"] = semantic_category_labels
+            if semantic_category_labels:
+                ent["search_text"] = (ent.get("search_text", "") + "\n" + " ".join(semantic_category_labels)).strip()
+
         report = semantic_config_report(semantic_config, semantic_taxonomy, "ok")
         report["assigned_entity_count"] = assigned_count
+        report["embedding_cache_only"] = missing_cache_entries == 0
         return report
     except Exception as e:  # noqa: BLE001 - semantic classification is optional.
         if semantic_config.get("fail_on_error", False):
@@ -1045,6 +1082,63 @@ def build_text_blob(label: str, description: str, aliases: List[str], type_label
     for vals in facet_labels.values():
         parts.append(" ".join(vals))
     return "\n".join(p for p in parts if p).strip()
+
+
+def _stored_string_list(value: Any, field_name: str, qid: str) -> List[str]:
+    if value is None:
+        return []
+    if not isinstance(value, list):
+        raise ValueError(f"Stored entity {qid} field {field_name!r} must be a JSON array.")
+    return [str(item) for item in value if str(item).strip()]
+
+
+def reconstruct_semantic_profiles(entities: Sequence[dict], semantic_config: dict) -> Tuple[Dict[str, str], Dict[str, str]]:
+    """Rebuild semantic and base search profiles from persisted entity records.
+
+    This deliberately uses only browser-facing fields already written to
+    entities.json. It must remain independent of Wikidata claims, labels, and
+    graph state so semantic classifications can be refreshed in isolation.
+    """
+    profiles: Dict[str, str] = {}
+    search_texts: Dict[str, str] = {}
+    seen_qids: Set[str] = set()
+
+    for index, ent in enumerate(entities):
+        if not isinstance(ent, dict):
+            raise ValueError(f"Stored entity at index {index} must be a JSON object.")
+        qid = str(ent.get("qid", "")).strip()
+        if not qid:
+            raise ValueError(f"Stored entity at index {index} has no qid.")
+        if qid in seen_qids:
+            raise ValueError(f"Stored entities contain duplicate qid {qid}.")
+        seen_qids.add(qid)
+
+        label = str(ent.get("label") or ent.get("title") or qid)
+        description = str(ent.get("description") or "")
+        aliases = _stored_string_list(ent.get("aliases"), "aliases", qid)
+        categories = _stored_string_list(ent.get("categories"), "categories", qid)
+        type_labels = _stored_string_list(ent.get("type_labels", ent.get("types")), "type_labels", qid)
+        raw_facets = ent.get("facets_labels", ent.get("facets", {})) or {}
+        if not isinstance(raw_facets, dict):
+            raise ValueError(f"Stored entity {qid} field 'facets_labels' must be a JSON object.")
+        facet_labels = {
+            str(name): _stored_string_list(values, f"facets_labels.{name}", qid)
+            for name, values in raw_facets.items()
+        }
+        tags = _stored_string_list(ent.get("tags"), "tags", qid)
+
+        profiles[qid] = build_semantic_profile(
+            label,
+            description,
+            aliases,
+            categories,
+            type_labels,
+            facet_labels,
+            semantic_config["profile_facets"],
+        )
+        search_texts[qid] = build_text_blob(label, description, aliases, type_labels, facet_labels, tags)
+
+    return profiles, search_texts
 
 
 def csv_quote_cell(val: Any) -> str:
@@ -1550,18 +1644,25 @@ def compute_facet_counts(entities_out: Sequence[dict]) -> Dict[str, List[dict]]:
     """Aggregate label/count facet buckets for app initialization."""
     facet_counts: Dict[str, Counter] = defaultdict(Counter)
     for ent in entities_out:
-        for cat in ent["categories"]:
+        for cat in ent.get("categories", []):
             facet_counts["categories"][cat] += 1
-        for tag in ent["tags"]:
+        for tag in ent.get("tags", []):
             facet_counts["tags"][tag] += 1
-        for label in ent["semantic_category_labels"]:
+        for label in ent.get("semantic_category_labels", []):
             facet_counts["semantic_categories"][label] += 1
-        for name, vals in ent["facets_labels"].items():
+        for name, vals in ent.get("facets_labels", {}).items():
             for val in vals:
                 facet_counts[name][val] += 1
-        for year in ent["years"]:
+        for year in ent.get("years", []):
             facet_counts["years"][str(year)] += 1
     return {name: [{"label": k, "count": v} for k, v in counts.most_common()] for name, counts in facet_counts.items()}
+
+
+def write_entity_outputs(out_dir: str, entities_out: List[dict], facets_out: Dict[str, List[dict]]) -> None:
+    """Write outputs that can be regenerated entirely from entity records."""
+    save_json(os.path.join(out_dir, "entities.json"), entities_out)
+    save_json(os.path.join(out_dir, "facets.json"), facets_out)
+    write_csv(os.path.join(out_dir, "entities.csv"), entities_out, ENTITY_CSV_COLUMNS)
 
 
 def write_outputs(
@@ -1575,24 +1676,83 @@ def write_outputs(
     allowlist_document: dict,
 ) -> None:
     """Write all JSON and CSV data-bundle files to the output directory."""
-    save_json(os.path.join(out_dir, "entities.json"), entities_out)
+    write_entity_outputs(out_dir, entities_out, facets_out)
     save_json(os.path.join(out_dir, "relationships.json"), all_relationships)
     save_json(os.path.join(out_dir, "explicit_relationships.json"), explicit_edges)
     save_json(os.path.join(out_dir, "derived_relationships.json"), derived_edges)
-    save_json(os.path.join(out_dir, "facets.json"), facets_out)
     save_json(os.path.join(out_dir, "metadata.json"), metadata)
     save_json(os.path.join(out_dir, "property_allowlist.json"), allowlist_document)
 
-    write_csv(os.path.join(out_dir, "entities.csv"), entities_out, [
-        "qid", "label", "description", "categories", "tags", "semantic_category_labels", "type_labels", "first_year", "depth", "seed", "wikidata_url", "out_degree", "in_degree"
-    ])
     write_csv(os.path.join(out_dir, "relationships.csv"), all_relationships, [
         "relationship_type", "source_qid", "target_qid", "property_pid", "property_label", "shared_qid", "shared_label", "evidence"
     ])
 
 
+def build_semantic_only(
+    args: argparse.Namespace,
+    config: dict,
+    semantic_config: dict,
+    semantic_taxonomy: Sequence[dict],
+) -> None:
+    """Refresh semantic outputs from an existing bundle without Wikidata access."""
+    entities_path = os.path.join(args.out, "entities.json")
+    metadata_path = os.path.join(args.out, "metadata.json")
+    if not os.path.isfile(entities_path):
+        raise FileNotFoundError(f"Semantic-only mode requires an existing entity bundle: {entities_path}")
+
+    stored_entities = load_json(entities_path)
+    if not isinstance(stored_entities, list):
+        raise ValueError(f"Stored entities file must contain a JSON array: {entities_path}")
+
+    semantic_profiles, base_search_texts = reconstruct_semantic_profiles(stored_entities, semantic_config)
+    refreshed_entities = [dict(ent) for ent in stored_entities]
+    for ent in refreshed_entities:
+        ent["search_text"] = base_search_texts[ent["qid"]]
+
+    semantic_report = apply_semantic_classification(
+        refreshed_entities,
+        semantic_profiles,
+        semantic_taxonomy,
+        semantic_config,
+        str(config.get("user_agent", "SEEKCommons-Resource-Hub-PoC/semantic-only")),
+    )
+    # A skipped or failed optional classifier must not erase or partially
+    # rewrite the semantic fields already present in the saved bundle.
+    entities_out = refreshed_entities if semantic_report.get("status") == "ok" else stored_entities
+    facets_out = compute_facet_counts(entities_out)
+
+    if os.path.isfile(metadata_path):
+        metadata = load_json(metadata_path)
+        if not isinstance(metadata, dict):
+            raise ValueError(f"Stored metadata file must contain a JSON object: {metadata_path}")
+    else:
+        metadata = {
+            "generated_at": now_iso(),
+            "source": "Existing entities.json semantic refresh",
+        }
+
+    semantic_report["mode"] = "semantic_only"
+    semantic_report["last_run_at"] = now_iso()
+    semantic_report["input"] = "entities.json"
+    metadata["entity_count"] = len(entities_out)
+    metadata["semantic_classification"] = semantic_report
+
+    write_entity_outputs(args.out, entities_out, facets_out)
+    save_json(metadata_path, metadata)
+    print(json.dumps(metadata, indent=2))
+
+
 def build(args: argparse.Namespace) -> None:
     raw_config = load_json(args.config)
+    semantic_config = normalize_semantic_config(raw_config, args.config)
+    semantic_taxonomy = load_semantic_taxonomy(semantic_config.get("taxonomy_path"))
+
+    if getattr(args, "semantic_only", False):
+        print(f"Semantic-only input: {os.path.join(args.out, 'entities.json')}")
+        print(f"Semantic taxonomy: {semantic_config.get('taxonomy_path')} ({len(semantic_taxonomy)} categories)")
+        build_semantic_only(args, raw_config, semantic_config, semantic_taxonomy)
+        return
+
     allowlist = resolve_property_allowlist(raw_config, args.config, args.property_allowlist)
     config = allowlist.config
     outgoing_props, incoming_props = allowlist.outgoing_props, allowlist.incoming_props
@@ -1604,8 +1764,6 @@ def build(args: argparse.Namespace) -> None:
     incoming_limit = int(config.get("incoming_limit_per_property_per_qid", 75))
     endpoints = config.get("sparql_endpoints", ["https://query-main.wikidata.org/sparql", "https://query-scholarly.wikidata.org/sparql"])
     tagging = normalize_tagging_config(config)
-    semantic_config = normalize_semantic_config(config, args.config)
-    semantic_taxonomy = load_semantic_taxonomy(semantic_config.get("taxonomy_path"))
 
     if args.validate_config:
         validation_report = {
@@ -1749,7 +1907,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-hops", type=int, default=None, help="Override max_hops")
     parser.add_argument("--max-nodes", type=int, default=None, help="Override max_nodes")
     parser.add_argument("--include-incoming", action="store_true", help="Also query bounded incoming edges for selected properties")
-    parser.add_argument("--validate-config", action="store_true", help="Validate and summarize config/allow-list without contacting Wikidata")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--semantic-only",
+        action="store_true",
+        help="Reclassify an existing OUT/entities.json and rewrite entity/facet outputs without contacting Wikidata",
+    )
+    mode.add_argument("--validate-config", action="store_true", help="Validate and summarize config/allow-list without contacting Wikidata")
     return parser.parse_args()
 
 

@@ -101,7 +101,15 @@ The default provider is Tinfoil embeddings with `nomic-embed-text`. Set an API k
 export TINFOIL_API_KEY=...
 ```
 
-If the key is not present, the build still completes and records `skipped_missing_api_key` in `data/metadata.json`. Semantic classification writes `semantic_categories` and `semantic_category_labels` onto each entity and adds a `semantic_categories` facet for the browser UI.
+If the key is not present and the embedding cache is incomplete, the build still completes and records `skipped_missing_api_key` in `data/metadata.json`. Semantic classification writes `semantic_categories` and `semantic_category_labels` onto each entity and adds a `semantic_categories` facet for the browser UI.
+
+To refresh semantic classifications from an existing data bundle without crawling or contacting Wikidata, run:
+
+```bash
+python3 scripts/build.py --semantic-only --config hub_config.json --out data
+```
+
+This mode reconstructs each semantic profile from the title/label, description, aliases, categories, type labels, and labeled facets already stored in `data/entities.json`. It rewrites `entities.json`, `entities.csv`, `facets.json`, and the `semantic_classification` section of `metadata.json`; relationship and allow-list outputs are left untouched. Cache misses may still be sent to the configured embedding provider. When every required vector is present in `.cache/semantic_embeddings.json`, the refresh requires no network access or API key.
 
 The human-readable review version is:
 

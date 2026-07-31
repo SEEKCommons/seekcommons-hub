@@ -1,4 +1,4 @@
-# SEEKCommons Resource Hub PoC
+# SEEKCommons Hub PoC
 
 This proof-of-concept turns a plain starter list of Wikidata QIDs into a static, browser-readable resource catalog.
 
@@ -11,7 +11,7 @@ It is designed for the Resource Hub pattern: use Wikidata QIDs and relationships
 3. Expands the graph to a bounded number of hops using only allow-listed properties.
 4. Optionally discovers bounded incoming edges, such as works authored by a person or publications citing a work.
 5. Fetches labels, descriptions, aliases, statements, dates, URLs, identifiers, and coordinates.
-6. Infers coarse catalog categories such as person, publication, dataset, software, hardware, project, organization, place, and event by checking `P31/P279*` paths against configured class QIDs.
+6. Infers coarse catalog categories such as person, publication, dataset, software, hardware, project, organization, and event by checking `P31/P279*` paths against configured class QIDs.
 7. Derives catalog-friendly relationships such as “shares topic,” “same creator,” or “same location.”
 8. Writes static JSON and CSV files to `data/`.
 9. Provides a zero-backend browser UI in `web/`.
@@ -216,6 +216,7 @@ The included UI supports:
 
 - keyword search
 - category filters
+- semantic category filters
 - topic filters
 - people filters
 - place filters
@@ -223,25 +224,10 @@ The included UI supports:
 - resource cards
 - resource detail view
 - related resource explanations
-- CSV export for the visible result set
+- CSV and GrapML export
 
-The UI intentionally avoids graph jargon. It also displays the count of allow-listed properties from `data/metadata.json` after a build.
+The UI displays the count of allow-listed properties from `data/metadata.json` after a build.
 
-## Notes on Wikidata access
+## License
 
-The builder uses:
-
-- `wbgetentities` for entity JSON, labels, descriptions, aliases, claims, and sitelinks
-- SPARQL over both the main and scholarly Wikidata Query Service endpoints for reverse lookups and category inference
-
-Use a real contact address in `hub_config.json` under `user_agent` before running repeated builds.
-
-## Next development steps
-
-1. Replace the example seed with SEEKCommons QIDs.
-2. Review `property_allowlist.json` and disable or cap noisy properties.
-3. Run a one-hop outgoing-only build.
-4. Inspect `data/entities.csv` and `data/relationships.csv`.
-5. Enable selected incoming properties.
-6. Add curated labels for relationship explanations if needed.
-7. Add maps and timelines after the core search/facet behavior is working.
+This project is released as GPLv3. See `LICENSE` and `AUTHORS` for more details.

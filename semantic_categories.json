@@ -1,47 +1,30 @@
 {
-  "schema_version": "1.0",
-  "description": "Controlled semantic categories used by the Resource Hub builder for embedding-based topical classification. These are browse categories, not factual Wikidata facets.",
+  "schema_version": "1.1",
+  "description": "Controlled semantic categories used by the SEEKCommons Hub builder for embedding-based topical classification. These are browse categories, not factual Wikidata facets.",
   "categories": [
     {
       "id": "community_science",
       "label": "Community science",
-      "description": "Resources about public participation, citizen science, participatory research, community-led data collection, and collaboration between researchers and communities.",
+      "description": "Resources about citizen science, participatory research, community-led research, and collaboration between researchers and communities.",
       "examples": [
         "citizen science projects",
-        "participatory sensing",
-        "community-based monitoring",
-        "public participation in research"
+        "participatory research",
+	"action research",
+        "community-based research"
       ],
       "related_terms": [
-        "participatory research",
         "civic science",
-        "co-created research",
+        "collaborative research",
         "community engagement"
       ]
     },
     {
-      "id": "environmental_monitoring",
-      "label": "Environmental monitoring",
-      "description": "Resources for observing, measuring, tracking, or reporting environmental conditions such as air quality, water quality, pollution, weather, land use, or ecosystem change.",
-      "examples": [
-        "air quality monitoring",
-        "water testing",
-        "pollution sensors",
-        "environmental observations"
-      ],
-      "related_terms": [
-        "exposure monitoring",
-        "field sampling",
-        "sensor networks",
-        "environmental data"
-      ]
-    },
-    {
-      "id": "data_infrastructure",
-      "label": "Data infrastructure",
+      "id": "digital_infrastructure",
+      "label": "Digital infrastructures",
       "description": "Resources that support data storage, metadata, identifiers, repositories, catalogs, interoperability, standards, pipelines, or long-term preservation.",
       "examples": [
-        "metadata schemas",
+        "",
+	"metadata schemas",
         "research data repositories",
         "persistent identifiers",
         "data catalogs"
@@ -51,23 +34,6 @@
         "data management",
         "knowledge infrastructure",
         "research infrastructure"
-      ]
-    },
-    {
-      "id": "research_methods",
-      "label": "Research methods",
-      "description": "Methods, protocols, workflows, procedures, guides, or methodological resources for doing research, collecting data, analyzing evidence, or evaluating results.",
-      "examples": [
-        "research protocols",
-        "field methods",
-        "survey methods",
-        "analysis workflows"
-      ],
-      "related_terms": [
-        "methodology",
-        "protocol",
-        "workflow",
-        "best practices"
       ]
     },
     {
@@ -83,42 +49,59 @@
       "related_terms": [
         "documentation",
         "capacity building",
-        "learning resource",
-        "course"
+        "open educational resources",
+	"learning resource",
+        "workshop",
+	"course",
+	"presentation"
       ]
     },
     {
       "id": "policy_governance",
       "label": "Policy and governance",
-      "description": "Resources about regulation, governance, institutional policy, public decision-making, standards, ethics, risk, accountability, or responsible data practices.",
+      "description": "Resources about governance, institutional policy, public decision-making, standards, ethics, accountability, or responsible data practices.",
       "examples": [
+	"FAIR guidelines",
+	"CARE principles",
+	"Open Source Definition",
         "policy reports",
         "governance frameworks",
         "regulatory guidance",
         "ethical data practices"
       ],
       "related_terms": [
-        "governance",
+	"open licenses",
+	"governance",
         "standards",
         "ethics",
         "accountability"
       ]
     },
     {
-      "id": "civic_technology",
-      "label": "Civic technology",
-      "description": "Digital tools, platforms, datasets, or practices that support civic participation, public-interest technology, transparency, accountability, advocacy, or community action.",
+      "id": "libre_open_technology",
+      "label": "Libre and open technologies",
+      "description": "Digital tools, platforms, datasets, or practices that are based on Free and Open Source community projects.",
       "examples": [
-        "public-interest technology",
-        "transparency tools",
-        "civic data platforms",
-        "advocacy mapping"
+        "Free software",
+	"Libre software",
+	"Open Source software",
+	"Open Hardware",
+	"Open Source Hardware",
+	"Open Data",
+	"Open Source AI",
+	"Open data"
       ],
       "related_terms": [
         "civic tech",
-        "public participation",
         "open government",
-        "community action"
+	"commons",
+	"digital commons",
+	"peer production",
+	"FOSS",
+	"F/LOSS",
+	"FLOSS",
+	"OSS",
+	"OSHW"
       ]
     }
   ]
